@@ -350,6 +350,10 @@
 .docs-picker[data-flyout="left"] .docs-versions > summary::after { transform: rotate(135deg); }
 
 .code-example[id] { scroll-margin-block-start: 7rem; }
+.docs-preview-toolbar [data-example-ai] > [data-above] {
+  top: auto;
+  bottom: calc(100% + .5rem);
+}
 @container (width < 60rem) {
   .docs-preview-toolbar:has(.docs-technology) .toggle-agents { width: 2.25rem; padding-inline: 0; }
   .docs-preview-toolbar:has(.docs-technology) .toggle-agents span {
@@ -367,13 +371,26 @@
   .docs-preview-toolbar:has(.docs-technology) { grid-template-columns: minmax(0, 1fr) auto; }
   .docs-preview-toolbar:has(.docs-technology) .docs-preview-devices { display: none; }
 }
-@container (width < 30rem) {
-  .docs-preview-toolbar:has(.docs-technology) { grid-template-columns: minmax(0, 1fr); }
-  /* Clear the second row of 2.25rem controls and the toolbar gap. */
-  .docs-preview-toolbar:has(.docs-technology) [data-example-ai] > [role="menu"] { top: calc(100% + 2.25rem + .5rem); }
-  .docs-preview-toolbar:has(.docs-technology) > :last-child { justify-content: flex-start; flex-wrap: wrap; }
+/* Keep the split action and preview settings on opposite ends of one row. */
+@container (width < 34rem) {
+  .code-example > :has(> .docs-preview-toolbar) { padding-block: .5rem; }
+  .docs-preview-toolbar:has(.docs-technology) [data-ai-primary]:has(> span) {
+    width: 2.25rem;
+    padding-inline: 0;
+  }
+  .docs-preview-toolbar:has(.docs-technology) [data-ai-primary] > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .docs-preview-toolbar > :last-child { gap: .375rem; }
   .docs-preview-toolbar .docs-technology > summary { padding-inline: .5rem; }
 }
+@container (width < 24rem) {
+  .docs-preview-toolbar .docs-technology > summary > span { display: none; }
+}
 @container (width < 21rem) {
-  .docs-preview-toolbar:has(.docs-technology) > :last-child { gap: .25rem; }
+  .docs-preview-toolbar > :last-child { gap: .25rem; }
 }

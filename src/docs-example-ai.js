@@ -93,8 +93,20 @@ export function initiateExampleAI() {
         }
     }
 
+    function positionMenu() {
+        const menu = open.querySelector('[role=menu]');
+        const anchor = open.getBoundingClientRect();
+        const below = window.innerHeight - anchor.bottom - 16;
+        const above = anchor.top - 80; // Leave room for the sticky navbar.
+        menu.toggleAttribute(
+            'data-above',
+            below < menu.scrollHeight && above > below
+        );
+    }
+
     function close(restoreFocus = false) {
         if (!open) return;
+        window.removeEventListener('resize', positionMenu);
         const toggle = open.querySelector('[data-ai-toggle]');
         open.querySelector('[role=menu]').hidden = true;
         toggle.setAttribute('aria-expanded', 'false');
@@ -125,6 +137,8 @@ export function initiateExampleAI() {
             close();
             open = control;
             menu.hidden = false;
+            positionMenu();
+            window.addEventListener('resize', positionMenu);
             toggle.setAttribute('aria-expanded', 'true');
             if (position != null)
                 items.at(position).focus({ preventScroll: true });

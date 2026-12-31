@@ -1,4 +1,6 @@
-// The homepage counter and the footer share one request per page.
+export const npmDownloadsMilestone = '44M+'
+
+// The homepage and Pro counters share one request with the footer.
 let request
 export function getNpmDownloads() {
   return request ??= fetch('https://api.npmjs.org/downloads/point/2021-01-01:2100-01-01/flowbite', {
