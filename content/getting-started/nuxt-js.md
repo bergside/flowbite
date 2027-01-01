@@ -194,12 +194,29 @@ export function useFlowbite(callback) {
 
 **Important**: if you are using SSR make sure that this is the only way you're importing Flowbite in your Nuxt application to prevent the document object not being available on the server side.
 
-Then you can import the `useFlowbite` function inside your Nuxt page and use it to initialize the components:
+To load the Flowbite JavaScript on the first page load, including when the user first enters an SSR page, create a client-side Nuxt plugin that uses the composable to initialize the components:
+
+{{< code lang="javascript" file="flowbite.client.ts" icon="file" >}}
+// plugins/flowbite.client.ts
+import { useFlowbite } from '~/composables/useFlowbite';
+import { initFlowbite } from 'flowbite';
+
+export default defineNuxtPlugin(() => {
+    useFlowbite(() => {
+        initFlowbite();
+    })
+})
+{{< /code >}}
+
+The `.client` suffix makes sure the plugin only runs in the browser, so the components are initialized when the app first loads on the client side.
+
+If you don't use the plugin, you can import the `useFlowbite` function inside your Nuxt page and use it to initialize the components:
 
 {{< code lang="javascript" file="app.vue" icon="file" >}}
 <script setup>
 import { onMounted } from 'vue'
 import { useFlowbite } from '~/composables/useFlowbite';
+import { initFlowbite } from 'flowbite';
 
 // initialize components based on data attribute selectors
 onMounted(() => {
