@@ -11,18 +11,18 @@ module.exports = plugin(
     function ({ addBase, theme }) {
         addBase({
             [[
-                "[type='text']",
-                "[type='email']",
-                "[type='url']",
-                "[type='password']",
-                "[type='number']",
-                "[type='date']",
-                "[type='datetime-local']",
-                "[type='month']",
-                "[type='search']",
-                "[type='tel']",
-                "[type='time']",
-                "[type='week']",
+                "input[type='text']",
+                "input[type='email']",
+                "input[type='url']",
+                "input[type='password']",
+                "input[type='number']",
+                "input[type='date']",
+                "input[type='datetime-local']",
+                "input[type='month']",
+                "input[type='search']",
+                "input[type='tel']",
+                "input[type='time']",
+                "input[type='week']",
                 '[multiple]',
                 'textarea',
                 'select',
@@ -86,7 +86,7 @@ module.exports = plugin(
                 'padding-right': spacing[3],
                 'print-color-adjust': 'unset',
             },
-            [[`[type='checkbox']`, `[type='radio']`]]: {
+            [[`input[type='checkbox']`, `input[type='radio']`]]: {
                 appearance: 'none',
                 padding: '0',
                 'print-color-adjust': 'exact',
@@ -103,13 +103,13 @@ module.exports = plugin(
                 'border-width': borderWidth['DEFAULT'],
                 '--tw-shadow': '0 0 #0000',
             },
-            [`[type='checkbox']`]: {
+            [`input[type='checkbox']`]: {
                 'border-radius': borderRadius['none'],
             },
-            [`[type='radio']`]: {
+            [`input[type='radio']`]: {
                 'border-radius': '100%',
             },
-            [[`[type='checkbox']:focus`, `[type='radio']:focus`]]: {
+            [[`input[type='checkbox']:focus`, `input[type='radio']:focus`]]: {
                 outline: '2px solid transparent',
                 'outline-offset': '2px',
                 '--tw-ring-inset': 'var(--tw-empty,/*!*/ /*!*/)',
@@ -121,10 +121,10 @@ module.exports = plugin(
                 'box-shadow': `var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)`,
             },
             [[
-                `[type='checkbox']:checked`,
-                `[type='radio']:checked`,
-                `.dark [type='checkbox']:checked`,
-                `.dark [type='radio']:checked`,
+                `input[type='checkbox']:checked`,
+                `input[type='radio']:checked`,
+                `.dark input[type='checkbox']:checked`,
+                `.dark input[type='radio']:checked`,
             ]]: {
                 'border-color': `transparent`,
                 'background-color': `var(--color-brand)`,
@@ -132,17 +132,17 @@ module.exports = plugin(
                 'background-position': `center`,
                 'background-repeat': `no-repeat`,
             },
-            [`[type='checkbox']:checked`]: {
+            [`input[type='checkbox']:checked`]: {
                 'background-image': `url("${svgToDataUri(
                     `<svg viewBox="0 0 16 16" fill="#ccc" xmlns="http://www.w3.org/2000/svg"><path d="M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z"/></svg>`
                 )}")`,
             },
-            [`[type='radio']:checked`]: {
+            [`input[type='radio']:checked`]: {
                 'background-image': `url("${svgToDataUri(
                     `<svg viewBox="0 0 16 16" fill="#ccc" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="3"/></svg>`
                 )}")`,
             },
-            [`[type='checkbox']:indeterminate`]: {
+            [`input[type='checkbox']:indeterminate`]: {
                 'background-image': `url("${svgToDataUri(
                     `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16"><path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h8"/></svg>`
                 )}")`,
@@ -153,13 +153,13 @@ module.exports = plugin(
                 'background-repeat': `no-repeat`,
             },
             [[
-                `[type='checkbox']:indeterminate:hover`,
-                `[type='checkbox']:indeterminate:focus`,
+                `input[type='checkbox']:indeterminate:hover`,
+                `input[type='checkbox']:indeterminate:focus`,
             ]]: {
                 'border-color': 'transparent',
                 'background-color': 'var(--color-brand)',
             },
-            [`[type='file']`]: {
+            [`input[type='file']`]: {
                 background: 'unset',
                 'border-color': 'inherit',
                 'border-width': '0',
@@ -168,7 +168,7 @@ module.exports = plugin(
                 'font-size': 'unset',
                 'line-height': 'inherit',
             },
-            [`[type='file']:focus`]: {
+            [`input[type='file']:focus`]: {
                 outline: `1px auto inherit`,
             },
             [[`input[type=file]::file-selector-button`]]: {

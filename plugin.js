@@ -196,18 +196,18 @@ module.exports = plugin.withOptions(function (options = {}) {
             };
             addBase({
                 [[
-                    "[type='text']",
-                    "[type='email']",
-                    "[type='url']",
-                    "[type='password']",
-                    "[type='number']",
-                    "[type='date']",
-                    "[type='datetime-local']",
-                    "[type='month']",
-                    "[type='search']",
-                    "[type='tel']",
-                    "[type='time']",
-                    "[type='week']",
+                    "input[type='text']",
+                    "input[type='email']",
+                    "input[type='url']",
+                    "input[type='password']",
+                    "input[type='number']",
+                    "input[type='date']",
+                    "input[type='datetime-local']",
+                    "input[type='month']",
+                    "input[type='search']",
+                    "input[type='tel']",
+                    "input[type='time']",
+                    "input[type='week']",
                     '[multiple]',
                     'textarea',
                     'select',
@@ -264,7 +264,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'padding-right': spacing[3],
                     'print-color-adjust': 'unset',
                 },
-                [[`[type='checkbox']`, `[type='radio']`]]: {
+                [[`input[type='checkbox']`, `input[type='radio']`]]: {
                     position: 'relative',
                     appearance: 'none',
                     padding: '0',
@@ -282,24 +282,24 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'border-width': borderWidth['DEFAULT'],
                     '--tw-shadow': '0 0 #0000',
                 },
-                [`[type='checkbox']`]: {
+                [`input[type='checkbox']`]: {
                     'border-radius': borderRadius['none'],
                 },
-                [`[type='radio']`]: {
+                [`input[type='radio']`]: {
                     'border-radius': '100%',
                 },
-                [[`[type='checkbox']:focus`, `[type='radio']:focus`]]: focusRing,
+                [[`input[type='checkbox']:focus`, `input[type='radio']:focus`]]: focusRing,
                 [[
-                    `[type='checkbox']:checked`,
-                    `.dark [type='checkbox']:checked`,
+                    `input[type='checkbox']:checked`,
+                    `.dark input[type='checkbox']:checked`,
                 ]]: {
                     'border-color': `currentColor !important`,
                 },
                 [[
-                    `[type='checkbox']:checked`,
-                    `[type='radio']:checked`,
-                    `.dark [type='checkbox']:checked`,
-                    `.dark [type='radio']:checked`,
+                    `input[type='checkbox']:checked`,
+                    `input[type='radio']:checked`,
+                    `.dark input[type='checkbox']:checked`,
+                    `.dark input[type='radio']:checked`,
                 ]]: {
                     // TODO: conflict with radio
                     // 'border-color': `currentColor !important`,
@@ -308,7 +308,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'background-position': `center`,
                     'background-repeat': `no-repeat`,
                 },
-                [`[type='checkbox']:checked`]: {
+                [`input[type='checkbox']:checked`]: {
                     'background-image': `url("${svgToDataUri(
                         `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"/>
@@ -318,7 +318,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'background-size': `0.75em 0.75em`,
                     'print-color-adjust': `exact`,
                 },
-                [`[type='radio']:checked:before, [type='radio']:disabled:checked:before`]:
+                [`input[type='radio']:checked:before, input[type='radio']:disabled:checked:before`]:
                     {
                         content: `''`,
                         position: 'absolute',
@@ -330,7 +330,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                         width: `.9em !important`,
                         height: `.9em !important`,
                     },
-                [`[type='radio']:checked:after, [type='radio']:disabled:checked:after`]:
+                [`input[type='radio']:checked:after, input[type='radio']:disabled:checked:after`]:
                     {
                         content: `''`,
                         position: 'absolute',
@@ -342,7 +342,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                         width: `.35em !important`,
                         height: `.35em !important`,
                     },
-                [`.dark [type='radio']:checked:before, .dark [type='radio']:disabled:checked:before`]:
+                [`.dark input[type='radio']:checked:before, .dark input[type='radio']:disabled:checked:before`]:
                     {
                         content: `''`,
                         position: 'absolute',
@@ -354,7 +354,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                         width: `.9em !important`,
                         height: `.9em !important`,
                     },
-                [`.dark [type='radio']:checked:after, .dark [type='radio']:disabled:checked:after`]:
+                [`.dark input[type='radio']:checked:after, .dark input[type='radio']:disabled:checked:after`]:
                     {
                         content: `''`,
                         position: 'absolute',
@@ -366,7 +366,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                         width: `.35em !important`,
                         height: `.35em !important`,
                     },
-                [`[type='checkbox']:indeterminate`]: {
+                [`input[type='checkbox']:indeterminate`]: {
                     'background-image': `url("${svgToDataUri(
                         `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
                             <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M0.5 6h14"/>
@@ -380,13 +380,13 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'print-color-adjust': `exact`,
                 },
                 [[
-                    `[type='checkbox']:indeterminate:hover`,
-                    `[type='checkbox']:indeterminate:focus`,
+                    `input[type='checkbox']:indeterminate:hover`,
+                    `input[type='checkbox']:indeterminate:focus`,
                 ]]: {
                     'border-color': 'transparent !important',
                     'background-color': 'currentColor !important',
                 },
-                [`[type='file']`]: {
+                [`input[type='file']`]: {
                     background: 'unset',
                     'border-color': 'inherit',
                     'border-width': '0',
@@ -395,7 +395,7 @@ module.exports = plugin.withOptions(function (options = {}) {
                     'font-size': 'unset',
                     'line-height': 'inherit',
                 },
-                [`[type='file']:focus`]: focusRing,
+                [`input[type='file']:focus`]: focusRing,
                 [[`input[type=file]::file-selector-button`]]: {
                     color: 'var(--color-body)',
                     background: 'var(--color-neutral-quaternary)',
