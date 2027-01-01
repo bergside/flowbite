@@ -137,8 +137,11 @@ export function bindCatalogMenu(menu) {
       if (restore) trigger.focus()
     }
   })
-  for (const type of ['pointerdown', 'focusin']) {
+  for (const type of ['pointerdown', 'focusin', 'click']) {
     listen(document, type, event => {
+      // Collapsing an inline menu on pointerdown or focus would move the
+      // next link or summary away from the pointer before it gets the click.
+      if (!desktop.matches && type !== 'click') return
       if (menu.open && !menu.contains(event.target)) close()
     })
   }
