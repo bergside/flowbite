@@ -98,28 +98,30 @@ npm install flowbite --save
 /* choose one of the following */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-@import "flowbite/src/themes/default";
+@import "flowbite/src/themes/default.css";
 
 /* MINIMAL THEME
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import "flowbite/src/themes/minimal";
+@import "flowbite/src/themes/minimal.css";
 */
 
 /* ENTERPRISE THEME
 @import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap');
-@import "flowbite/src/themes/enterprise";
+@import "flowbite/src/themes/enterprise.css";
 */
 
 /* PLAYFUL THEME
 @import url('https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import "flowbite/src/themes/playful";
+@import "flowbite/src/themes/playful.css";
 */
 
 /* MONO THEME
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap');
-@import "flowbite/src/themes/mono";
+@import "flowbite/src/themes/mono.css";
 */
 {{< /code >}}
+
+> **Note:** Keep the `.css` extension on the theme import. If your global stylesheet is `styles.scss`, Sass treats an import ending in `.css` as a plain CSS import, so you will not get the Sass `@import` deprecation warning.
 
 3. Import the Flowbite plugin file in your CSS:
 
