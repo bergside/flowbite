@@ -44,11 +44,11 @@ You can also use different sizes by using various sizing utility classes from Fl
 
 ## With label inside
 
-Here is an example of using a progress bar with the label inside the bar.
+Here is an example of using a progress bar with the label inside the bar. The `overflow-hidden` classes keep the rounded corners and stop the label from spilling onto the track at small percentages.
 
 {{< example github="components/progress.md" show_dark=true agentic="progress/label-inside" agentic_label="Progress with inside label" >}}
-  <div class="w-full bg-neutral-quaternary rounded-full">
-    <div class="bg-brand text-xs font-medium text-white text-center p-0.5 leading-none rounded-full h-4 flex items-center justify-center" style="width: 45%"> 45%</div>
+  <div class="w-full bg-neutral-quaternary rounded-full overflow-hidden">
+    <div class="bg-brand text-xs font-medium text-white text-center p-0.5 leading-none rounded-full h-4 flex items-center justify-center overflow-hidden" style="width: 45%"> 45%</div>
   </div>
 {{< /example >}}
 
