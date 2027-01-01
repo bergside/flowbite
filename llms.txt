@@ -88,6 +88,7 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 - [Flask](https://flowbite.com/docs/getting-started/flask/)
 - [Blazor](https://flowbite.com/docs/getting-started/blazor/)
 - [Hugo](https://flowbite.com/docs/getting-started/hugo/)
+- [Eleventy](https://flowbite.com/docs/getting-started/eleventy/)
 
 ## Customize
 

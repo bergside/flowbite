@@ -75,6 +75,7 @@
       - title: Flask
       - title: Blazor
       - title: Hugo
+      - title: Eleventy
 
 - title: Customize
   slug: customize

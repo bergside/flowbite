@@ -5,8 +5,8 @@ description: Learn how to customize the default Flowbite and Tailwind CSS option
 group: customize
 toc: true
 
-previous: Hugo
-previousLink: getting-started/hugo/
+previous: Eleventy
+previousLink: getting-started/eleventy/
 next: Variables
 nextLink: customize/variables/
 ---
