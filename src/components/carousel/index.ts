@@ -316,12 +316,17 @@ export function initCarousels() {
                 ? true
                 : false;
 
+        // Only use elements that belong to this carousel, not a nested one
+        const isOwnElement = (el: Element) =>
+            el.closest('[data-carousel]') === $carouselEl;
+
         const items: CarouselItem[] = [];
         let defaultPosition = 0;
-        if ($carouselEl.querySelectorAll('[data-carousel-item]').length) {
-            Array.from(
-                $carouselEl.querySelectorAll('[data-carousel-item]')
-            ).map(($carouselItemEl: HTMLElement, position: number) => {
+        const itemEls = Array.from(
+            $carouselEl.querySelectorAll('[data-carousel-item]')
+        ).filter(isOwnElement);
+        if (itemEls.length) {
+            itemEls.map(($carouselItemEl: HTMLElement, position: number) => {
                 items.push({
                     position: position,
                     el: $carouselItemEl,
@@ -337,10 +342,11 @@ export function initCarousels() {
         }
 
         const indicators: IndicatorItem[] = [];
-        if ($carouselEl.querySelectorAll('[data-carousel-slide-to]').length) {
-            Array.from(
-                $carouselEl.querySelectorAll('[data-carousel-slide-to]')
-            ).map(($indicatorEl: HTMLElement) => {
+        const indicatorEls = Array.from(
+            $carouselEl.querySelectorAll('[data-carousel-slide-to]')
+        ).filter(isOwnElement);
+        if (indicatorEls.length) {
+            indicatorEls.map(($indicatorEl: HTMLElement) => {
                 indicators.push({
                     position: parseInt(
                         $indicatorEl.getAttribute('data-carousel-slide-to')
@@ -363,12 +369,12 @@ export function initCarousels() {
         }
 
         // check for controls
-        const carouselNextEl = $carouselEl.querySelector(
-            '[data-carousel-next]'
-        );
-        const carouselPrevEl = $carouselEl.querySelector(
-            '[data-carousel-prev]'
-        );
+        const carouselNextEl = Array.from(
+            $carouselEl.querySelectorAll('[data-carousel-next]')
+        ).find(isOwnElement);
+        const carouselPrevEl = Array.from(
+            $carouselEl.querySelectorAll('[data-carousel-prev]')
+        ).find(isOwnElement);
 
         if (carouselNextEl) {
             carouselNextEl.addEventListener('click', () => {
