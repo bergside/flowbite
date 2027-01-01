@@ -107,7 +107,7 @@ test('fresh v4 archives include every S3 image locally without changing the froz
     );
 });
 
-test('v5 and v4 render correct version links and fallbacks without client JavaScript', () => {
+test('the latest docs show libraries while the v4 archive retains version links and fallbacks', () => {
     const latestOutput = join(temporary, 'v5-html');
     const archiveOutput = join(archive, '_gh_pages/docs');
     run('hugo', ['--destination', latestOutput]);
@@ -121,37 +121,18 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
     const page = (output, path) =>
         readFileSync(join(output, path, 'index.html'), 'utf8');
     const menu = (html) =>
-        html.match(/<details id="docs-version-menu"[^]*?<\/details>/)?.[0] ??
+        html.match(/<details id="docs-library-menu"[^]*?<\/details>/)?.[0] ??
         html.match(/<div id="dropdownFlowbiteVersion"[^]*?<\/div>/)?.[0];
     const latest = page(latestOutput, 'components/accordion');
     assert.doesNotMatch(latest, /id="dropdownFlowbiteVersionButton"/);
-    assert.match(menu(latest), /aria-label="Documentation version: v5\.0\.0"/);
-    assert.doesNotMatch(menu(latest), /data-tech=|\/docs\/react\//);
-    assert.doesNotMatch(menu(latest), /<img|Flowbite v/);
-    assert.deepEqual(
-        [...menu(latest).matchAll(/<a [^>]+>(v[\d.]+)<\/a>/g)].map((match) => match[1]),
-        ['v5.0.0', 'v4.0.2', 'v3.1.2']
-    );
-    assert.match(menu(latest), /href="\/docs\/components\/accordion\/" aria-current="page"/);
-    assert.match(
-        menu(latest),
-        /href="https:\/\/v4\.flowbite\.com\/docs\/components\/accordion\/"/
-    );
-    assert.match(
-        menu(latest),
-        /href="https:\/\/v3\.flowbite\.com\/docs\/components\/accordion\/"/
-    );
-    assert.doesNotMatch(menu(latest), /%!s|%25!s/);
-
-    const sdk = page(latestOutput, 'getting-started/ui-sdk');
-    assert.match(
-        menu(sdk),
-        /href="https:\/\/v4\.flowbite\.com\/docs\/getting-started\/introduction\/"/
-    );
-    assert.match(
-        menu(sdk),
-        /href="https:\/\/v3\.flowbite\.com\/docs\/getting-started\/introduction\/"/
-    );
+    assert.match(menu(latest), /<summary[^>]*>[^]*?<span>Tailwind CSS<\/span>\s*<\/summary>/);
+    assert.doesNotMatch(menu(latest), /data-tech=|v[345]\.|data-version-fallback/);
+    assert.equal(menu(latest).match(/<a href=/g).length, 3);
+    for (const library of ['tailwind', 'react', 'vue']) {
+        const prefix = library === 'tailwind' ? '' : library + '/';
+        assert.ok(menu(latest).includes(`href="/docs/${prefix}getting-started/introduction/" data-docs-library="${library}"`));
+    }
+    assert.equal(menu(latest), menu(page(latestOutput, 'getting-started/ui-sdk')));
 
     const previous = page(archiveOutput, 'components/accordion');
     assert.match(previous, /aria-label="Documentation version: v4\.0\.2"/);

@@ -93,9 +93,15 @@
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
-.catalog-menu a:hover, .catalog-menu a:focus-visible {
-  color: var(--color-fg-brand);
-  background: var(--color-neutral-tertiary-medium);
+.catalog-menu a:is(:hover, :focus-visible) {
+  color: var(--color-fg-brand-strong);
+  background: var(--color-neutral-secondary-soft);
+}
+.catalog-menu a:is(:hover, :focus-visible) small {
+  color: color-mix(in srgb, var(--color-body) 75%, var(--color-heading));
+}
+.catalog-menu .catalog-footer a:is(:hover, :focus-visible) {
+  background: var(--color-brand-softer);
 }
 .catalog-menu small { display: none; }
 .catalog-menu .catalog-footer {
@@ -166,6 +172,15 @@
 /* Keep the search shortcut flat, even when the navbar is narrow. */
 .site-search {
   container: site-search / inline-size;
+}
+
+/* The embedded example utilities also include md:w-48. Keep the docs
+   trigger aligned with the website when those utilities load last. */
+@media (width >= 80rem) {
+  #docsearch.site-search { width: 14rem; }
+}
+@media (width >= 96rem) {
+  #docsearch.site-search { width: 16rem; }
 }
 
 .site-search-trigger {
@@ -280,7 +295,7 @@ html:has(.site-search-dialog[open]) {
   /* The drawer already scrolls. Keep both catalogs inline and touch-sized. */
   .catalog-menu .catalog-panel {
     overflow: visible;
-    margin: .125rem .5rem .5rem;
+    margin: .75rem .5rem .5rem;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -365,13 +380,25 @@ html:has(.site-search-dialog[open]) {
 @media (width < 440px), (64rem <= width < 70rem) {
   #docs-navbar > div { padding-inline: .5rem; }
 }
-@media (width < 32rem), (64rem <= width < 70rem) {
+@media (width < 36rem), (64rem <= width < 75rem) {
   .docs-brand > a > span { font-size: clamp(1rem, 4.65vw, 1.25rem); }
   .docs-brand > a > img { height: 1.5rem; margin-right: .375rem; }
   .docs-brand > a { margin-inline-end: .375rem; }
-  #docs-navbar #docs-version-menu > summary { font-size: .75rem; padding-inline: .375rem; gap: .25rem; }
+  #docs-navbar #docs-library-menu > summary { font-size: .75rem; padding-inline: .375rem; gap: .25rem; }
 }
-@media (375px <= width < 40rem) {
+@media (width < 25rem) {
+  #docs-navbar #docs-library-menu > summary { padding-inline: .25rem; }
+}
+@media (width < 23rem) {
+  .docs-brand > a > span { font-size: .875rem; }
+  .docs-brand > a > img { height: 1.25rem; margin-right: .25rem; }
+  .docs-brand > a { margin-inline-end: .25rem; }
+}
+@media (width < 22.25rem) {
+  .docs-brand > a > img { display: none; }
+  #docs-navbar #docs-library-menu > summary { font-size: .6875rem; }
+}
+@media (34rem <= width < 40rem) {
   .docs-brand > a > img { height: 1.75rem; margin-right: .5rem; }
 }
 @media (40rem <= width < 64rem) {
@@ -386,7 +413,7 @@ html:has(.site-search-dialog[open]) {
 @media (64rem <= width < 70rem) {
   #docs-navbar :is(#color-scheme-toggle, #new-theme-toggle) { width: 2.25rem; }
 }
-@media (width < 27rem) {
+@media (width < 30rem) {
   #docs-navbar .docs-pricing { display: none; }
   #navWrapper .docs-mobile-pricing { display: flex; margin-top: .75rem; color: var(--color-fg-brand); }
   #toggleSidebarMobile { margin-inline-start: 0; }
@@ -396,7 +423,7 @@ html:has(.site-search-dialog[open]) {
   #docsearch-mobile .site-search-trigger { display: inline-flex; margin: 0; }
   #docsearch-mobile :is(span, kbd) { display: none; }
 }
-@media (width < 50rem), (64rem <= width < 77rem), (80rem <= width < 84rem) {
+@media (width < 52rem), (64rem <= width < 77rem), (80rem <= width < 84rem) {
   #docs-navbar #docsearch-mobile + [role="group"] { display: none; }
 }
 @media (84rem <= width < 89rem) {
@@ -497,11 +524,15 @@ html:has(.site-search-dialog[open]) {
 }
 .docs-picker > summary:hover, .docs-picker[open] > summary { background: var(--color-neutral-tertiary); }
 .docs-picker img { flex: none; width: 1rem; height: 1rem; }
-:root[data-theme="minimal"] :is(.docs-version-logo, .site-search-dialog img[src="/docs/images/logo.svg"]) { content: url('/docs/images/logo-minimal.svg'); }
-:root[data-theme="enterprise"] :is(.docs-version-logo, .site-search-dialog img[src="/docs/images/logo.svg"]) { content: url('/docs/images/logo-enterprise.svg'); }
-:root[data-theme="playful"] :is(.docs-version-logo, .site-search-dialog img[src="/docs/images/logo.svg"]) { content: url('/docs/images/logo-playful.svg'); }
-:root[data-theme="mono"] :is(.docs-version-logo, .site-search-dialog img[src="/docs/images/logo.svg"]) { content: url('/docs/images/logo-mono.svg'); }
-#docs-version-menu > div { width: max-content; min-width: 7rem; }
+:root[data-theme="minimal"] .site-search-dialog img[src="/docs/images/logo.svg"] { content: url('/docs/images/logo-minimal.svg'); }
+:root[data-theme="enterprise"] .site-search-dialog img[src="/docs/images/logo.svg"] { content: url('/docs/images/logo-enterprise.svg'); }
+:root[data-theme="playful"] .site-search-dialog img[src="/docs/images/logo.svg"] { content: url('/docs/images/logo-playful.svg'); }
+:root[data-theme="mono"] .site-search-dialog img[src="/docs/images/logo.svg"] { content: url('/docs/images/logo-mono.svg'); }
+#docs-library-menu > div {
+  width: 11.5rem;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+}
 .docs-picker :is(summary, a):focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: -2px;
@@ -516,18 +547,17 @@ html:has(.site-search-dialog[open]) {
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
-.docs-picker[open] > summary::after, .docs-versions[open] > summary::after {
+.docs-picker[open] > summary::after {
   transform: translateY(.18rem) rotate(225deg);
 }
-.docs-picker > div, .docs-versions > div > div { display: grid; gap: .25rem; }
-.docs-picker > div, .docs-picker[data-flyout] .docs-versions > div > div {
+.docs-picker > div {
+  display: grid;
+  gap: .25rem;
   padding: .375rem;
   border: 1px solid var(--color-default-medium);
   border-radius: var(--radius-base);
   background: var(--color-neutral-primary-medium);
   box-shadow: var(--shadow-lg);
-}
-.docs-picker > div {
   position: absolute;
   z-index: 35;
   inset-inline-start: 0;
@@ -535,7 +565,7 @@ html:has(.site-search-dialog[open]) {
   width: 12rem;
 }
 .docs-picker[data-above] > div { top: auto; bottom: calc(100% + .5rem); }
-.docs-picker a, .docs-versions > summary {
+.docs-picker a {
   padding: .5rem .625rem;
   border-radius: var(--radius-sm);
   color: var(--color-body);
@@ -545,7 +575,7 @@ html:has(.site-search-dialog[open]) {
   background: var(--color-neutral-secondary-soft);
   color: var(--color-heading);
 }
-.docs-picker a:hover, .docs-versions > summary:hover, .docs-versions[open] > summary {
+.docs-picker a:hover {
   background: var(--color-neutral-tertiary-medium);
   color: var(--color-heading);
 }
@@ -559,26 +589,6 @@ html:has(.site-search-dialog[open]) {
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
-.docs-versions { position: relative; }
-.docs-versions > summary::after { margin-inline-start: auto; }
-.docs-picker:not([data-flyout]) .docs-versions > div {
-  margin-block-start: .25rem;
-  margin-inline-start: 1rem;
-  padding-inline-start: .5rem;
-  border-inline-start: 1px solid var(--color-default);
-}
-/* Include the gap between panels in the hover target. */
-.docs-picker[data-flyout] .docs-versions > div {
-  position: absolute;
-  top: -.375rem;
-  width: 12rem;
-}
-.docs-picker[data-flyout][data-above] .docs-versions > div { top: auto; bottom: -.375rem; }
-.docs-picker[data-flyout="right"] .docs-versions > div { left: 100%; padding-left: .75rem; }
-.docs-picker[data-flyout="left"] .docs-versions > div { right: 100%; padding-right: .75rem; }
-.docs-picker[data-flyout="right"] .docs-versions > summary::after { transform: rotate(-45deg); }
-.docs-picker[data-flyout="left"] .docs-versions > summary::after { transform: rotate(135deg); }
-
 .code-example[id] { scroll-margin-block-start: 7rem; }
 .docs-preview-toolbar [data-example-ai] > [data-above] {
   top: auto;

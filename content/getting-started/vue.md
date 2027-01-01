@@ -16,6 +16,24 @@ Vue.js is a popular front-end library based on reactivity and declarative render
 
 By installing Tailwind CSS and Flowbite you can build your project even faster using the utility-first approach from Tailwind and the interactive UI components from Flowbite, such as modals, tables, dropdowns, datepickers, and more.
 
+## Copy Vue components {#copy-vue}
+
+If you already use Vue 3.5 or later, Tailwind CSS v4 and Flowbite v5, open [Vue buttons](/docs/vue/components/buttons/) or [Vue dropdowns](/docs/vue/components/dropdowns/) and choose **Copy** in the Vue tab. Save the entire example as `MyButton.vue` in your components directory. Import it from a parent component and use it in the template.
+
+{{< code lang="html" >}}
+<script setup>
+import MyButton from './components/MyButton.vue'
+</script>
+
+<template>
+  <MyButton />
+</template>
+{{< /code >}}
+
+Some examples include an install command at the top of the file. Run it in your project to add the dependencies. Interactive examples initialize their controls when Vue mounts the component, so you can skip a second call to `initFlowbite()`.
+
+You can also copy a complete [Vue block](/blocks/vue/) or start with a [Vue template](/templates/vue/). When a download includes images, copy the assets to the public directory in your project.
+
 ## Create a Vue project
 
 Follow the next steps to install Tailwind CSS (with v4) and Flowbite with Vue 3 and Vite.
@@ -327,4 +345,4 @@ We have also created a [starter project on GitHub](https://github.com/themesberg
 
 ## Flowbite Vue Library
 
-We have started working on a dedicated [Flowbite Vue](https://github.com/themesberg/flowbite-vue) library which when it will be launched will be the recommended way of using our components with Vue 3 because they are built specifically for usage within a Vue 3 environment. 
+We have started working on a dedicated [Flowbite Vue](https://github.com/themesberg/flowbite-vue) library which when it will be launched will be the recommended way of using our components with Vue 3 because they are built specifically for usage within a Vue 3 environment.

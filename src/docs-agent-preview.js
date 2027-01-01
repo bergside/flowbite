@@ -29,11 +29,13 @@ export function initiateAgentPreview(element, setLoading = () => {}) {
     if (!button || !markup || !iframe) return;
     const tooltip = element.querySelector('[data-agent-tooltip]');
     const idleHint = tooltip?.textContent;
+    // Data tables reserve the first page in the plugin. Measuring their raw
+    // rows before pagination would leave space for the entire data set.
     const keepHeight =
         !['tables', 'timeline'].includes(markup.dataset.agenticComponent) &&
         Boolean(
             markup.content.querySelector(
-                'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial, flowbite-typography, flowbite-editor, flowbite-chart, flowbite-datatable'
+                'flowbite-alert, flowbite-dismissible-alert, ui-avatar, flowbite-badge, flowbite-dismissible-badge, ui-button, flowbite-banner, [data-bottom-navigation], flowbite-breadcrumb, flowbite-card, ui-carousel, flowbite-chat-bubble, flowbite-clipboard, flowbite-datepicker, flowbite-device-mockup, ui-input, ui-drawer, flowbite-dropdown, flowbite-footer, flowbite-form, flowbite-gallery-image, flowbite-indicator, flowbite-jumbotron, flowbite-kbd, flowbite-list-group, flowbite-mega-menu, flowbite-modal, flowbite-navbar, ui-pagination, flowbite-popover, ui-progress, flowbite-rating, flowbite-sidebar, flowbite-skeleton, flowbite-speed-dial, flowbite-typography, flowbite-editor, flowbite-chart'
             )
         );
     iframe.dataset.agenticPreview = 'true';
@@ -121,7 +123,7 @@ export function initiateAgentPreview(element, setLoading = () => {}) {
             '[data-form-controls-layout]'
         )
             ? reserveFormControlsSpace(preview)
-            : ['dropdowns', 'input-field'].includes(
+            : ['dropdowns', 'input-field', 'chat-bubble'].includes(
                   markup.dataset.agenticComponent
               )
             ? reserveDropdownPreviewSpace(preview)

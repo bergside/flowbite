@@ -96,12 +96,16 @@
       - title: Alerts
       - title: Avatar
       - title: Badge
+        image: badges
       - title: Banner
       - title: Bottom Navigation
+        image: bottom-bar
       - title: Breadcrumb
+        image: breadcrumbs
       - title: Buttons
       - title: Button Group
       - title: Card
+        image: cards
       - title: Carousel
       - title: Chat Bubble
       - title: Clipboard
@@ -109,12 +113,14 @@
       - title: Device Mockups
       - title: Drawer
       - title: Dropdowns
+        image: dropdown
       - title: Footer
       - title: Forms
       - title: Gallery
       - title: Indicators
       - title: Jumbotron
       - title: KBD
+        image: keyboard
       - title: List Group
       - title: Mega Menu
       - title: Modal
@@ -126,15 +132,18 @@
       - title: Sidebar
       - title: Skeleton
       - title: Speed Dial
+        image: dial
       - title: Spinner
       - title: Stepper
       - title: Tables
+        image: table
       - title: Tabs
       - title: Timeline
       - title: Toast
       - title: Tooltips
       - title: Typography
       - title: QR Code
+        image: qrcode
         new: true
       - title: Video
 
@@ -153,17 +162,23 @@
       - title: Radio
       - title: Toggle
       - title: Range
+        image: range-slider
       - title: Floating Label
 
 - title: Typography
   slug: typography
   pages:
       - title: Headings
+        image: heading
       - title: Paragraphs
+        image: paragraph
       - title: Blockquote
       - title: Images
+        image: image
       - title: Lists
+        image: list
       - title: Links
+        image: link
       - title: Text
       - title: HR
 

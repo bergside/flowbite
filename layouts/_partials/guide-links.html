@@ -2,6 +2,29 @@
 {{- $links := slice -}}
 {{- if eq .name "start" -}}
   {{- $links = .page.Params.start_cards -}}
+{{- else if eq .name "libraries" -}}
+  {{- /* Only published component libraries opt in. Integrations are a separate list. */ -}}
+  {{- range site.RegularPages.ByTitle -}}
+    {{- if .Params.library -}}
+      {{- $links = $links | append (dict
+        "name" .Params.library.name "title" (printf "%s UI components" .Params.library.name)
+        "description" .Params.library.summary "icon" .Section "href" .RelPermalink
+        "blocks" (printf "/blocks/%s/" .Section) "templates" (printf "/templates/%s/" .Section)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if in (slice "components" "forms" "typography" "plugins") .name -}}
+  {{- $prefix := "/docs/" -}}
+  {{- if .page.Params.library }}{{ $prefix = printf "/docs/%s/" .page.Section }}{{ end -}}
+  {{- range where hugo.Data.sidebar "slug" .name -}}
+    {{- range .pages -}}
+      {{- $slug := .slug | default (.title | urlize) -}}
+      {{- $path := printf "%s/%s" $.name $slug -}}
+      {{- $guide := site.GetPage (printf "/%s" $path) -}}
+      {{- if and $guide ($guide.HasShortcode "example") -}}
+        {{- $links = $links | append (dict "title" .title "href" (printf "%s%s/" $prefix $path) "image" (.image | default $slug)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- else -}}
   {{- range where hugo.Data.sidebar "icons" .name -}}
     {{- $group := .slug -}}

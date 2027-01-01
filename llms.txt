@@ -182,4 +182,6 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 
 ## Other guides
 
+- [React UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/react/getting-started/introduction/)
 - [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)
+- [Vue UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/vue/getting-started/introduction/)

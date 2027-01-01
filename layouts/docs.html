@@ -389,7 +389,7 @@
                 </span>
               </aside>
             {{- end }}
-            <h1 class="inline-block mb-3 text-3xl font-semibold tracking-tight text-heading" id="content">{{ .Title | markdownify }}</h1>
+            <h1 class="inline-block mb-3 text-3xl font-semibold tracking-tight text-heading" id="content">{{ (cond (isset .Params "library") .LinkTitle .Title) | markdownify }}</h1>
             <p class="text-lg text-body">{{ .Page.Params.Description | markdownify }}</p>
           </div>
 

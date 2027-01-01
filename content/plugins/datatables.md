@@ -45,7 +45,7 @@ Make sure that in addition to the HTML markup you also copy the JavaScript code 
 
 Use this example to show table data with default sorting and pagination functionalities.
 
-{{< example agentic="datatables/default-datatable" agentic_label="Default datatable" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/default-datatable" agentic_label="Default datatable" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("default-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#default-table", {
         searchable: false,
@@ -53,7 +53,7 @@ if (document.getElementById("default-table") && typeof simpleDatatables.DataTabl
     });
 }
 ` >}}
-<table id="default-table">
+<table id="default-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -225,7 +225,7 @@ if (document.getElementById("default-table") && typeof simpleDatatables.DataTabl
 
 Set the `searchable` option to `true` to enable the search functionality for all table data.
 
-{{< example agentic="datatables/table-search" agentic_label="Table search" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/table-search" agentic_label="Table search" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("search-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#search-table", {
         searchable: true,
@@ -233,7 +233,7 @@ if (document.getElementById("search-table") && typeof simpleDatatables.DataTable
     });
 }
 ` >}}
-<table id="search-table">
+<table id="search-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -448,8 +448,9 @@ if (document.getElementById("search-table") && typeof simpleDatatables.DataTable
 
 To enable filtering data based on a search query for each column you need to copy the custom code from the JavaScript tab and the HTML structure of the table. Enabling search for each individual data column is an advanced way of letting users browse complex data.
 
-{{< example agentic="datatables/filtering-data" agentic_label="Filtering data" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/filtering-data" agentic_label="Filtering data" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable !== 'undefined') {
+    const headers = Array.from(document.getElementById("filter-table").tHead.rows[0].cells, th => th.textContent.trim())
     const dataTable = new simpleDatatables.DataTable("#filter-table", {
         tableRender: (_data, table, type) => {
             if (type === "print") {
@@ -467,7 +468,9 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
                             {
                                 nodeName: "INPUT",
                                 attributes: {
-                                    class: "datatable-input",
+                                    class: "datatable-input w-full",
+                                    size: "1",
+                                    "aria-label": "Filter by " + headers[index],
                                     type: "search",
                                     "data-columns": "[" + index + "]"
                                 }
@@ -481,7 +484,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
     });
 }
 ` >}}
-<table id="filter-table">
+<table id="filter-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -544,7 +547,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
     </thead>
     <tbody>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple iMac</td>
+            <td class="font-medium text-heading">Apple iMac</td>
             <td>Computers</td>
             <td>Apple</td>
             <td>$1,299</td>
@@ -553,7 +556,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple iPhone</td>
+            <td class="font-medium text-heading">Apple iPhone</td>
             <td>Mobile Phones</td>
             <td>Apple</td>
             <td>$999</td>
@@ -562,7 +565,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Samsung Galaxy</td>
+            <td class="font-medium text-heading">Samsung Galaxy</td>
             <td>Mobile Phones</td>
             <td>Samsung</td>
             <td>$899</td>
@@ -571,7 +574,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Dell XPS 13</td>
+            <td class="font-medium text-heading">Dell XPS 13</td>
             <td>Computers</td>
             <td>Dell</td>
             <td>$1,099</td>
@@ -580,7 +583,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">HP Spectre x360</td>
+            <td class="font-medium text-heading">HP Spectre x360</td>
             <td>Computers</td>
             <td>HP</td>
             <td>$1,299</td>
@@ -589,7 +592,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Google Pixel 6</td>
+            <td class="font-medium text-heading">Google Pixel 6</td>
             <td>Mobile Phones</td>
             <td>Google</td>
             <td>$799</td>
@@ -598,7 +601,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Sony WH-1000XM4</td>
+            <td class="font-medium text-heading">Sony WH-1000XM4</td>
             <td>Headphones</td>
             <td>Sony</td>
             <td>$349</td>
@@ -607,7 +610,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple AirPods Pro</td>
+            <td class="font-medium text-heading">Apple AirPods Pro</td>
             <td>Headphones</td>
             <td>Apple</td>
             <td>$249</td>
@@ -616,7 +619,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Asus ROG Zephyrus</td>
+            <td class="font-medium text-heading">Asus ROG Zephyrus</td>
             <td>Computers</td>
             <td>Asus</td>
             <td>$1,899</td>
@@ -625,7 +628,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Microsoft Surface Pro 7</td>
+            <td class="font-medium text-heading">Microsoft Surface Pro 7</td>
             <td>Computers</td>
             <td>Microsoft</td>
             <td>$899</td>
@@ -634,7 +637,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Samsung QLED TV</td>
+            <td class="font-medium text-heading">Samsung QLED TV</td>
             <td>Televisions</td>
             <td>Samsung</td>
             <td>$1,299</td>
@@ -643,7 +646,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">LG OLED TV</td>
+            <td class="font-medium text-heading">LG OLED TV</td>
             <td>Televisions</td>
             <td>LG</td>
             <td>$1,499</td>
@@ -652,7 +655,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Canon EOS R5</td>
+            <td class="font-medium text-heading">Canon EOS R5</td>
             <td>Cameras</td>
             <td>Canon</td>
             <td>$3,899</td>
@@ -661,7 +664,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Nikon Z7 II</td>
+            <td class="font-medium text-heading">Nikon Z7 II</td>
             <td>Cameras</td>
             <td>Nikon</td>
             <td>$3,299</td>
@@ -670,7 +673,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple Watch Series 7</td>
+            <td class="font-medium text-heading">Apple Watch Series 7</td>
             <td>Wearables</td>
             <td>Apple</td>
             <td>$399</td>
@@ -679,7 +682,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Fitbit Charge 5</td>
+            <td class="font-medium text-heading">Fitbit Charge 5</td>
             <td>Wearables</td>
             <td>Fitbit</td>
             <td>$179</td>
@@ -688,7 +691,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Dyson V11 Vacuum</td>
+            <td class="font-medium text-heading">Dyson V11 Vacuum</td>
             <td>Home Appliances</td>
             <td>Dyson</td>
             <td>$599</td>
@@ -697,7 +700,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">iRobot Roomba i7+</td>
+            <td class="font-medium text-heading">iRobot Roomba i7+</td>
             <td>Home Appliances</td>
             <td>iRobot</td>
             <td>$799</td>
@@ -706,7 +709,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Bose SoundLink Revolve</td>
+            <td class="font-medium text-heading">Bose SoundLink Revolve</td>
             <td>Speakers</td>
             <td>Bose</td>
             <td>$199</td>
@@ -715,7 +718,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Sonos One</td>
+            <td class="font-medium text-heading">Sonos One</td>
             <td>Speakers</td>
             <td>Sonos</td>
             <td>$219</td>
@@ -724,7 +727,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple iPad Pro</td>
+            <td class="font-medium text-heading">Apple iPad Pro</td>
             <td>Tablets</td>
             <td>Apple</td>
             <td>$1,099</td>
@@ -733,7 +736,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Samsung Galaxy Tab S7</td>
+            <td class="font-medium text-heading">Samsung Galaxy Tab S7</td>
             <td>Tablets</td>
             <td>Samsung</td>
             <td>$649</td>
@@ -742,7 +745,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Amazon Echo Dot</td>
+            <td class="font-medium text-heading">Amazon Echo Dot</td>
             <td>Smart Home</td>
             <td>Amazon</td>
             <td>$49</td>
@@ -751,7 +754,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Google Nest Hub</td>
+            <td class="font-medium text-heading">Google Nest Hub</td>
             <td>Smart Home</td>
             <td>Google</td>
             <td>$89</td>
@@ -760,7 +763,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">PlayStation 5</td>
+            <td class="font-medium text-heading">PlayStation 5</td>
             <td>Gaming Consoles</td>
             <td>Sony</td>
             <td>$499</td>
@@ -769,7 +772,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>Out of Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Xbox Series X</td>
+            <td class="font-medium text-heading">Xbox Series X</td>
             <td>Gaming Consoles</td>
             <td>Microsoft</td>
             <td>$499</td>
@@ -778,7 +781,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>Out of Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Nintendo Switch</td>
+            <td class="font-medium text-heading">Nintendo Switch</td>
             <td>Gaming Consoles</td>
             <td>Nintendo</td>
             <td>$299</td>
@@ -787,7 +790,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple MacBook Pro</td>
+            <td class="font-medium text-heading">Apple MacBook Pro</td>
             <td>Computers</td>
             <td>Apple</td>
             <td>$1,299</td>
@@ -803,7 +806,7 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
 
 By setting the value `sortable` to `true` you'll enable all data rows from the datatable to be sortable by clicking on the table column heading. You can also disable it by setting the same option to `false`.
 
-{{< example agentic="datatables/sorting-data" agentic_label="Sorting data" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/sorting-data" agentic_label="Sorting data" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("sorting-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#sorting-table", {
         searchable: false,
@@ -812,7 +815,7 @@ if (document.getElementById("sorting-table") && typeof simpleDatatables.DataTabl
     });
 }
 ` >}}
-<table id="sorting-table">
+<table id="sorting-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -980,7 +983,7 @@ Pagination is enabled by default for all datatables from Flowbite, however, you 
 
 You can also set the `perPageSelect` option to set the selection options of the table.
 
-{{< example agentic="datatables/table-pagination" agentic_label="Table pagination" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/table-pagination" agentic_label="Table pagination" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("pagination-table") && typeof simpleDatatables.DataTable !== 'undefined') {
     const dataTable = new simpleDatatables.DataTable("#pagination-table", {
         paging: true,
@@ -990,7 +993,7 @@ if (document.getElementById("pagination-table") && typeof simpleDatatables.DataT
     });
 }
 ` >}}
-<table id="pagination-table">
+<table id="pagination-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -1220,7 +1223,7 @@ Use this example to enable the selection of rows by clicking anywhere one of the
 
 Use the `datatable.selectrow` event to write your own code and get the data from the selected table row.
 
-{{< example agentic="datatables/selecting-rows" agentic_label="Selecting rows" class="flex justify-center bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/selecting-rows" agentic_label="Selecting rows" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("selection-table") && typeof simpleDatatables.DataTable !== 'undefined') {
 
     let multiSelect = true;
@@ -1286,7 +1289,7 @@ if (document.getElementById("selection-table") && typeof simpleDatatables.DataTa
     resetTable();
 }
 ` >}}
-<table id="selection-table">
+<table id="selection-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -1458,7 +1461,7 @@ if (document.getElementById("selection-table") && typeof simpleDatatables.DataTa
 
 If you want to enable the export of the table data, you can use the `simpleDatatables.exportCSV` function to export the data as a CSV file. The option is also available for TXT, JSON, and SQL formats.
 
-{{< example agentic="datatables/export-files" agentic_label="Export files" class="dark:bg-gray-900" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
+{{< example agentic="datatables/export-files" agentic_label="Export files" class="bg-neutral-primary" github="plugins/datatables.md" show_dark=true datatables=true disable_init_js=true javascript=`
 if (document.getElementById("export-table") && typeof simpleDatatables.DataTable !== 'undefined') {
 
     const exportCustomCSV = function(dataTable, userOptions = {}) {
@@ -1598,7 +1601,7 @@ if (document.getElementById("export-table") && typeof simpleDatatables.DataTable
     })
 }
 ` >}}
-<table id="export-table">
+<table id="export-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>

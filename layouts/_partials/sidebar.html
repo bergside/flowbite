@@ -28,7 +28,16 @@
               {{- range $doc := $group.pages -}}
                 {{- $doc_slug := $doc.slug | default ($doc.title | urlize) -}}
                 {{- $is_active := and $is_active_group (eq $page_slug $doc_slug) -}}
-                {{- $href := printf "/docs/%s/%s/" $group_slug $doc_slug }}
+                {{- $href := printf "/docs/%s/%s/" $group_slug $doc_slug -}}
+                {{- if $.Params.library -}}
+                  {{- if $is_active -}}
+                    {{- $href = $.RelPermalink -}}
+                  {{- else if in (slice "components" "forms" "plugins" "typography") $group_slug -}}
+                    {{- with site.GetPage (printf "/%s/%s" $group_slug $doc_slug) -}}
+                      {{- if .HasShortcode "example" }}{{ $href = replace $href "/docs/" (printf "/docs/%s/" $.Section) }}{{ end -}}
+                    {{- end -}}
+                  {{- end -}}
+                {{- end }}
                 <li>
                   <a href="{{ $href }}" data-sidebar-item class="py-2 transition-colors duration-200 relative flex items-center flex-wrap font-medium hover:text-heading text-body {{ if $is_active }} !text-fg-brand hover:!text-fg-brand-strong{{ end }}"{{ if $is_active }} aria-current="page"{{ end }}>
                     {{- if eq $group.icons "ai-tools" -}}
