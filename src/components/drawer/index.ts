@@ -210,9 +210,11 @@ class Drawer implements DrawerInterface {
                 ...this._options.backdropClasses.split(' ')
             );
             document.querySelector('body').append(backdropEl);
-            backdropEl.addEventListener('click', () => {
-                this.hide();
-            });
+            if (this._options.backdrop !== 'static') {
+                backdropEl.addEventListener('click', () => {
+                    this.hide();
+                });
+            }
         }
     }
 
@@ -338,9 +340,11 @@ export function initDrawers() {
                         : false
                     : Default.bodyScrolling,
                 backdrop: backdrop
-                    ? backdrop === 'true'
-                        ? true
-                        : false
+                    ? backdrop === 'static'
+                        ? 'static'
+                        : backdrop === 'true'
+                          ? true
+                          : false
                     : Default.backdrop,
                 edge: edge ? (edge === 'true' ? true : false) : Default.edge,
                 edgeOffset: edgeOffset ? edgeOffset : Default.edgeOffset,

@@ -3,7 +3,7 @@ import { DrawerInterface } from './interface';
 export declare type DrawerOptions = {
     placement?: string;
     bodyScrolling?: boolean;
-    backdrop?: boolean;
+    backdrop?: boolean | 'static';
     edge?: boolean;
     edgeOffset?: string;
     backdropClasses?: string;
