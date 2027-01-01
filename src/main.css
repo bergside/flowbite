@@ -12,6 +12,7 @@
 
 @import "./docs.css";
 @source "../static/scripts/insights-consent.js";
+@source "../static/navigation/search.jsx";
 
 html, :host {
 font-family: var(--font-sans);

@@ -180,10 +180,23 @@
             </div>
         </div>
     </div>
-    <div class="mx-auto flex max-w-8xl flex-col gap-2 border-x border-light-subtle px-6 py-12 text-start text-sm text-body md:flex-row md:items-center md:justify-between">
+      <div class="mx-auto flex max-w-8xl flex-col gap-3 border-x border-light-subtle px-6 py-12 text-start text-sm text-body md:flex-row md:items-center md:justify-between">
         <span>© 2019-<span id="currentYear"></span> <a href="/" class="hover:underline">Flowbite™</a> is a registered trademark. All Rights Reserved.</span>
-        <span>Product maintained by <a href="https://www.bergside.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-heading hover:underline">Bergside LLC</a>.</span>
-    </div>
+        <div class="flex flex-wrap items-center gap-x-1 gap-y-2 md:justify-end">
+          <span>Product maintained by <a href="https://www.bergside.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-heading hover:underline">Bergside LLC</a></span>
+          <span class="inline-flex items-center gap-2">
+            and built by
+            <span class="inline-flex -space-x-2">
+              <a href="https://x.com/zoltanszogyenyi" target="_blank" rel="noopener noreferrer" class="relative z-10 rounded-full" title="Zoltán Szőgyényi">
+                <img src="/images/avatars/zoltan-szogyenyi.jpg" alt="Zoltán Szőgyényi" width="28" height="28" loading="lazy" class="size-7 rounded-full border-2 border-buffer object-cover" />
+              </a>
+              <a href="https://x.com/roberttanislav" target="_blank" rel="noopener noreferrer" class="relative rounded-full" title="Robert Tanislav">
+                <img src="/images/avatars/robert-tanislav.jpg" alt="Robert Tanislav" width="28" height="28" loading="lazy" class="size-7 rounded-full border-2 border-buffer object-cover" />
+              </a>
+            </span>
+          </span>
+        </div>
+      </div>
 </footer>
 <div data-insights-prompt></div>
 <script defer src="{{ index (partialCached "docs-assets.html" .) "scripts/insights-consent.js" }}"></script>

@@ -1,17 +1,16 @@
 
-:root {
-    --shiki-foreground: #e1e4e8;               /* General editor foreground */
-    --shiki-background: #24292e;               /* Editor background */
-
-    --shiki-token-constant: var(--color-shiki-fg-brand);           /* constants, numbers, enums #79b8ff */
-    --shiki-token-string: var(--color-shiki-fg-brand-subtle);             /* #9ecbff string literals */
-    --shiki-token-comment: #6a737d;            /* comments */
-    --shiki-token-keyword: #f97583;            /* keywords (if, return, etc.) */
-    --shiki-token-parameter: #e1e4e8;          /* function parameters */
-    --shiki-token-function: #b392f0;           /* function & entity names */
-    --shiki-token-string-expression: var(--color-shiki-fg-brand);  /* string interpolation / embedded expressions #79b8ff */
-    --shiki-token-punctuation: #e1e4e8;        /* default text / punctuation */
-    --shiki-token-link: var(--color-shiki-fg-brand);               /* links and URLs #79b8ff */
+.shiki-code-block {
+    --shiki-foreground: var(--color-heading);
+    --shiki-background: var(--color-neutral-primary);
+    --shiki-token-constant: var(--color-fg-warning);
+    --shiki-token-string: var(--color-fg-success-strong);
+    --shiki-token-comment: var(--color-body);
+    --shiki-token-keyword: var(--color-fg-brand-strong);
+    --shiki-token-parameter: var(--color-heading);
+    --shiki-token-function: var(--color-fg-brand-strong);
+    --shiki-token-string-expression: var(--color-fg-success-strong);
+    --shiki-token-punctuation: var(--color-body);
+    --shiki-token-link: var(--color-fg-brand-strong);
 }
 
 #mainContent > .docs-release-timeline {
@@ -477,146 +476,6 @@
     font-weight: 600;
     line-height: 16px;
     white-space: nowrap;
-}
-
-/* Search */
-
-.DocSearch.DocSearch-Button {
-	@apply p-3 m-0 md:w-full border-buffer items-center justify-center focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-body md:justify-between h-[36px] w-[36px] md:bg-neutral-secondary-soft bg-neutral-primary rounded-base border md:border-default md:border-solid xl:pl-3 flex hover:bg-neutral-tertiary;
-	box-shadow: none;
-}
-
-.DocSearch-Button-Placeholder {
-	@apply text-sm font-normal text-body;
-}
-
-.DocSearch-Search-Icon {
-	@apply text-body w-3 h-3;
-}
-
-.DocSearch-MagnifierLabel .DocSearch-Search-Icon {
-	@apply w-3 h-3;
-}
-
-.DocSearch-Hit-icon {
-	@apply text-body-subtle;
-}
-
-.DocSearch-Button-Keys {
-	@apply items-center min-w-0;
-}
-
-.DocSearch-Button-Key:first-child {
-	@apply me-px;
-}
-
-.DocSearch-Button-Key {
-	@apply top-auto m-0 h-auto w-auto border-0 bg-transparent bg-none p-0 text-xs font-normal text-body shadow-none;
-	--docsearch-key-pressed-shadow: none;
-	transform: none;
-}
-
-.DocSearch-Button .DocSearch-Search-Icon {
-	@apply text-body w-4 h-4;
-}
-.DocSearch-Hits mark {
-	@apply text-fg-brand dark:text-white decoration-2 underline-offset-2 decoration-brand dark:decoration-white;
-}
-
-.DocSearch-Hit[aria-selected=true] a {
-	@apply bg-brand dark:bg-brand;
-}
-
-.DocSearch-Hit-source {
-	@apply pb-1 text-body bg-neutral-primary-medium;
-}
-
-.DocSearch-Container {
-	@apply bg-dark/50 dark:bg-dark/80;
-}
-
-.DocSearch-Modal {
-	@apply mx-auto mt-[1rem] max-h-[calc(100vh-2rem)] w-full max-w-[calc(100vw-2rem)] overflow-hidden shadow-none rounded-lg lg:mt-[4rem] lg:max-h-none lg:max-w-xl bg-transparent;
-}
-
-.DocSearch-SearchBar {
-	@apply p-0 border-b border-default-medium bg-neutral-primary-medium rounded-t-base;
-}
-
-.DocSearch-Form {
-	@apply bg-neutral-primary-medium;
-	box-shadow: none;
-}
-
-.DocSearch-Input {
-	@apply text-sm text-body dark:text-white bg-neutral-primary-medium;
-	box-shadow: none;
-}
-
-.DocSearch-LoadingIndicator svg, .DocSearch-MagnifierLabel svg {
-	@apply w-4 h-4;
-}
-
-.DocSearch-Commands {
-	@apply hidden;
-}
-
-.DocSearch-Footer {
-	@apply h-12 border-t border-default-medium shadow-none bg-neutral-primary-medium rounded-b-base;
-}
-
-.DocSearch-Dropdown {
-	@apply bg-neutral-primary-medium;
-}
-
-.DocSearch-Hit {
-	@apply pb-2 shadow-none;
-}
-
-.DocSearch-Hit a {
-	@apply rounded-lg shadow-none bg-neutral-secondary-strong dark:hover:bg-brand;
-}
-
-.DocSearch-Hit-path {
-	@apply text-body-subtle;
-}
-
-.DocSearch-Hit[aria-selected=true] .DocSearch-Hit-Select-Icon,
-.DocSearch-Hit-action-button {
-	@apply hidden;
-}
-
-.DocSearch-Hit .DocSearch-Hit-action:last-child {
-  @apply w-5 h-5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m10 16 4-4-4-4'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg ... %3E...%3C/svg%3E");
-}
-
-
-.DocSearch-Hit[aria-selected=true] .DocSearch-Hit-action:last-child {
-	@apply stroke-body text-body;
-}
-
-.DocSearch-Screen-Icon,
-.DocSearch-NoResults-Prefill-List,
-.DocSearch-Cancel {
-	@apply hidden;
-}
-
-.DocSearch-Title {
-	@apply mb-1 text-base font-normal text-body;
-}
-
-.DocSearch-Hit-Container {
-	@apply text-body;
-}
-
-.DocSearch-Logo svg {
-	@apply text-body;
-}
-
-.DocSearch-Reset {
-	@apply text-body hover:text-heading;
 }
 
 /* html {

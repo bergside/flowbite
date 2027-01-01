@@ -1,6 +1,6 @@
 import { syncQRCodePreview } from './docs-qr-code-preview';
-// css for docs
-import docsearch from '@docsearch/js';
+import { createElement, createPortal, render } from 'preact/compat';
+import SiteSearch from '../static/navigation/search.jsx';
 import { codeToHtml } from 'shiki';
 import { createCssVariablesTheme } from 'shiki/core';
 import QRCode from 'qrcode';
@@ -27,16 +27,32 @@ const customShikiTheme = createCssVariablesTheme({
     variableDefaults: {},
     fontStyle: true,
 });
+// Use the same tag, attribute and value colors as the Blocks code viewer.
+customShikiTheme.tokenColors.push(
+    {
+        scope: 'entity.name.tag',
+        settings: { foreground: 'var(--shiki-token-keyword)' },
+    },
+    {
+        scope: 'entity.other.attribute-name',
+        settings: { foreground: 'var(--shiki-token-constant)' },
+    }
+);
 
 async function highlightCode(e) {
     // Get the text content instead of innerHTML to preserve HTML entities
     const code = e.textContent;
     const language = e.getAttribute('data-language');
-    const html = await codeToHtml(code, {
-        lang: language,
-        theme: customShikiTheme,
-    });
-    e.innerHTML = html;
+    try {
+        e.innerHTML = await codeToHtml(code, {
+            lang: language,
+            theme: customShikiTheme,
+        });
+    } catch (error) {
+        // Leave the readable source in place if a language fails to load.
+        console.warn('Could not highlight ' + language, error);
+        return;
+    }
     if (code.includes('/docs/images/logo.svg') && e.closest('.code-example')) {
         // Only update the URL token so highlighting and scroll positions stay intact.
         const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
@@ -70,44 +86,32 @@ const highlightObserver =
           );
 
 document.querySelectorAll('.shiki-code-block').forEach((element) => {
-    if (!highlightObserver || !element.closest('[data-code-wrapper]')) {
-        highlightCode(element);
-        return;
-    }
-
     const pre = document.createElement('pre');
     pre.style.backgroundColor = 'var(--shiki-background)';
     pre.style.color = 'var(--shiki-foreground)';
     pre.textContent = element.textContent;
     element.replaceChildren(pre);
-    highlightObserver.observe(pre);
+    if (highlightObserver && element.closest('[data-code-wrapper]')) {
+        highlightObserver.observe(pre);
+    } else {
+        highlightCode(element);
+    }
 });
 
-// Algolia docsearch
-function localSearchResults(items) {
-    return items.map((item) => ({
-        ...item,
-        url: item.url.replace(/^https?:\/\/(?:www\.)?flowbite\.com(?:\/+|$)/i, '/'),
-    }));
+// Both navbar triggers share a single dialog and keyboard shortcut.
+const searchTargets = ['docsearch', 'docsearch-mobile']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+if (searchTargets.length) {
+    const root = document.body.appendChild(document.createElement('div'));
+    render(
+        createElement(SiteSearch, {
+            renderTrigger: (button) =>
+                searchTargets.map((target) => createPortal(button, target)),
+        }),
+        root
+    );
 }
-
-docsearch({
-    container: '#docsearch',
-    transformItems: localSearchResults,
-    appId: 'JUWZAHYJQ9',
-    indexName: 'flowbite',
-    apiKey: '63250f7f96b4ea48c49dbd149aab687c',
-    placeholder: 'Search documentation',
-});
-
-docsearch({
-    container: '#docsearch-mobile',
-    transformItems: localSearchResults,
-    appId: 'JUWZAHYJQ9',
-    indexName: 'flowbite',
-    apiKey: '63250f7f96b4ea48c49dbd149aab687c',
-    placeholder: 'Search documentation',
-});
 
 // copy to clipboard
 const fallbackCopyTextToClipboard = (text) => {

@@ -26,6 +26,7 @@ module.exports = {
     devtool: 'inline-source-map',
     output: {
         filename: '[name].js',
+        chunkFilename: '[id].js?v=[contenthash:12]',
         libraryTarget: 'umd',
         library: 'Flowbite',
         umdNamedDefine: true,
@@ -33,6 +34,22 @@ module.exports = {
     },
     module: {
         rules: [
+            {
+                test: /search\.jsx$/,
+                include: path.resolve(__dirname, 'static/navigation'),
+                resolve: { alias: { react$: 'preact/compat' } },
+                use: {
+                    loader: 'ts-loader',
+                    options: {
+                        transpileOnly: true,
+                        compilerOptions: {
+                            module: 'esnext',
+                            jsx: 'react-jsx',
+                            jsxImportSource: 'preact',
+                        },
+                    },
+                },
+            },
             {
                 test: /\.js$/,
                 enforce: 'pre',
