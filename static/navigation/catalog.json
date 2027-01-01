@@ -22,6 +22,16 @@
         { "title": "E-commerce UI", "href": "/blocks/react/e-commerce/", "description": "Products, carts and checkout" },
         { "title": "Publisher UI", "href": "/blocks/react/publisher/", "description": "Blog posts, articles and comments" }
       ]
+    }, {
+      "technology": "Vue",
+      "href": "/blocks/vue/",
+      "logo": "vue",
+      "items": [
+        { "title": "Marketing UI", "href": "/blocks/vue/marketing/", "description": "Heroes, pricing and testimonials" },
+        { "title": "Application UI", "href": "/blocks/vue/application/", "description": "Tables, forms and navigation" },
+        { "title": "E-commerce UI", "href": "/blocks/vue/e-commerce/", "description": "Products, carts and checkout" },
+        { "title": "Publisher UI", "href": "/blocks/vue/publisher/", "description": "Blog posts, articles and comments" }
+      ]
     }]
   },
   "templates": {
@@ -42,6 +52,14 @@
       "items": [
         { "title": "Landing Pages", "href": "/preview/react-landing-pages/", "description": "SaaS, agency and product sites" },
         { "title": "Admin Dashboard", "href": "/preview/react-admin-dashboard/", "description": "Charts, tables and account pages" }
+      ]
+    }, {
+      "technology": "Vue",
+      "href": "/templates/vue/",
+      "logo": "vue",
+      "items": [
+        { "title": "Landing Pages", "href": "/preview/vue-landing-pages/", "description": "SaaS, agency and product sites" },
+        { "title": "Admin Dashboard", "href": "/preview/vue-admin-dashboard/", "description": "Charts, tables and account pages" }
       ]
     }]
   }

@@ -1,3 +1,5 @@
+import { catalogTechnology } from './catalog.js';
+
 const shortcuts = [
   '/docs/getting-started/quickstart/', '/blocks/', '/icons/', '/illustrations/',
   '/figma/', '/tools/tailwind-cheat-sheet/', '/tools/tailwind-color-generator/', '/pro/#pricing',
@@ -17,10 +19,41 @@ export function prepareSearch(items) {
   }));
 }
 
+// Only filter pages with parallel implementations. Shared docs, articles,
+// icons and setup guides are available in every edition.
+export function searchForTechnology(index, technology) {
+  if (!technology) return index;
+  const pages = new Map(index.filter(item => !item.detail).map(item => [item.href, item]));
+  const results = [];
+  for (const item of index) {
+    const [path, anchor] = item.href.split('#');
+    // Individual block names are indexed once. Keep their exact anchor and
+    // use the corresponding section's destination and technology logo.
+    if (anchor && path.startsWith('/blocks/') && technology !== 'tailwind') {
+      const section = pages.get(path.replace('/blocks/', '/blocks/' + technology + '/'));
+      if (section) results.push({ ...item, href: section.href + '#' + anchor, logo: section.logo });
+      continue;
+    }
+    let edition = catalogTechnology(path);
+    if (path.startsWith('/docs/')) {
+      edition = path.match(/^\/docs\/(react|vue)\//)?.[1];
+      if (!edition && pages.has(path.replace('/docs/', '/docs/' + technology + '/'))) edition = 'tailwind';
+    }
+    if (edition && edition !== technology) continue;
+    // "buttons" should put the Vue Buttons guide ahead of a subsection
+    // called Buttons. Keep the framework in the displayed title and search terms.
+    if (edition && !item.detail && item.name.startsWith(technology + ' ')) {
+      results.push({ ...item, name: item.name.slice(technology.length + 1), context: item.name + ' ' + item.context });
+    } else results.push(item);
+  }
+  return results;
+}
+
 export function searchSite(index, query, category = 'All') {
   const phrase = normalized(query).replace(/^(?:tailwind css|flowbite) (?=\w)/, '').replace(/^docs$/, 'documentation');
   if (!phrase && category === 'All') {
-    return shortcuts.map(href => index.find(item => item.href === href)).filter(Boolean);
+    return shortcuts.map(href => index.find(item => href === '/blocks/'
+      ? /^\/blocks\/(?:(?:react|vue)\/)?$/.test(item.href) : item.href === href)).filter(Boolean);
   }
   const matches = [];
   const words = phrase.split(' ');

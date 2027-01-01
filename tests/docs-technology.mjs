@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
-import { bindCatalogMenu, bindDocsTechnology } from '../static/navigation/catalog.js';
+import { bindCatalogMenu, bindDocsTechnology, selectedTechnology, catalogTechnology, rememberTechnology } from '../static/navigation/catalog.js';
 
 function setup(t, { shared = false, preference } = {}) {
     const path = shared ? '/docs/typography/text-decoration/' : '/docs/react/components/buttons/';
     const navbar = `
-        <details id="docs-version-menu" class="docs-picker" name="docs-technology">
-            <summary aria-label="Documentation version: v5.0.0">v5.0.0</summary>
+        <details id="docs-library-menu" class="docs-picker" name="docs-technology">
+            <summary><img src="/docs/navigation/${shared ? 'tailwind' : 'react'}.svg" alt=""><span>${shared ? 'Tailwind CSS' : 'React'}</span></summary>
             <div>
-                <a href="${path}" aria-current="page">v5.0.0</a>
-                <a href="https://v4.flowbite.com/docs/components/buttons/">v4.0.2</a>
-                <a data-version-fallback href="https://v3.flowbite.com/docs/getting-started/introduction/">v3.1.2</a>
+                <a href="/docs/getting-started/introduction/" data-docs-library="tailwind"${shared ? ' aria-current="true"' : ''}><img src="/docs/navigation/tailwind.svg" alt="">Tailwind CSS</a>
+                <a href="/docs/react/getting-started/introduction/" data-docs-library="react"${shared ? '' : ' aria-current="true"'}><img src="/docs/navigation/react.svg" alt="">React</a>
+                <a href="/docs/vue/getting-started/introduction/" data-docs-library="vue"><img src="/docs/navigation/vue.svg" alt="">Vue</a>
             </div>
         </details>`;
     const content = shared ? `
@@ -25,14 +25,9 @@ function setup(t, { shared = false, preference } = {}) {
             <details class="docs-picker docs-technology" name="docs-technology">
                 <summary><span>React</span></summary>
                 <div>
-                    <details class="docs-versions">
-                        <summary>Tailwind CSS</summary>
-                        <div><div>
-                            <a data-tech="v5" href="/docs/components/buttons/">Flowbite v5</a>
-                            <a data-tech="v3" href="https://v3.flowbite.com/docs/components/buttons/">Flowbite v3</a>
-                        </div></div>
-                    </details>
+                    <a data-tech="v5" href="/docs/components/buttons/">Tailwind CSS</a>
                     <a data-tech="react" aria-current="page" href="/docs/react/components/buttons/">React</a>
+                    <a data-tech="vue" href="/docs/vue/components/buttons/">Vue</a>
                 </div>
             </details>
         </template>
@@ -55,45 +50,53 @@ function setup(t, { shared = false, preference } = {}) {
     if (preference) window.sessionStorage.setItem('flowbite-docs-technology', preference);
     bindDocsTechnology();
     const [first, second] = document.querySelectorAll('.docs-preview-toolbar .docs-technology');
-    return { first, second, navbar: document.getElementById('docs-version-menu'), window, document, location };
+    return { first, second, navbar: document.getElementById('docs-library-menu'), window, document, location };
 }
 
-test('the navbar only switches versions and preserves the section except for fallback links', (t) => {
+test('the navbar links directly to the three introductions and leaves section anchors to the example picker', (t) => {
     const { navbar, first, window, document, location } = setup(t, { preference: 'v5' });
     const trigger = navbar.querySelector('summary');
     assert.equal(window.sessionStorage.getItem('flowbite-docs-technology'), 'react');
     location.hash = 'button-sizes';
     window.dispatchEvent(new window.Event('hashchange'));
-    const [current, previous, fallback] = navbar.querySelectorAll('a');
-    assert.equal(current.href, 'https://flowbite.com/docs/react/components/buttons/#button-sizes');
-    assert.equal(previous.hash, '#button-sizes');
-    assert.equal(fallback.hash, '');
+    const [tailwind, react, vue] = navbar.querySelectorAll('a');
+    for (const link of [tailwind, react, vue]) assert.equal(link.hash, '');
+    assert.equal(trigger.textContent, 'React');
     assert.equal(first.querySelector('[data-tech="v5"]').hash, '#default-button');
     const press = key => document.activeElement.dispatchEvent(new window.KeyboardEvent('keydown', { bubbles: true, key }));
     trigger.focus();
     press('ArrowDown');
-    assert.equal(document.activeElement, current);
+    assert.equal(document.activeElement, tailwind);
     press('ArrowDown');
-    assert.equal(document.activeElement, previous);
+    assert.equal(document.activeElement, react);
+    press('ArrowDown');
+    assert.equal(document.activeElement, vue);
+    press('ArrowDown');
+    assert.equal(document.activeElement, tailwind);
     press('Escape');
     assert.equal(document.activeElement, trigger);
     assert.equal(navbar.open, false);
 });
 
-test('shared guides remember the component edition without changing the version badge', (t) => {
-    const { navbar, document, window, location } = setup(t, { shared: true, preference: 'react' });
+test('shared guides update the logo and keep all three introduction links when restoring a saved library', (t) => {
+    const { navbar, document, window } = setup(t, { shared: true, preference: 'react' });
     const trigger = navbar.querySelector('summary');
     const [buttons, introduction, codex, reactButtons] = document.querySelectorAll('body > a');
-    assert.equal(trigger.textContent, 'v5.0.0');
+    assert.equal(trigger.textContent, 'React');
     assert.equal(buttons.getAttribute('href'), '/docs/react/components/buttons/?ref=intro#default-button');
-    assert.equal(introduction.pathname, '/docs/getting-started/introduction/');
-    assert.equal(navbar.querySelector('[aria-current]').href, location.href);
+    assert.equal(introduction.pathname, '/docs/react/getting-started/introduction/');
+    assert.equal(navbar.querySelector('[aria-current="true"]').dataset.docsLibrary, 'react');
+    assert.equal(trigger.querySelector('img').getAttribute('src').endsWith('/react.svg'), true);
+    assert.equal(navbar.querySelector('[data-docs-library="tailwind"]').pathname, '/docs/getting-started/introduction/');
     assert.equal(codex.pathname, '/docs/ai-tools/codex/');
     window.sessionStorage.setItem('flowbite-docs-technology', 'v5');
     window.dispatchEvent(new window.PageTransitionEvent('pageshow', { persisted: true }));
     assert.equal(buttons.getAttribute('href'), '/docs/components/buttons/?ref=intro#default-button');
+    assert.equal(introduction.pathname, '/docs/getting-started/introduction/');
     assert.equal(reactButtons.pathname, '/docs/react/components/buttons/');
-    assert.equal(trigger.textContent, 'v5.0.0');
+    assert.equal(trigger.textContent, 'Tailwind CSS');
+    assert.ok(trigger.querySelector('img').src.endsWith('/tailwind.svg'));
+    assert.equal(navbar.querySelector('[aria-current="true"]').dataset.docsLibrary, 'tailwind');
 });
 
 test('technology menus keep each example’s anchor and return focus on Escape', (t) => {
@@ -102,7 +105,8 @@ test('technology menus keep each example’s anchor and return focus on Escape',
     assert.equal(document.querySelectorAll('.docs-preview-toolbar .docs-technology').length, 2);
     assert.equal(first.querySelector('summary').getAttribute('aria-label'), 'Example technology: React');
     assert.equal(first.querySelector('[data-tech="v5"]').href, 'https://flowbite.com/docs/components/buttons/#default-button');
-    assert.equal(first.querySelector('[data-tech="v3"]').href, 'https://v3.flowbite.com/docs/components/buttons/#default-button');
+    assert.equal(first.querySelector('[data-tech="vue"]').href, 'https://flowbite.com/docs/vue/components/buttons/#default-button');
+    assert.equal(first.querySelector('details'), null);
     assert.equal(second.querySelector('[data-tech="react"]').hash, '#example-2');
     assert.equal(document.getElementById('example-2'), second.closest('.code-example'));
     location.hash = 'later';
@@ -118,63 +122,30 @@ test('technology menus keep each example’s anchor and return focus on Escape',
     assert.equal(second.open, false);
 });
 
-test('arrow keys and Escape navigate one level at a time', (t) => {
+test('arrow keys cycle through the three technologies and Escape restores focus', (t) => {
     const { first, document, window } = setup(t);
     const trigger = first.querySelector('summary');
-    const tailwind = first.querySelector('.docs-versions > summary');
     const press = key => document.activeElement.dispatchEvent(new window.KeyboardEvent('keydown', { bubbles: true, key }));
     trigger.focus();
-    press('ArrowDown');
-    assert.equal(document.activeElement, tailwind);
-    press('ArrowDown');
-    assert.equal(document.activeElement.dataset.tech, 'react');
+    for (const tech of ['v5', 'react', 'vue', 'v5']) {
+        press('ArrowDown');
+        assert.equal(document.activeElement.dataset.tech, tech);
+    }
     press('ArrowUp');
-    assert.equal(document.activeElement, tailwind);
-    press('ArrowRight');
-    assert.equal(document.activeElement.dataset.tech, 'v5');
-    press('ArrowDown');
-    assert.equal(document.activeElement.dataset.tech, 'v3');
-    press('Escape');
-    assert.equal(document.activeElement, tailwind);
-    assert.equal(first.open, true);
-    assert.equal(first.querySelector('.docs-versions').open, false);
+    assert.equal(document.activeElement.dataset.tech, 'vue');
     press('Escape');
     assert.equal(document.activeElement, trigger);
     assert.equal(first.open, false);
 });
 
-test('versions open on hover with space, flip near the edge, and expand inline on touch', (t) => {
+test('the example picker stays inside the viewport near the right edge', (t) => {
     const { first, window } = setup(t);
-    const versions = first.querySelector('.docs-versions');
-    const tailwind = versions.querySelector('summary');
-    const hover = () => versions.dispatchEvent(Object.assign(new window.Event('pointerenter'), { pointerType: 'mouse' }));
-    first.querySelector('div').getBoundingClientRect = () => ({ left: 760, right: 952, width: 192 });
+    window.innerWidth = 360;
+    const panel = first.querySelector('div');
+    panel.getBoundingClientRect = () => ({ left: 250, right: 442, width: 192 });
     first.open = true;
     first.dispatchEvent(new window.Event('toggle'));
-    assert.equal(first.dataset.flyout, 'left');
-    hover();
-    assert.equal(versions.open, true);
-    versions.dispatchEvent(new window.Event('pointerleave'));
-    assert.equal(versions.open, false);
-    hover();
-    tailwind.click();
-    versions.dispatchEvent(new window.Event('pointerleave'));
-    assert.equal(versions.open, true);
-    tailwind.click();
-    assert.equal(versions.open, false);
-    window.innerWidth = 1280;
-    window.dispatchEvent(new window.Event('resize'));
-    assert.equal(first.dataset.flyout, 'right');
-    window.innerWidth = 360;
-    window.dispatchEvent(new window.Event('resize'));
-    assert.equal(first.dataset.flyout, undefined);
-    hover();
-    assert.equal(versions.open, false);
-    tailwind.click();
-    assert.equal(versions.open, true);
-    first.open = false;
-    first.dispatchEvent(new window.Event('toggle'));
-    assert.equal(versions.open, false);
+    assert.equal(panel.style.translate, '-90px');
 });
 
 test('catalog tabs follow the docs edition, share choices and focus only visible links', (t) => {
@@ -205,6 +176,7 @@ test('catalog tabs follow the docs edition, share choices and focus only visible
     assert.equal(blocks.querySelector('[role="tabpanel"]:not([hidden])').id, 'blocks-react');
     press('ArrowLeft');
     assert.equal(document.activeElement.dataset.technology, 'tailwind');
+    assert.equal(selectedTechnology(), 'tailwind');
     assert.equal(document.activeElement.getAttribute('aria-selected'), 'true');
     press('ArrowDown');
     assert.equal(document.activeElement.pathname, '/blocks/');
@@ -218,5 +190,23 @@ test('catalog tabs follow the docs edition, share choices and focus only visible
     assert.equal(templates.querySelector('[aria-selected="true"]').dataset.technology, 'tailwind');
     templates.querySelector('[data-technology="react"]').click();
     assert.equal(templates.open, true);
+    assert.equal(selectedTechnology(), 'react');
     assert.equal(templates.querySelector('[role="tabpanel"]:not([hidden]) a').pathname, '/templates/react/');
+});
+
+test('technology follows catalog navigation and persists on shared pages until switched', (t) => {
+    setup(t, { shared: true });
+    assert.equal(selectedTechnology(), undefined);
+    for (const [path, expected] of [
+        ['/blocks/vue/marketing/', 'vue'], ['/blog/', 'vue'],
+        ['/templates/react/admin-dashboard/', 'react'], ['/docs/getting-started/vue/', 'react'],
+        ['/docs/vue/getting-started/introduction/', 'vue'], ['/docs/getting-started/quickstart/', 'vue'],
+        ['/docs/react/getting-started/introduction/', 'react'], ['/docs/getting-started/introduction/', 'tailwind'],
+        ['/preview/tailwind-landing-pages/pricing-4/', 'tailwind'],
+        ['/preview/vue-admin-dashboard/', 'vue'], ['/templates/tailwind-css/', 'tailwind'],
+        ['/blocks/react/', 'react'], ['/blocks/application/tables/', 'tailwind'],
+    ]) {
+        rememberTechnology(catalogTechnology(path));
+        assert.equal(selectedTechnology(), expected);
+    }
 });

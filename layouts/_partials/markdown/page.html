@@ -9,6 +9,9 @@
   {{- range partial "guide-links.html" (dict "page" $page "name" (index . 1) "slugs" (index . 2)) -}}
     {{- $link := printf "- [%s](%s%s)" .title $page.Site.Params.homepage .href -}}
     {{- with .description }}{{ $link = printf "%s — %s" $link . }}{{ end -}}
+    {{- if .blocks -}}
+      {{- $link = printf "%s [Blocks](%s%s) · [Templates](%s%s)" $link $page.Site.Params.homepage .blocks $page.Site.Params.homepage .templates -}}
+    {{- end -}}
     {{- $lines = $lines | append $link -}}
   {{- end -}}
   {{- $content = replace $content (index . 0) (delimit $lines "\n") -}}

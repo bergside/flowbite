@@ -15,7 +15,7 @@ start_cards:
     description: Install Flowbite with npm or try it in a page using the CDN.
   - title: Components
     icon: components
-    href: /docs/components/alerts/
+    href: /docs/getting-started/introduction/#components
     description: Explore interactive examples for forms, menus, modals and more.
   - title: Flowbite Blocks
     icon: blocks
@@ -43,6 +43,30 @@ Start with a single component or put together an entire page. Flowbite uses Tail
 
 {{< guide-cards "start" >}}
 
+## Other frameworks
+
+Flowbite’s UI components are also available in **React** and **Vue**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
+
+{{< guide-cards "libraries" >}}
+
+## Tailwind CSS components {#components}
+
+Choose a component to see how it looks and try it out. You can switch between desktop and mobile previews, explore dark mode and copy the example that fits your project.
+
+{{< guide-cards "components" >}}
+
+### Forms
+
+{{< guide-cards "forms" >}}
+
+### Typography
+
+{{< guide-cards "typography" >}}
+
+### Plugins
+
+{{< guide-cards "plugins" >}}
+
 ## AI tools
 
 Connect the [Flowbite MCP server](/docs/getting-started/mcp/) to your editor or coding agent. Your agent can look up patterns as you work and adapt them to your project. Choose your tool for setup and sign-in instructions.
@@ -59,7 +83,7 @@ Use Flowbite to make our dashboard easier to navigate on mobile. Turn the sideba
 
 You can also share a [documentation page in Markdown](/docs/getting-started/llm/) with your agent or point it to a specific [Flowbite block](/blocks/).
 
-## Frameworks and libraries
+## Integration guides {#frameworks-and-libraries}
 
 Choose your stack to see where to install Flowbite, how to load its styles and how to initialize interactive components. For plain HTML, follow the [Quickstart](/docs/getting-started/quickstart/). For typed JavaScript, see the [TypeScript guide](/docs/getting-started/typescript/).
 

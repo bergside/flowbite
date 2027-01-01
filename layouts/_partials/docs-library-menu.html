@@ -1,0 +1,21 @@
+{{- $library := "tailwind" -}}
+{{- $name := "Tailwind CSS" -}}
+{{- with .Params.library -}}
+  {{- $library = $.Section -}}
+  {{- $name = .name -}}
+{{- end -}}
+{{- $libraries := slice (dict "name" "Tailwind CSS" "icon" "tailwind" "href" "/docs/getting-started/introduction/") -}}
+{{- $libraries = $libraries | append (partialCached "guide-links.html" (dict "name" "libraries")) -}}
+<details id="docs-library-menu" class="docs-picker" name="docs-technology">
+  <summary title="Switch component library">
+    <img src="/docs/navigation/{{ $library }}.svg" alt="" width="16" height="16">
+    <span>{{ $name }}</span>
+  </summary>
+  <div>
+    {{- range $libraries }}
+    <a href="{{ .href }}" data-docs-library="{{ .icon }}"{{ if eq $library .icon }} aria-current="true"{{ end }}>
+      <img src="/docs/navigation/{{ .icon }}.svg" alt="" width="16" height="16">{{ .name }}
+    </a>
+    {{- end }}
+  </div>
+</details>

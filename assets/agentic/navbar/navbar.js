@@ -224,6 +224,9 @@ export const flowbiteNavbar = definePrimitive({
                             triggerType: 'none',
                             placement:
                                 trigger.dataset.navbarPlacement || 'bottom',
+                            offsetDistance: Number(
+                                trigger.dataset.navbarOffsetDistance ?? 10
+                            ),
                             onShow: () => external(true),
                             onHide: () => external(false),
                         });

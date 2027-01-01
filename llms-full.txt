@@ -182,7 +182,9 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 
 ## Other guides
 
+- [React UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/react/getting-started/introduction/)
 - [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)
+- [Vue UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/vue/getting-started/introduction/)
 
 ## Public documentation and examples
 
@@ -1440,11 +1442,100 @@ Flowbite is an open-source UI framework for agentic coding. Build websites and a
 Start with a single component or put together an entire page. Flowbite uses Tailwind CSS for styling and JavaScript for interactions such as opening a dropdown or switching tabs.
 
 - [Quickstart](https://flowbite.com/docs/getting-started/quickstart/) — Install Flowbite with npm or try it in a page using the CDN.
-- [Components](https://flowbite.com/docs/components/alerts/) — Explore interactive examples for forms, menus, modals and more.
+- [Components](https://flowbite.com/docs/getting-started/introduction/#components) — Explore interactive examples for forms, menus, modals and more.
 - [Flowbite Blocks](https://flowbite.com/blocks/) — Start with a complete section for a website, dashboard or store.
 - [Figma design files](https://flowbite.com/figma/) — Design with the same colors, spacing and components you use in code.
 - [Flowbite Icons](https://flowbite.com/icons/) — Customize solid and outline icons and copy them as SVG or JSX.
 - [Flowbite Pro](https://flowbite.com/pro/) — Compare editions for premium blocks, templates and design files.
+
+## Other frameworks
+
+Flowbite’s UI components are also available in **React** and **Vue**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
+
+- [React UI components](https://flowbite.com/docs/react/getting-started/introduction/) — Build your React app with interactive components styled with Tailwind CSS. [Blocks](https://flowbite.com/blocks/react/) · [Templates](https://flowbite.com/templates/react/)
+- [Vue UI components](https://flowbite.com/docs/vue/getting-started/introduction/) — Create responsive Vue pages with menus, forms, charts and more. [Blocks](https://flowbite.com/blocks/vue/) · [Templates](https://flowbite.com/templates/vue/)
+
+## Tailwind CSS components {#components}
+
+Choose a component to see how it looks and try it out. You can switch between desktop and mobile previews, explore dark mode and copy the example that fits your project.
+
+- [Accordion](https://flowbite.com/docs/components/accordion/)
+- [Alerts](https://flowbite.com/docs/components/alerts/)
+- [Avatar](https://flowbite.com/docs/components/avatar/)
+- [Badge](https://flowbite.com/docs/components/badge/)
+- [Banner](https://flowbite.com/docs/components/banner/)
+- [Bottom Navigation](https://flowbite.com/docs/components/bottom-navigation/)
+- [Breadcrumb](https://flowbite.com/docs/components/breadcrumb/)
+- [Buttons](https://flowbite.com/docs/components/buttons/)
+- [Button Group](https://flowbite.com/docs/components/button-group/)
+- [Card](https://flowbite.com/docs/components/card/)
+- [Carousel](https://flowbite.com/docs/components/carousel/)
+- [Chat Bubble](https://flowbite.com/docs/components/chat-bubble/)
+- [Clipboard](https://flowbite.com/docs/components/clipboard/)
+- [Datepicker](https://flowbite.com/docs/components/datepicker/)
+- [Device Mockups](https://flowbite.com/docs/components/device-mockups/)
+- [Drawer](https://flowbite.com/docs/components/drawer/)
+- [Dropdowns](https://flowbite.com/docs/components/dropdowns/)
+- [Footer](https://flowbite.com/docs/components/footer/)
+- [Forms](https://flowbite.com/docs/components/forms/)
+- [Gallery](https://flowbite.com/docs/components/gallery/)
+- [Indicators](https://flowbite.com/docs/components/indicators/)
+- [Jumbotron](https://flowbite.com/docs/components/jumbotron/)
+- [KBD](https://flowbite.com/docs/components/kbd/)
+- [List Group](https://flowbite.com/docs/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/components/mega-menu/)
+- [Modal](https://flowbite.com/docs/components/modal/)
+- [Navbar](https://flowbite.com/docs/components/navbar/)
+- [Pagination](https://flowbite.com/docs/components/pagination/)
+- [Popover](https://flowbite.com/docs/components/popover/)
+- [Progress](https://flowbite.com/docs/components/progress/)
+- [Rating](https://flowbite.com/docs/components/rating/)
+- [Sidebar](https://flowbite.com/docs/components/sidebar/)
+- [Skeleton](https://flowbite.com/docs/components/skeleton/)
+- [Speed Dial](https://flowbite.com/docs/components/speed-dial/)
+- [Spinner](https://flowbite.com/docs/components/spinner/)
+- [Stepper](https://flowbite.com/docs/components/stepper/)
+- [Tables](https://flowbite.com/docs/components/tables/)
+- [Tabs](https://flowbite.com/docs/components/tabs/)
+- [Timeline](https://flowbite.com/docs/components/timeline/)
+- [Toast](https://flowbite.com/docs/components/toast/)
+- [Tooltips](https://flowbite.com/docs/components/tooltips/)
+- [Typography](https://flowbite.com/docs/components/typography/)
+- [QR Code](https://flowbite.com/docs/components/qr-code/)
+- [Video](https://flowbite.com/docs/components/video/)
+
+### Forms
+
+- [Input Field](https://flowbite.com/docs/forms/input-field/)
+- [File Input](https://flowbite.com/docs/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/forms/phone-input/)
+- [Select](https://flowbite.com/docs/forms/select/)
+- [Textarea](https://flowbite.com/docs/forms/textarea/)
+- [Timepicker](https://flowbite.com/docs/forms/timepicker/)
+- [Checkbox](https://flowbite.com/docs/forms/checkbox/)
+- [Radio](https://flowbite.com/docs/forms/radio/)
+- [Toggle](https://flowbite.com/docs/forms/toggle/)
+- [Range](https://flowbite.com/docs/forms/range/)
+- [Floating Label](https://flowbite.com/docs/forms/floating-label/)
+
+### Typography
+
+- [Headings](https://flowbite.com/docs/typography/headings/)
+- [Paragraphs](https://flowbite.com/docs/typography/paragraphs/)
+- [Blockquote](https://flowbite.com/docs/typography/blockquote/)
+- [Images](https://flowbite.com/docs/typography/images/)
+- [Lists](https://flowbite.com/docs/typography/lists/)
+- [Links](https://flowbite.com/docs/typography/links/)
+- [Text](https://flowbite.com/docs/typography/text/)
+- [HR](https://flowbite.com/docs/typography/hr/)
+
+### Plugins
+
+- [Charts](https://flowbite.com/docs/plugins/charts/)
+- [Datatables](https://flowbite.com/docs/plugins/datatables/)
+- [WYSIWYG](https://flowbite.com/docs/plugins/wysiwyg/)
 
 ## AI tools
 
@@ -1482,7 +1573,7 @@ Open a page in your project and describe what you want to change. Include the be
 
 You can also share a [documentation page in Markdown](/docs/getting-started/llm/) with your agent or point it to a specific [Flowbite block](/blocks/).
 
-## Frameworks and libraries
+## Integration guides {#frameworks-and-libraries}
 
 Choose your stack to see where to install Flowbite, how to load its styles and how to initialize interactive components. For plain HTML, follow the [Quickstart](/docs/getting-started/quickstart/). For typed JavaScript, see the [TypeScript guide](/docs/getting-started/typescript/).
 
@@ -2314,6 +2405,151 @@ Open [MCP Settings](/dashboard/mcp-settings/) to review tool calls or revoke acc
 
 ---
 
+# React UI Components Library for Tailwind CSS - Flowbite
+
+Build websites and applications with Flowbite’s open-source React UI components, styled with Tailwind CSS. Explore live examples, ready-made blocks and complete page templates.
+
+[Web page](https://flowbite.com/docs/react/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/react/getting-started/introduction/index.md)
+
+<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Getting started {#getting-started-with-react}
+
+Flowbite gives you a collection of ready-made UI components for React. You can try each example right here in the browser, then use it in your own project and change the way it looks with Tailwind CSS.
+
+Whether you’re adding a dropdown to an existing app or designing a new online store, you can start with an individual component, a section of a page or a complete React template.
+
+- [React quickstart](https://flowbite.com/docs/getting-started/react/) — Set up Flowbite and Tailwind CSS in your React project.
+- [React components](https://flowbite.com/docs/react/getting-started/introduction/#components) — Try live examples of buttons, dropdowns, modals and more.
+- [React blocks](https://flowbite.com/blocks/react/) — Put together a storefront, a pricing page or a checkout.
+- [React templates](https://flowbite.com/templates/react/) — Explore complete React dashboards and landing pages.
+- [Figma design files](https://flowbite.com/figma/) — Design with the same components you use in React.
+- [Flowbite Icons](https://flowbite.com/icons/) — Find outline and solid icons for your React app.
+
+## React components {#components}
+
+Let’s say you’re building a product page. You can start with a carousel for the photos, use buttons to let customers pick a size and add an accordion for shipping and returns.
+
+Choose a component below to try it out at different screen sizes and in dark mode. The preview runs the same React component you can copy into your project.
+
+- [Accordion](https://flowbite.com/docs/react/components/accordion/)
+- [Alerts](https://flowbite.com/docs/react/components/alerts/)
+- [Avatar](https://flowbite.com/docs/react/components/avatar/)
+- [Badge](https://flowbite.com/docs/react/components/badge/)
+- [Banner](https://flowbite.com/docs/react/components/banner/)
+- [Bottom Navigation](https://flowbite.com/docs/react/components/bottom-navigation/)
+- [Breadcrumb](https://flowbite.com/docs/react/components/breadcrumb/)
+- [Buttons](https://flowbite.com/docs/react/components/buttons/)
+- [Button Group](https://flowbite.com/docs/react/components/button-group/)
+- [Card](https://flowbite.com/docs/react/components/card/)
+- [Carousel](https://flowbite.com/docs/react/components/carousel/)
+- [Chat Bubble](https://flowbite.com/docs/react/components/chat-bubble/)
+- [Clipboard](https://flowbite.com/docs/react/components/clipboard/)
+- [Datepicker](https://flowbite.com/docs/react/components/datepicker/)
+- [Device Mockups](https://flowbite.com/docs/react/components/device-mockups/)
+- [Drawer](https://flowbite.com/docs/react/components/drawer/)
+- [Dropdowns](https://flowbite.com/docs/react/components/dropdowns/)
+- [Footer](https://flowbite.com/docs/react/components/footer/)
+- [Forms](https://flowbite.com/docs/react/components/forms/)
+- [Gallery](https://flowbite.com/docs/react/components/gallery/)
+- [Indicators](https://flowbite.com/docs/react/components/indicators/)
+- [Jumbotron](https://flowbite.com/docs/react/components/jumbotron/)
+- [KBD](https://flowbite.com/docs/react/components/kbd/)
+- [List Group](https://flowbite.com/docs/react/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/react/components/mega-menu/)
+- [Modal](https://flowbite.com/docs/react/components/modal/)
+- [Navbar](https://flowbite.com/docs/react/components/navbar/)
+- [Pagination](https://flowbite.com/docs/react/components/pagination/)
+- [Popover](https://flowbite.com/docs/react/components/popover/)
+- [Progress](https://flowbite.com/docs/react/components/progress/)
+- [Rating](https://flowbite.com/docs/react/components/rating/)
+- [Sidebar](https://flowbite.com/docs/react/components/sidebar/)
+- [Skeleton](https://flowbite.com/docs/react/components/skeleton/)
+- [Speed Dial](https://flowbite.com/docs/react/components/speed-dial/)
+- [Spinner](https://flowbite.com/docs/react/components/spinner/)
+- [Stepper](https://flowbite.com/docs/react/components/stepper/)
+- [Tables](https://flowbite.com/docs/react/components/tables/)
+- [Tabs](https://flowbite.com/docs/react/components/tabs/)
+- [Timeline](https://flowbite.com/docs/react/components/timeline/)
+- [Toast](https://flowbite.com/docs/react/components/toast/)
+- [Tooltips](https://flowbite.com/docs/react/components/tooltips/)
+- [Typography](https://flowbite.com/docs/react/components/typography/)
+- [QR Code](https://flowbite.com/docs/react/components/qr-code/)
+- [Video](https://flowbite.com/docs/react/components/video/)
+
+### Forms
+
+- [Input Field](https://flowbite.com/docs/react/forms/input-field/)
+- [File Input](https://flowbite.com/docs/react/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/react/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/react/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/react/forms/phone-input/)
+- [Select](https://flowbite.com/docs/react/forms/select/)
+- [Textarea](https://flowbite.com/docs/react/forms/textarea/)
+- [Timepicker](https://flowbite.com/docs/react/forms/timepicker/)
+- [Checkbox](https://flowbite.com/docs/react/forms/checkbox/)
+- [Radio](https://flowbite.com/docs/react/forms/radio/)
+- [Toggle](https://flowbite.com/docs/react/forms/toggle/)
+- [Range](https://flowbite.com/docs/react/forms/range/)
+- [Floating Label](https://flowbite.com/docs/react/forms/floating-label/)
+
+### Typography
+
+- [Headings](https://flowbite.com/docs/react/typography/headings/)
+- [Paragraphs](https://flowbite.com/docs/react/typography/paragraphs/)
+- [Blockquote](https://flowbite.com/docs/react/typography/blockquote/)
+- [Images](https://flowbite.com/docs/react/typography/images/)
+- [Lists](https://flowbite.com/docs/react/typography/lists/)
+- [Links](https://flowbite.com/docs/react/typography/links/)
+- [Text](https://flowbite.com/docs/react/typography/text/)
+- [HR](https://flowbite.com/docs/react/typography/hr/)
+
+### Plugins
+
+- [Charts](https://flowbite.com/docs/react/plugins/charts/)
+- [Datatables](https://flowbite.com/docs/react/plugins/datatables/)
+- [WYSIWYG](https://flowbite.com/docs/react/plugins/wysiwyg/)
+
+## AI tools
+
+Connect the [Flowbite MCP server](/docs/getting-started/mcp/) to a coding tool such as Codex or Claude Code. Your assistant can look up React examples and adapt them to a page you’re already working on. Choose your tool below to get started.
+
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+### Try a prompt
+
+Tell your assistant which page you’re working on and what you’d like to keep from the existing design.
+
+> Use Flowbite React components to add a size and color filter to my store. Keep the existing product cards. Show the filters in a sidebar on desktop and in a drawer on mobile, with a way to clear all filters.
+
+## Design resources
+
+If you’re working with a designer, open the Flowbite design system in Figma alongside the React examples. You’ll find the same button sizes, colors and states in both places. That makes it easier to agree on details like how a shopper can tell which size is selected or when an item is sold out.
+
+---
+
 # Replit MCP integration - Flowbite
 
 Add the Flowbite MCP server to Replit Agent and use Tailwind CSS layout examples to build application pages that work with your existing routes and data
@@ -2624,37 +2860,37 @@ Use this example to remove the background color and rounded borders from the acc
 ```html
 <div id="accordion-flush" data-accordion="collapse" data-active-classes="bg-neutral-primary text-heading" data-inactive-classes="text-body">
   <h2 id="accordion-flush-heading-1">
-    <button type="button" class="flex items-center justify-between w-full py-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-flush-body-1" aria-expanded="true" aria-controls="accordion-flush-body-1">
+    <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-flush-body-1" aria-expanded="true" aria-controls="accordion-flush-body-1">
       <span>What is Flowbite?</span>
       <svg data-accordion-icon class="w-5 h-5 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 15 7-7 7 7"/></svg>
     </button>
   </h2>
   <div id="accordion-flush-body-1" class="hidden" aria-labelledby="accordion-flush-heading-1">
-    <div class="py-5 border-b border-default text-body">
+    <div class="p-5 border-b border-default text-body">
       <p class="mb-2">Flowbite is an open-source library of interactive components built on top of Tailwind CSS including buttons, dropdowns, modals, navbars, and more.</p>
       <p>Check out this guide to learn how to <a href="/docs/getting-started/introduction/" class="text-fg-brand hover:underline">get started</a> and start developing websites even faster with components on top of Tailwind CSS.</p>
     </div>
   </div>
   <h2 id="accordion-flush-heading-2">
-    <button type="button" class="flex items-center justify-between w-full py-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-flush-body-2" aria-expanded="false" aria-controls="accordion-flush-body-2">
+    <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-flush-body-2" aria-expanded="false" aria-controls="accordion-flush-body-2">
       <span>Is there a Figma file available?</span>
       <svg data-accordion-icon class="w-5 h-5 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 15 7-7 7 7"/></svg>
     </button>
   </h2>
   <div id="accordion-flush-body-2" class="hidden" aria-labelledby="accordion-flush-heading-2">
-    <div class="py-5 border-b border-default text-body">
+    <div class="p-5 border-b border-default text-body">
       <p class="mb-2">Flowbite is first conceptualized and designed using the Figma software so everything you see in the library has a design equivalent in our Figma file.</p>
       <p>Check out the <a href="https://flowbite.com/figma/" class="text-fg-brand hover:underline">Figma design system</a> based on the utility classes from Tailwind CSS and components from Flowbite.</p>
     </div>
   </div>
   <h2 id="accordion-flush-heading-3">
-    <button type="button" class="flex items-center justify-between w-full py-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-flush-body-3" aria-expanded="false" aria-controls="accordion-flush-body-3">
+    <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-flush-body-3" aria-expanded="false" aria-controls="accordion-flush-body-3">
       <span>What are the differences between Flowbite and Tailwind UI?</span>
       <svg data-accordion-icon class="w-5 h-5 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 15 7-7 7 7"/></svg>
     </button>
   </h2>
   <div id="accordion-flush-body-3" class="hidden" aria-labelledby="accordion-flush-heading-3">
-    <div class="py-5 text-body border-b border-default">
+    <div class="p-5 text-body border-b border-default">
       <p class="mb-2">The main difference is that the core components from Flowbite are open source under the MIT license, whereas Tailwind UI is a paid product. Another difference is that Flowbite relies on smaller and standalone components, whereas Tailwind UI offers sections of pages.</p>
       <p class="mb-2">However, we actually recommend using both Flowbite, Flowbite Pro, and even Tailwind UI as there is no technical reason stopping you from using the best of two worlds.</p>
       <p class="mb-2">Learn more about these technologies:</p>
@@ -2684,18 +2920,18 @@ Use the `data-accordion-icon` data attribute to optionally set an element to rot
 ```html
 <div id="accordion-arrow" data-accordion="collapse" data-active-classes="bg-neutral-primary text-heading" data-inactive-classes="text-body">
   <h2 id="accordion-arrow-heading-1">
-    <button type="button" class="flex items-center justify-between w-full py-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-arrow-body-1" aria-expanded="true" aria-controls="accordion-arrow-body-1">
+    <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-arrow-body-1" aria-expanded="true" aria-controls="accordion-arrow-body-1">
       <span>Accordion without an arrow</span>
     </button>
   </h2>
   <div id="accordion-arrow-body-1" class="hidden" aria-labelledby="accordion-arrow-heading-1">
-    <div class="py-5 border-b border-default text-body">
+    <div class="p-5 border-b border-default text-body">
       <p class="mb-2">Flowbite is an open-source library of interactive components built on top of Tailwind CSS including buttons, dropdowns, modals, navbars, and more.</p>
       <p>Check out this guide to learn how to <a href="/docs/getting-started/introduction/" class="text-fg-brand hover:underline">get started</a> and start developing websites even faster with components on top of Tailwind CSS.</p>
     </div>
   </div>
   <h2 id="accordion-arrow-heading-2">
-    <button type="button" class="flex items-center justify-between w-full py-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-arrow-body-2" aria-expanded="false" aria-controls="accordion-arrow-body-2">
+    <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-arrow-body-2" aria-expanded="false" aria-controls="accordion-arrow-body-2">
       <span>Accordion with another icon</span>
       <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
@@ -2703,19 +2939,19 @@ Use the `data-accordion-icon` data attribute to optionally set an element to rot
     </button>
   </h2>
   <div id="accordion-arrow-body-2" class="hidden" aria-labelledby="accordion-arrow-heading-2">
-    <div class="py-5 border-b border-default text-body">
+    <div class="p-5 border-b border-default text-body">
       <p class="mb-2">Flowbite is first conceptualized and designed using the Figma software so everything you see in the library has a design equivalent in our Figma file.</p>
       <p>Check out the <a href="https://flowbite.com/figma/" class="text-fg-brand hover:underline">Figma design system</a> based on the utility classes from Tailwind CSS and components from Flowbite.</p>
     </div>
   </div>
   <h2 id="accordion-arrow-heading-3">
-    <button type="button" class="flex items-center justify-between w-full py-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-arrow-body-3" aria-expanded="false" aria-controls="accordion-arrow-body-3">
+    <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body border-b border-default gap-3" data-accordion-target="#accordion-arrow-body-3" aria-expanded="false" aria-controls="accordion-arrow-body-3">
       <span>Accordion without arrow rotation</span>
       <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
     </button>
   </h2>
   <div id="accordion-arrow-body-3" class="hidden" aria-labelledby="accordion-arrow-heading-3">
-    <div class="py-5 text-body border-b border-default">
+    <div class="p-5 text-body border-b border-default">
       <p class="mb-2">The main difference is that the core components from Flowbite are open source under the MIT license, whereas Tailwind UI is a paid product. Another difference is that Flowbite relies on smaller and standalone components, whereas Tailwind UI offers sections of pages.</p>
       <p class="mb-2">However, we actually recommend using both Flowbite, Flowbite Pro, and even Tailwind UI as there is no technical reason stopping you from using the best of two worlds.</p>
       <p class="mb-2">Learn more about these technologies:</p>
@@ -13058,7 +13294,7 @@ Use this example to show a simple chat bubble with a text message, user profile 
       <p class="text-sm py-2.5 text-body">That's awesome. I think our users will really appreciate the improvements.</p>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13145,7 +13381,7 @@ This example can be used to show a voice note message with control buttons and a
       </div>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="shrink-0 inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="shrink-0 inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13236,7 +13472,7 @@ Use this example to send a file attachment inside a chat bubble with the ability
          <span class="text-sm text-body">Delivered</span>
       </div>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13302,7 +13538,7 @@ This example can be used to show an image attachment with a download button when
          <span class="text-sm text-body">Delivered</span>
       </div>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13411,7 +13647,7 @@ Use this example to show an image gallery based on a grid layout with the abilit
          </div>
       </div>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13470,7 +13706,7 @@ Use this example to show a OG preview of the URL that is being shared inside the
       </a>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13524,7 +13760,7 @@ Use this example to show a text message with the user profile and timestamp outs
       </div>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13613,7 +13849,7 @@ This example can be used to show a voice note with the user profile and timestam
         </div>
         <span class="text-sm text-body">Delivered</span>
     </div>
-    <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+    <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
     </button>
     <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13704,7 +13940,7 @@ Use this example to show a file attachment with the user profile and timestamp o
       </div>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13770,7 +14006,7 @@ This example can be used to send an image attachment with the user profile outsi
       </div>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13879,7 +14115,7 @@ Use this example to show an image gallery with the user profile and timestamp ou
       </div>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -13940,7 +14176,7 @@ Use this example to show a URL preview with the user profile and timestamp outsi
       </div>
       <span class="text-sm text-body">Delivered</span>
    </div>
-   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+   <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
       <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
    </button>
    <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
@@ -17018,7 +17254,7 @@ Use this example to show table data with default sorting and pagination function
 
 
 ```html
-<table id="default-table">
+<table id="default-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -17202,7 +17438,7 @@ Set the `searchable` option to `true` to enable the search functionality for all
 
 
 ```html
-<table id="search-table">
+<table id="search-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -17428,7 +17664,7 @@ To enable filtering data based on a search query for each column you need to cop
 
 
 ```html
-<table id="filter-table">
+<table id="filter-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -17491,7 +17727,7 @@ To enable filtering data based on a search query for each column you need to cop
     </thead>
     <tbody>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple iMac</td>
+            <td class="font-medium text-heading">Apple iMac</td>
             <td>Computers</td>
             <td>Apple</td>
             <td>$1,299</td>
@@ -17500,7 +17736,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple iPhone</td>
+            <td class="font-medium text-heading">Apple iPhone</td>
             <td>Mobile Phones</td>
             <td>Apple</td>
             <td>$999</td>
@@ -17509,7 +17745,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Samsung Galaxy</td>
+            <td class="font-medium text-heading">Samsung Galaxy</td>
             <td>Mobile Phones</td>
             <td>Samsung</td>
             <td>$899</td>
@@ -17518,7 +17754,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Dell XPS 13</td>
+            <td class="font-medium text-heading">Dell XPS 13</td>
             <td>Computers</td>
             <td>Dell</td>
             <td>$1,099</td>
@@ -17527,7 +17763,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">HP Spectre x360</td>
+            <td class="font-medium text-heading">HP Spectre x360</td>
             <td>Computers</td>
             <td>HP</td>
             <td>$1,299</td>
@@ -17536,7 +17772,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Google Pixel 6</td>
+            <td class="font-medium text-heading">Google Pixel 6</td>
             <td>Mobile Phones</td>
             <td>Google</td>
             <td>$799</td>
@@ -17545,7 +17781,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Sony WH-1000XM4</td>
+            <td class="font-medium text-heading">Sony WH-1000XM4</td>
             <td>Headphones</td>
             <td>Sony</td>
             <td>$349</td>
@@ -17554,7 +17790,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple AirPods Pro</td>
+            <td class="font-medium text-heading">Apple AirPods Pro</td>
             <td>Headphones</td>
             <td>Apple</td>
             <td>$249</td>
@@ -17563,7 +17799,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Asus ROG Zephyrus</td>
+            <td class="font-medium text-heading">Asus ROG Zephyrus</td>
             <td>Computers</td>
             <td>Asus</td>
             <td>$1,899</td>
@@ -17572,7 +17808,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Microsoft Surface Pro 7</td>
+            <td class="font-medium text-heading">Microsoft Surface Pro 7</td>
             <td>Computers</td>
             <td>Microsoft</td>
             <td>$899</td>
@@ -17581,7 +17817,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Samsung QLED TV</td>
+            <td class="font-medium text-heading">Samsung QLED TV</td>
             <td>Televisions</td>
             <td>Samsung</td>
             <td>$1,299</td>
@@ -17590,7 +17826,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">LG OLED TV</td>
+            <td class="font-medium text-heading">LG OLED TV</td>
             <td>Televisions</td>
             <td>LG</td>
             <td>$1,499</td>
@@ -17599,7 +17835,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Canon EOS R5</td>
+            <td class="font-medium text-heading">Canon EOS R5</td>
             <td>Cameras</td>
             <td>Canon</td>
             <td>$3,899</td>
@@ -17608,7 +17844,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Nikon Z7 II</td>
+            <td class="font-medium text-heading">Nikon Z7 II</td>
             <td>Cameras</td>
             <td>Nikon</td>
             <td>$3,299</td>
@@ -17617,7 +17853,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple Watch Series 7</td>
+            <td class="font-medium text-heading">Apple Watch Series 7</td>
             <td>Wearables</td>
             <td>Apple</td>
             <td>$399</td>
@@ -17626,7 +17862,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Fitbit Charge 5</td>
+            <td class="font-medium text-heading">Fitbit Charge 5</td>
             <td>Wearables</td>
             <td>Fitbit</td>
             <td>$179</td>
@@ -17635,7 +17871,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Dyson V11 Vacuum</td>
+            <td class="font-medium text-heading">Dyson V11 Vacuum</td>
             <td>Home Appliances</td>
             <td>Dyson</td>
             <td>$599</td>
@@ -17644,7 +17880,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">iRobot Roomba i7+</td>
+            <td class="font-medium text-heading">iRobot Roomba i7+</td>
             <td>Home Appliances</td>
             <td>iRobot</td>
             <td>$799</td>
@@ -17653,7 +17889,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Bose SoundLink Revolve</td>
+            <td class="font-medium text-heading">Bose SoundLink Revolve</td>
             <td>Speakers</td>
             <td>Bose</td>
             <td>$199</td>
@@ -17662,7 +17898,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Sonos One</td>
+            <td class="font-medium text-heading">Sonos One</td>
             <td>Speakers</td>
             <td>Sonos</td>
             <td>$219</td>
@@ -17671,7 +17907,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple iPad Pro</td>
+            <td class="font-medium text-heading">Apple iPad Pro</td>
             <td>Tablets</td>
             <td>Apple</td>
             <td>$1,099</td>
@@ -17680,7 +17916,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Samsung Galaxy Tab S7</td>
+            <td class="font-medium text-heading">Samsung Galaxy Tab S7</td>
             <td>Tablets</td>
             <td>Samsung</td>
             <td>$649</td>
@@ -17689,7 +17925,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Amazon Echo Dot</td>
+            <td class="font-medium text-heading">Amazon Echo Dot</td>
             <td>Smart Home</td>
             <td>Amazon</td>
             <td>$49</td>
@@ -17698,7 +17934,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Google Nest Hub</td>
+            <td class="font-medium text-heading">Google Nest Hub</td>
             <td>Smart Home</td>
             <td>Google</td>
             <td>$89</td>
@@ -17707,7 +17943,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">PlayStation 5</td>
+            <td class="font-medium text-heading">PlayStation 5</td>
             <td>Gaming Consoles</td>
             <td>Sony</td>
             <td>$499</td>
@@ -17716,7 +17952,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>Out of Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Xbox Series X</td>
+            <td class="font-medium text-heading">Xbox Series X</td>
             <td>Gaming Consoles</td>
             <td>Microsoft</td>
             <td>$499</td>
@@ -17725,7 +17961,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>Out of Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Nintendo Switch</td>
+            <td class="font-medium text-heading">Nintendo Switch</td>
             <td>Gaming Consoles</td>
             <td>Nintendo</td>
             <td>$299</td>
@@ -17734,7 +17970,7 @@ To enable filtering data based on a search query for each column you need to cop
             <td>In Stock</td>
         </tr>
         <tr>
-            <td class="font-medium text-heading whitespace-nowrap">Apple MacBook Pro</td>
+            <td class="font-medium text-heading">Apple MacBook Pro</td>
             <td>Computers</td>
             <td>Apple</td>
             <td>$1,299</td>
@@ -17748,6 +17984,7 @@ To enable filtering data based on a search query for each column you need to cop
 
 ```javascript
 if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable !== 'undefined') {
+    const headers = Array.from(document.getElementById("filter-table").tHead.rows[0].cells, th => th.textContent.trim())
     const dataTable = new simpleDatatables.DataTable("#filter-table", {
         tableRender: (_data, table, type) => {
             if (type === "print") {
@@ -17765,7 +18002,9 @@ if (document.getElementById("filter-table") && typeof simpleDatatables.DataTable
                             {
                                 nodeName: "INPUT",
                                 attributes: {
-                                    class: "datatable-input",
+                                    class: "datatable-input w-full",
+                                    size: "1",
+                                    "aria-label": "Filter by " + headers[index],
                                     type: "search",
                                     "data-columns": "[" + index + "]"
                                 }
@@ -17787,7 +18026,7 @@ By setting the value `sortable` to `true` you'll enable all data rows from the d
 
 
 ```html
-<table id="sorting-table">
+<table id="sorting-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -17968,7 +18207,7 @@ You can also set the `perPageSelect` option to set the selection options of the 
 
 
 ```html
-<table id="pagination-table">
+<table id="pagination-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -18212,7 +18451,7 @@ Use the `datatable.selectrow` event to write your own code and get the data from
 
 
 ```html
-<table id="selection-table">
+<table id="selection-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -18454,7 +18693,7 @@ If you want to enable the export of the table data, you can use the `simpleDatat
 
 
 ```html
-<table id="export-table">
+<table id="export-table" class="[&_th]:px-3! [&_td]:px-3!">
     <thead>
         <tr>
             <th>
@@ -22283,7 +22522,7 @@ Use this example to enable multi-level dropdown menus by adding stacked elements
         <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Dashboard</a>
       </li>
       <li>
-        <button id="doubleDropdownButton" data-dropdown-toggle="doubleDropdown" data-dropdown-placement="right-start" type="button" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+        <button id="doubleDropdownButton" data-dropdown-toggle="doubleDropdown" data-dropdown-placement="right-start" data-dropdown-offset-distance="18" type="button" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
           Dropdown
           <svg class="h-4 w-4 ms-auto rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
         </button>
@@ -33208,7 +33447,7 @@ Use this example to show multiple layers of dropdown menu by stacking them insid
                     <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Dashboard</a>
                   </li>
                   <li>
-                    <button id="doubleDropdownButton" data-dropdown-toggle="doubleDropdown" data-dropdown-placement="right-start" type="button" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+                    <button id="doubleDropdownButton" data-dropdown-toggle="doubleDropdown" data-dropdown-placement="right-start" data-dropdown-offset-distance="18" type="button" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
                       Dropdown
                       <svg class="h-4 w-4 ms-auto rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
                     </button>
@@ -56167,6 +56406,26 @@ Vue.js is a popular front-end library based on reactivity and declarative render
 
 By installing Tailwind CSS and Flowbite you can build your project even faster using the utility-first approach from Tailwind and the interactive UI components from Flowbite, such as modals, tables, dropdowns, datepickers, and more.
 
+## Copy Vue components {#copy-vue}
+
+If you already use Vue 3.5 or later, Tailwind CSS v4 and Flowbite v5, open [Vue buttons](/docs/vue/components/buttons/) or [Vue dropdowns](/docs/vue/components/dropdowns/) and choose **Copy** in the Vue tab. Save the entire example as `MyButton.vue` in your components directory. Import it from a parent component and use it in the template.
+
+
+```html
+<script setup>
+import MyButton from './components/MyButton.vue'
+</script>
+
+<template>
+  <MyButton />
+</template>
+```
+
+
+Some examples include an install command at the top of the file. Run it in your project to add the dependencies. Interactive examples initialize their controls when Vue mounts the component, so you can skip a second call to `initFlowbite()`.
+
+You can also copy a complete [Vue block](/blocks/vue/) or start with a [Vue template](/templates/vue/). When a download includes images, copy the assets to the public directory in your project.
+
 ## Create a Vue project
 
 Follow the next steps to install Tailwind CSS (with v4) and Flowbite with Vue 3 and Vite.
@@ -59666,6 +59925,151 @@ Attach the file you’re editing and the component that defines your theme to th
 For the terminal version of Copilot, follow the [GitHub Copilot CLI guide](/docs/ai-tools/github-copilot/).
 
 Open [MCP Settings](/dashboard/mcp-settings/) to review tool calls or revoke access. Your connected apps share the [monthly allowance](/docs/getting-started/mcp/#usage-limits) for your Flowbite account.
+
+---
+
+# Vue UI Components Library for Tailwind CSS - Flowbite
+
+Create responsive websites and dashboards with Flowbite’s open-source Vue UI components and Tailwind CSS. Explore live examples, Vue blocks and page templates.
+
+[Web page](https://flowbite.com/docs/vue/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/vue/getting-started/introduction/index.md)
+
+<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Getting started {#getting-started-with-vue}
+
+Flowbite is a collection of open-source UI components for Vue, from buttons and form fields to interactive charts and data tables. Each example runs in Vue, so you can try it out before bringing it into your application.
+
+You can use a single component on a page you’ve already built or start a new project with one of the Vue blocks and templates. They all use Tailwind CSS, so you can customize the colors, typography and spacing across your application.
+
+- [Vue quickstart](https://flowbite.com/docs/getting-started/vue/) — Add Flowbite and Tailwind CSS to your Vue project.
+- [Vue components](https://flowbite.com/docs/vue/getting-started/introduction/#components) — Try interactive menus, datepickers, tables and more.
+- [Vue blocks](https://flowbite.com/blocks/vue/) — Start with a sign-in form, a navbar or a pricing section.
+- [Vue templates](https://flowbite.com/templates/vue/) — Browse Vue dashboards and ready-made landing pages.
+- [Figma design files](https://flowbite.com/figma/) — Plan your Vue layouts with the Flowbite design system.
+- [Flowbite Icons](https://flowbite.com/icons/) — Choose outline and solid SVGs for your Vue interface.
+
+## Vue components {#components}
+
+Let’s say you’re building a customer directory. You can start with a table, add a search field and use a drawer to show an individual customer’s details without leaving the list.
+
+Choose a component to see how it works in Vue. You can switch from desktop to mobile, try dark mode and copy the example that best fits your page.
+
+- [Accordion](https://flowbite.com/docs/vue/components/accordion/)
+- [Alerts](https://flowbite.com/docs/vue/components/alerts/)
+- [Avatar](https://flowbite.com/docs/vue/components/avatar/)
+- [Badge](https://flowbite.com/docs/vue/components/badge/)
+- [Banner](https://flowbite.com/docs/vue/components/banner/)
+- [Bottom Navigation](https://flowbite.com/docs/vue/components/bottom-navigation/)
+- [Breadcrumb](https://flowbite.com/docs/vue/components/breadcrumb/)
+- [Buttons](https://flowbite.com/docs/vue/components/buttons/)
+- [Button Group](https://flowbite.com/docs/vue/components/button-group/)
+- [Card](https://flowbite.com/docs/vue/components/card/)
+- [Carousel](https://flowbite.com/docs/vue/components/carousel/)
+- [Chat Bubble](https://flowbite.com/docs/vue/components/chat-bubble/)
+- [Clipboard](https://flowbite.com/docs/vue/components/clipboard/)
+- [Datepicker](https://flowbite.com/docs/vue/components/datepicker/)
+- [Device Mockups](https://flowbite.com/docs/vue/components/device-mockups/)
+- [Drawer](https://flowbite.com/docs/vue/components/drawer/)
+- [Dropdowns](https://flowbite.com/docs/vue/components/dropdowns/)
+- [Footer](https://flowbite.com/docs/vue/components/footer/)
+- [Forms](https://flowbite.com/docs/vue/components/forms/)
+- [Gallery](https://flowbite.com/docs/vue/components/gallery/)
+- [Indicators](https://flowbite.com/docs/vue/components/indicators/)
+- [Jumbotron](https://flowbite.com/docs/vue/components/jumbotron/)
+- [KBD](https://flowbite.com/docs/vue/components/kbd/)
+- [List Group](https://flowbite.com/docs/vue/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/vue/components/mega-menu/)
+- [Modal](https://flowbite.com/docs/vue/components/modal/)
+- [Navbar](https://flowbite.com/docs/vue/components/navbar/)
+- [Pagination](https://flowbite.com/docs/vue/components/pagination/)
+- [Popover](https://flowbite.com/docs/vue/components/popover/)
+- [Progress](https://flowbite.com/docs/vue/components/progress/)
+- [Rating](https://flowbite.com/docs/vue/components/rating/)
+- [Sidebar](https://flowbite.com/docs/vue/components/sidebar/)
+- [Skeleton](https://flowbite.com/docs/vue/components/skeleton/)
+- [Speed Dial](https://flowbite.com/docs/vue/components/speed-dial/)
+- [Spinner](https://flowbite.com/docs/vue/components/spinner/)
+- [Stepper](https://flowbite.com/docs/vue/components/stepper/)
+- [Tables](https://flowbite.com/docs/vue/components/tables/)
+- [Tabs](https://flowbite.com/docs/vue/components/tabs/)
+- [Timeline](https://flowbite.com/docs/vue/components/timeline/)
+- [Toast](https://flowbite.com/docs/vue/components/toast/)
+- [Tooltips](https://flowbite.com/docs/vue/components/tooltips/)
+- [Typography](https://flowbite.com/docs/vue/components/typography/)
+- [QR Code](https://flowbite.com/docs/vue/components/qr-code/)
+- [Video](https://flowbite.com/docs/vue/components/video/)
+
+### Forms
+
+- [Input Field](https://flowbite.com/docs/vue/forms/input-field/)
+- [File Input](https://flowbite.com/docs/vue/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/vue/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/vue/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/vue/forms/phone-input/)
+- [Select](https://flowbite.com/docs/vue/forms/select/)
+- [Textarea](https://flowbite.com/docs/vue/forms/textarea/)
+- [Timepicker](https://flowbite.com/docs/vue/forms/timepicker/)
+- [Checkbox](https://flowbite.com/docs/vue/forms/checkbox/)
+- [Radio](https://flowbite.com/docs/vue/forms/radio/)
+- [Toggle](https://flowbite.com/docs/vue/forms/toggle/)
+- [Range](https://flowbite.com/docs/vue/forms/range/)
+- [Floating Label](https://flowbite.com/docs/vue/forms/floating-label/)
+
+### Typography
+
+- [Headings](https://flowbite.com/docs/vue/typography/headings/)
+- [Paragraphs](https://flowbite.com/docs/vue/typography/paragraphs/)
+- [Blockquote](https://flowbite.com/docs/vue/typography/blockquote/)
+- [Images](https://flowbite.com/docs/vue/typography/images/)
+- [Lists](https://flowbite.com/docs/vue/typography/lists/)
+- [Links](https://flowbite.com/docs/vue/typography/links/)
+- [Text](https://flowbite.com/docs/vue/typography/text/)
+- [HR](https://flowbite.com/docs/vue/typography/hr/)
+
+### Plugins
+
+- [Charts](https://flowbite.com/docs/vue/plugins/charts/)
+- [Datatables](https://flowbite.com/docs/vue/plugins/datatables/)
+- [WYSIWYG](https://flowbite.com/docs/vue/plugins/wysiwyg/)
+
+## AI tools
+
+You can also build with Flowbite in tools such as Claude Code and Codex. Connect the [Flowbite MCP server](/docs/getting-started/mcp/) so your assistant can find Vue components and blocks that fit the page you’re working on. Choose your tool for setup instructions.
+
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+### Try a prompt
+
+Describe what someone should be able to do on the page. A detail as simple as keeping the current search can make a big difference when you’re working through a long list.
+
+> Add a customer details drawer to my Vue dashboard using Flowbite. Open it when I select a customer, show their last three orders and keep my search and current page when I close it.
+
+## Design resources
+
+When you plan a dashboard in Figma, try laying out the same view for a laptop and a phone. On the smaller screen you might keep the customer’s name and order status in the table and move the address and order history into the drawer. The Flowbite design files and Vue examples share the same styles, so you can try both layouts before you build the page.
 
 ---
 

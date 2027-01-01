@@ -27,7 +27,7 @@
   background: var(--color-neutral-tertiary-soft);
   border-color: var(--color-default-medium);
 }
-.guide-card:focus-visible {
+.guide-card:focus-visible, .component-card:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
@@ -44,7 +44,7 @@
 }
 .guide-card:is(:hover, :focus-visible) .guide-card-arrow { color: var(--color-fg-brand); }
 .guide-card:dir(rtl) .guide-card-arrow { transform: scaleX(-1); }
-[data-guide-cards="start"] .guide-card {
+:is([data-guide-cards="start"], [data-guide-cards="libraries"]) .guide-card {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-rows: auto auto 1fr;
@@ -53,19 +53,111 @@
   padding: 1.25rem;
 }
 [data-guide-cards="start"] .guide-card-icon { color: var(--color-fg-brand); margin-bottom: .5rem; }
-[data-guide-cards="start"] .guide-card-arrow { grid-area: 1 / 2; }
-[data-guide-cards="start"] .guide-card-title { font-size: 1.0625rem; font-weight: 600; grid-column: span 2; }
+:is([data-guide-cards="start"], [data-guide-cards="libraries"]) .guide-card-arrow { grid-area: 1 / 2; }
+:is([data-guide-cards="start"], [data-guide-cards="libraries"]) .guide-card-title { font-size: 1.0625rem; font-weight: 600; grid-column: span 2; }
 .guide-card-description { grid-column: span 2; color: var(--color-body); font-size: .875rem; line-height: 1.5rem; }
+[data-guide-cards="libraries"] { margin-block: 0 2rem; }
+.guide-library {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-secondary-soft);
+}
+.guide-library .guide-card {
+  flex: 1;
+  border: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.guide-library .guide-card-icon, #mainContent .guide-library img {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+}
+.guide-library .guide-card-icon { margin-bottom: .5rem; }
+.guide-library-links {
+  display: flex;
+  gap: 1.25rem;
+  border-top: 1px solid var(--color-default);
+  padding-inline: 1.25rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--color-fg-brand-strong);
+}
+.guide-library-links a { padding-block: .75rem; }
+.guide-library-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+.component-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem 2.5rem;
+}
+.component-card {
+  overflow: hidden;
+  border: 1px solid var(--color-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-primary);
+  color: var(--color-heading);
+  box-shadow: var(--shadow-xs);
+  transition: border-color .15s;
+}
+.component-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--color-default);
+  background: var(--color-neutral-secondary-soft);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition: background-color .15s;
+}
+.component-label svg { flex: none; color: var(--color-body); }
+.component-label:dir(rtl) svg { transform: scaleX(-1); }
+.component-card:is(:hover, :focus-visible) { border-color: var(--color-brand); }
+.component-card:is(:hover, :focus-visible) .component-label { background: var(--color-neutral-tertiary-soft); }
+.component-card:is(:hover, :focus-visible) svg { color: var(--color-fg-brand); }
+/* SVGs range from narrow badges to full charts. Keep their intrinsic
+   proportions inside the same frame, independent of the image load order. */
+.component-art {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.75;
+  min-height: 7rem;
+  max-height: 12rem;
+}
+#mainContent .component-art img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 80%;
+  height: 68%;
+  object-fit: contain;
+}
+:root:not(.dark) .component-art img:last-child,
+:root.dark .component-art img:first-child { display: none; }
+@media (max-width: 44.99rem) {
+  .component-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .component-label { font-size: .875rem; padding: .625rem .75rem; }
+}
+@media (max-width: 27.99rem) {
+  .component-label svg { display: none; }
+}
+@media (max-width: 22.99rem) {
+  .component-gallery { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 39.99rem) {
-  .guide-cards:not([data-guide-cards="start"]) {
+  .guide-cards:is([data-guide-cards="integrations"], [data-guide-cards="ai-tools"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .625rem;
   }
-  .guide-cards:not([data-guide-cards="start"]) .guide-card {
+  .guide-cards:is([data-guide-cards="integrations"], [data-guide-cards="ai-tools"]) .guide-card {
     flex-direction: column;
     align-items: flex-start;
     padding: .875rem;
     font-size: .875rem;
   }
-  .guide-cards:not([data-guide-cards="start"]) .guide-card-arrow { display: none; }
+  .guide-cards:is([data-guide-cards="integrations"], [data-guide-cards="ai-tools"]) .guide-card-arrow { display: none; }
 }

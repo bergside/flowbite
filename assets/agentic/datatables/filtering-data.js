@@ -19,6 +19,10 @@ export async function initializeFlowbitePlugin({
         document.getElementById('filter-table') &&
         typeof simpleDatatables.DataTable !== 'undefined'
     ) {
+        const headers = Array.from(
+            document.getElementById('filter-table').tHead.rows[0].cells,
+            (th) => th.textContent.trim()
+        );
         const dataTable = capture(
             new simpleDatatables.DataTable('#filter-table', {
                 tableRender: (_data, table, type) => {
@@ -38,7 +42,10 @@ export async function initializeFlowbitePlugin({
                                     {
                                         nodeName: 'INPUT',
                                         attributes: {
-                                            class: 'datatable-input',
+                                            class: 'datatable-input w-full',
+                                            size: '1',
+                                            'aria-label':
+                                                'Filter by ' + headers[index],
                                             type: 'search',
                                             'data-columns': '[' + index + ']',
                                         },

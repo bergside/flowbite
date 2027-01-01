@@ -11,10 +11,7 @@
             <img src="/docs/images/logo-mono.svg" class="h-7 mr-3 group-data-[theme=mono]/root:block hidden" alt="FlowBite Logo" />
             <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white leading-none">Flowbite</span>
           </a>
-          <details id="docs-version-menu" class="docs-picker" name="docs-technology">
-            <summary aria-label="Documentation version: {{ .Site.Params.docs_version }}">{{ .Site.Params.docs_version }}</summary>
-            <div>{{ partial "docs-version-links.html" (dict "page" . "example" false) }}</div>
-          </details>
+          {{ partial "docs-library-menu.html" . }}
         </div>
       </div>
       <div id="docsearch" class="site-search hidden md:ms-3 md:flex md:w-48 md:min-w-24 md:shrink xl:ms-5 xl:w-56 2xl:w-64"></div>

@@ -19,6 +19,7 @@ FORMS = ['input-field', 'file-input', 'search-input', 'number-input', 'phone-inp
 TYPOGRAPHY = ['headings', 'paragraphs', 'blockquote', 'images', 'lists', 'links', 'text', 'hr']
 PLUGINS = ['wysiwyg', 'charts', 'datatables']
 GUIDES = [f'getting-started/{slug}' for slug in ['introduction', 'ui-sdk', 'mcp-ui', 'react', 'mcp', 'llm']]
+GUIDES += [f'{tech}/getting-started/introduction' for tech in ('react', 'vue')]
 AI_GUIDES = sorted(f'ai-tools/{page.stem}' for page in
                    (Path(__file__).resolve().parents[1] / 'content/ai-tools').glob('*.md'))
 GUIDES += AI_GUIDES
@@ -110,6 +111,36 @@ def check_output(project, output):
     intro_md = (output / 'getting-started/introduction/index.md').read_text()
     assert intro_md.startswith(f'# {intro_title}\n')
     assert 'youtube.com/embed/KaLxCiilHns' in intro
+    libraries = intro.split('data-guide-cards="libraries"', 1)[1].split('<h2', 1)[0]
+    assert libraries.count('class="guide-library"') == 2
+    assert intro.index('data-guide-cards="start"') < intro.index('data-guide-cards="libraries"') < intro.index('data-guide-cards="components"')
+    for prefix in ('', 'react/', 'vue/'):
+        base = output / f'{prefix}getting-started/introduction'
+        page = (base / 'index.html').read_text()
+        body = page.split('id="mainContent"', 1)[1].split('aria-label="Previous and next page navigation"', 1)[0]
+        markdown = (base / 'index.md').read_text()
+        picker = page.split('id="docs-library-menu"', 1)[1].split('</summary>', 1)[0]
+        assert f'src="/docs/navigation/{prefix.rstrip("/") or "tailwind"}.svg"' in picker
+        assert body.index('class="intro-video"') < body.index('>Getting started') < body.index('data-guide-cards="start"')
+        assert body.index('data-guide-cards="start"') < body.index('data-guide-cards="components"') < body.index('data-guide-cards="ai-tools"')
+        assert '<pre' not in body and '<code' not in body
+        tools = body.split('data-guide-cards="ai-tools"', 1)[1].split('</div>', 1)[0]
+        assert re.findall(r'href="/docs/(ai-tools/[^/]+)/"', tools) == re.findall(r'href="/docs/(ai-tools/[^/]+)/"', sidebar)
+        assert sorted(re.findall(r'src="/docs/icons/(ai-tools/[^/]+)\.svg"', tools)) == AI_GUIDES
+        assert 'aria-label="Copy prompt"' in body
+        for group, items in [('components', COMPONENTS), ('forms', FORMS), ('typography', TYPOGRAPHY), ('plugins', PLUGINS)]:
+            grid = body.split(f'data-guide-cards="{group}"', 1)[1].split('</div>', 1)[0]
+            targets = [f'/docs/{prefix}{group}/{item}/' for item in items]
+            assert sorted(re.findall(r'class="component-card" href="([^"]+)"', grid)) == sorted(targets)
+            assert all(homepage + href in markdown for href in targets)
+    for tech in ('react', 'vue'):
+        start = f'/docs/{tech}/getting-started/introduction/'
+        for href in (start, f'/blocks/{tech}/', f'/templates/{tech}/'):
+            assert f'href="{href}"' in libraries and homepage + href in intro_md
+        page = (output / f'{tech}/getting-started/introduction/index.html').read_text()
+        assert f'href="{start}" data-sidebar-item' in page
+        assert f'href="/docs/{tech}/components/buttons/" data-sidebar-item' in page
+        assert f'href="/docs/getting-started/{tech}/" data-sidebar-item' in page
     for group in ('ai-tools', 'integrations'):
         navigation = mcp.split(f'id="sidebar-category-{group}"', 1)[1].split('</details>', 1)[0]
         cards = intro.split(f'data-guide-cards="{group}"', 1)[1].split('</div>', 1)[0]
@@ -212,15 +243,16 @@ def check_output(project, output):
 
     dropdowns = (output / 'components/dropdowns/index.html').read_text()
     header = dropdowns.split('<header id="docs-navbar"', 1)[1].split('</header>', 1)[0]
-    assert header.index('docs-version-menu') < header.index('id="docsearch"')
+    assert header.index('docs-library-menu') < header.index('id="docsearch"')
     assert 'docs-technology-menu' not in header and 'data-tech=' not in header
-    assert 'docs-version-logo' not in header
-    assert '>v5.0.0</a>' in header and '>v4.0.2</a>' in header and '>v3.1.2</a>' in header
+    assert 'src="/docs/navigation/tailwind.svg"' in header
+    assert 'docs-version-menu' not in header and 'data-version-fallback' not in header
+    assert re.findall(r'data-docs-library="([^"]+)"', header) == ['tailwind', 'react', 'vue']
     example_picker = dropdowns.split('<template id="example-technology">', 1)[1].split('</template>', 1)[0]
     assert 'href="/docs/react/components/dropdowns/" data-tech="react"' in example_picker
     assert 'href="/docs/components/dropdowns/" data-tech="v5" aria-current="page"' in example_picker
-    assert 'data-tech="v4"' in example_picker and 'data-tech="v3"' in example_picker
-    assert example_picker.count('class="docs-version-logo"') == 3
+    assert 'href="/docs/vue/components/dropdowns/" data-tech="vue"' in example_picker
+    assert re.findall(r'data-tech="([^"]+)"', example_picker) == ['v5', 'react', 'vue']
     assert dropdowns.count('id="example-technology"') == 1
     assert dropdowns.count('data-agentic-component="dropdowns"') == 27
     assert dropdowns.count('>UI SDK</button>') == 27
