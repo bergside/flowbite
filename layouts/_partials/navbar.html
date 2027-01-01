@@ -2,12 +2,8 @@
   <div class="flex items-center justify-between w-full px-3 py-3 mx-auto max-w-8xl lg:gap-3 xl:px-0">
     <div class="flex items-center lg:min-w-0 lg:flex-1">
       <div class="flex items-center justify-between lg:shrink-0">
-        <button id="toggleSidebarMobile" aria-expanded="true" aria-controls="sidebar" class="block me-3 text-body rounded-sm cursor-pointer lg:hidden hover:text-heading hover:bg-neutral-secondary focus:ring-2 focus:ring-neutral-quaternary">
-          <svg id="toggleSidebarMobileHamburger" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
-          <svg id="toggleSidebarMobileClose" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-        </button>
         <div class="docs-brand flex items-center">
-          <a href="/" class="flex me-3">
+          <a href="/" class="flex me-3" aria-label="Flowbite">
             <img src="/docs/images/logo.svg" class="h-7 mr-3 group-data-[theme=modern]/root:block hidden" alt="FlowBite Logo" />
             <img src="/docs/images/logo-minimal.svg" class="h-7 mr-3 group-data-[theme=minimal]/root:block hidden" alt="FlowBite Logo" />
             <img src="/docs/images/logo-enterprise.svg" class="h-7 mr-3 group-data-[theme=enterprise]/root:block hidden" alt="FlowBite Logo" />
@@ -118,8 +114,10 @@
           </li>
         </ul>
     </div>
-      <a href="/pro/#pricing"  class="xl:hidden inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none ml-1 sm:ml-3">Pricing</a>
-      <a href="/pro/#pricing"  class="hidden xl:inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none ml-1 sm:ml-3">Pricing & FAQ</a>
+      <a href="/pro/#pricing" class="docs-pricing inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none ml-1 sm:ml-3">Pricing<span>&nbsp;&amp; FAQ</span></a>
+      <button id="toggleSidebarMobile" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle documentation navigation" class="lg:hidden">
+        <span aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 </header>

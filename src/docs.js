@@ -519,62 +519,60 @@ const alignDocsLayout = () => {
 
 alignDocsLayout();
 
-window.addEventListener('load', () => {
-    const sidenav = document.getElementById('navWrapper');
-    // The active page stays the same when a technology switch adds a fragment.
-    const centerActivePage = () => {
-        const active = sidenav.querySelector('[data-sidebar-item][aria-current="page"]');
-        if (!active || !sidenav.clientHeight) return;
-        sidenav.scrollTop =
-            active.offsetTop - (sidenav.clientHeight - active.clientHeight) / 2;
-    };
-    centerActivePage();
-
-    // sidebar functionality
+function initDocsSidebar() {
+    const toggle = document.getElementById('toggleSidebarMobile');
     const sidebar = document.getElementById('sidebar');
+    const sidenav = document.getElementById('navWrapper');
+    if (!toggle || !sidebar || !sidenav) return;
 
-    const toggleSidebarMobile = (
-        sidebar,
-        sidebarBackdrop,
-        toggleSidebarMobileHamburger,
-        toggleSidebarMobileClose
-    ) => {
-        const hidden = sidebar.classList.toggle('hidden');
-        sidebarBackdrop.classList.toggle('hidden');
-        toggleSidebarMobileHamburger.classList.toggle('hidden');
-        toggleSidebarMobileClose.classList.toggle('hidden');
-        if (!hidden) centerActivePage();
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const centerActivePage = () => {
+        const active = sidenav.querySelector(
+            '[data-sidebar-item][aria-current="page"]'
+        );
+        if (!active || !sidenav.clientHeight) return;
+        sidenav.scrollTop +=
+            active.getBoundingClientRect().top -
+            sidenav.getBoundingClientRect().top -
+            (sidenav.clientHeight - active.clientHeight) / 2;
     };
 
-    const toggleSidebarMobileEl = document.getElementById(
-        'toggleSidebarMobile'
-    );
-    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-    const toggleSidebarMobileHamburger = document.getElementById(
-        'toggleSidebarMobileHamburger'
-    );
-    const toggleSidebarMobileClose = document.getElementById(
-        'toggleSidebarMobileClose'
-    );
+    const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        sidebar.classList.toggle('hidden', !open);
+        if (open || desktop.matches) centerActivePage();
+    };
 
-    toggleSidebarMobileEl.addEventListener('click', () => {
-        toggleSidebarMobile(
-            sidebar,
-            sidebarBackdrop,
-            toggleSidebarMobileHamburger,
-            toggleSidebarMobileClose
-        );
+    toggle.addEventListener('click', () => setOpen(!expanded()));
+    sidebar.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setOpen(false);
     });
-
-    sidebarBackdrop.addEventListener('click', () => {
-        toggleSidebarMobile(
-            sidebar,
-            sidebarBackdrop,
-            toggleSidebarMobileHamburger,
-            toggleSidebarMobileClose
-        );
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented || !expanded())
+            return;
+        setOpen(false);
+        toggle.focus({ preventScroll: true });
     });
+    const closeOutside = (event) => {
+        if (
+            expanded() &&
+            !sidebar.contains(event.target) &&
+            !toggle.contains(event.target)
+        ) {
+            setOpen(false);
+        }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    desktop.addEventListener('change', () => setOpen(false));
+    window.addEventListener('pagehide', () => setOpen(false));
+    window.addEventListener('load', centerActivePage, { once: true });
+}
 
+initDocsSidebar();
+
+window.addEventListener('load', () => {
     // current year
     document.getElementById('currentYear').textContent =
         new Date().getFullYear();

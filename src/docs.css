@@ -376,18 +376,6 @@
     @apply truncate;
 }
 
-@container (width < 20.5rem) {
-    [data-ai-primary] .ai-action-detail {
-        @apply sr-only;
-    }
-}
-
-@container (width < 24rem) {
-    [data-example-ai] > [data-ai-primary] {
-        @apply gap-1 px-1.5;
-    }
-}
-
 [data-example-ai] [role=menuitem] {
     @apply flex w-full items-center gap-2.5 rounded-base px-2.5 py-2 text-start text-sm font-medium text-body hover:bg-neutral-tertiary hover:text-heading focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand;
 }
