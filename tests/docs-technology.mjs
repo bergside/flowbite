@@ -214,13 +214,15 @@ test('technology follows catalog navigation and persists on shared pages until s
     }
 });
 
-test('Next.js templates leave the active block and component library intact', t => {
+test('Nuxt and Next.js templates leave the active block and component library intact', t => {
     setup(t, { shared: true });
     rememberTechnology('vue');
-    for (const path of ['/templates/nextjs/', '/preview/nextjs-admin-dashboard/']) {
+    for (const framework of ['nextjs', 'nuxt']) {
+      for (const path of [`/templates/${framework}/`, `/preview/${framework}-admin-dashboard/`]) {
         rememberTechnology(catalogTechnology(path, true));
-        assert.equal(selectedTemplateTechnology(), 'nextjs');
+        assert.equal(selectedTemplateTechnology(), framework);
         assert.equal(selectedTechnology(), 'vue');
+      }
     }
     rememberTechnology('react');
     assert.equal(selectedTemplateTechnology(), 'react');
