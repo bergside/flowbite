@@ -7,6 +7,8 @@ import instances from '../../dom/instances';
 const Default: InputCounterOptions = {
     minValue: null,
     maxValue: null,
+    stepValue: 1,
+    onlyMultiple: false,
     onIncrement: () => {},
     onDecrement: () => {},
 };
@@ -26,6 +28,7 @@ class InputCounter implements InputCounterInterface {
     _incrementClickHandler: EventListenerOrEventListenerObject;
     _decrementClickHandler: EventListenerOrEventListenerObject;
     _inputHandler: EventListenerOrEventListenerObject;
+    _changeHandler: EventListenerOrEventListenerObject;
 
     constructor(
         targetEl: HTMLInputElement | null = null,
@@ -83,6 +86,38 @@ class InputCounter implements InputCounterInterface {
                 }
             };
 
+            // snap to a multiple of the step once typing is done
+            this._changeHandler = (event) => {
+                const target = event.target as HTMLInputElement;
+                const step = this._options.stepValue || 1;
+
+                if (
+                    this._options.onlyMultiple &&
+                    step > 1 &&
+                    target.value !== ''
+                ) {
+                    let value = Math.round(parseInt(target.value) / step) * step;
+
+                    if (
+                        this._options.maxValue !== null &&
+                        value > this._options.maxValue
+                    ) {
+                        value =
+                            Math.floor(this._options.maxValue / step) * step;
+                    }
+
+                    if (
+                        this._options.minValue !== null &&
+                        value < this._options.minValue
+                    ) {
+                        value =
+                            Math.ceil(this._options.minValue / step) * step;
+                    }
+
+                    target.value = value.toString();
+                }
+            };
+
             this._incrementClickHandler = () => {
                 this.increment();
             };
@@ -93,6 +128,7 @@ class InputCounter implements InputCounterInterface {
 
             // Add event listener to restrict input to numeric values only
             this._targetEl.addEventListener('input', this._inputHandler);
+            this._targetEl.addEventListener('change', this._changeHandler);
 
             if (this._incrementEl) {
                 this._incrementEl.addEventListener(
@@ -115,6 +151,7 @@ class InputCounter implements InputCounterInterface {
     destroy() {
         if (this._targetEl && this._initialized) {
             this._targetEl.removeEventListener('input', this._inputHandler);
+            this._targetEl.removeEventListener('change', this._changeHandler);
 
             if (this._incrementEl) {
                 this._incrementEl.removeEventListener(
@@ -154,7 +191,17 @@ class InputCounter implements InputCounterInterface {
             return;
         }
 
-        this._targetEl.value = (this.getCurrentValue() + 1).toString();
+        const step = this._options.stepValue || 1;
+        let value = this.getCurrentValue() + step;
+
+        if (
+            this._options.maxValue !== null &&
+            value > this._options.maxValue
+        ) {
+            value = this._options.maxValue;
+        }
+
+        this._targetEl.value = value.toString();
         this._options.onIncrement(this);
     }
 
@@ -167,7 +214,17 @@ class InputCounter implements InputCounterInterface {
             return;
         }
 
-        this._targetEl.value = (this.getCurrentValue() - 1).toString();
+        const step = this._options.stepValue || 1;
+        let value = this.getCurrentValue() - step;
+
+        if (
+            this._options.minValue !== null &&
+            value < this._options.minValue
+        ) {
+            value = this._options.minValue;
+        }
+
+        this._targetEl.value = value.toString();
         this._options.onDecrement(this);
     }
 
@@ -194,6 +251,10 @@ export function initInputCounters() {
 
         const minValue = $targetEl.getAttribute('data-input-counter-min');
         const maxValue = $targetEl.getAttribute('data-input-counter-max');
+        const stepValue = $targetEl.getAttribute('data-input-counter-step');
+        const onlyMultiple = $targetEl.hasAttribute(
+            'data-input-counter-only-multiple'
+        );
 
         // check if the target element exists
         if ($targetEl) {
@@ -210,6 +271,8 @@ export function initInputCounters() {
                     {
                         minValue: minValue ? parseInt(minValue) : null,
                         maxValue: maxValue ? parseInt(maxValue) : null,
+                        stepValue: stepValue ? parseInt(stepValue) : 1,
+                        onlyMultiple: onlyMultiple,
                     } as InputCounterOptions
                 );
             }
