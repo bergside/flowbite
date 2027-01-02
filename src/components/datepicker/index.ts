@@ -37,6 +37,9 @@ class Datepicker implements DatepickerInterface {
     _datepickerInstance: FlowbiteDatepicker | FlowbiteDateRangePicker | null;
     _options: DatepickerOptions;
     _initialized: boolean;
+    _showEventListener: EventListener;
+    _hideEventListener: EventListener;
+    _eventElements: HTMLElement[];
 
     constructor(
         datepickerEl: HTMLElement | null = null,
@@ -50,6 +53,7 @@ class Datepicker implements DatepickerInterface {
         this._datepickerInstance = null;
         this._options = { ...Default, ...options };
         this._initialized = false;
+        this._eventElements = [];
         this.init();
         instances.addInstance(
             'Datepicker',
@@ -73,13 +77,60 @@ class Datepicker implements DatepickerInterface {
                 );
             }
 
+            this._setupShowHideListeners();
             this._initialized = true;
         }
+    }
+
+    _setupShowHideListeners() {
+        // The engine hides itself on autohide, blur and Escape, and
+        // announces it with show/hide events on the input element.
+        // Listen for those so onShow/onHide run however it opens/closes.
+        // A range picker fires one event per input; coalesce them
+        // so each callback still runs once per open/close.
+        let showPending = false;
+        let hidePending = false;
+        this._showEventListener = () => {
+            if (showPending) return;
+            showPending = true;
+            queueMicrotask(() => {
+                showPending = false;
+                this._options.onShow(this);
+            });
+        };
+        this._hideEventListener = () => {
+            if (hidePending) return;
+            hidePending = true;
+            queueMicrotask(() => {
+                hidePending = false;
+                this._options.onHide(this);
+            });
+        };
+        const pickers =
+            this._datepickerInstance instanceof FlowbiteDateRangePicker
+                ? this._datepickerInstance.datepickers
+                : [this._datepickerInstance];
+        this._eventElements = pickers.map(
+            (picker: any) => picker.element as HTMLElement
+        );
+        this._eventElements.forEach((el) => {
+            el.addEventListener('show', this._showEventListener);
+            el.addEventListener('hide', this._hideEventListener);
+        });
+    }
+
+    _removeShowHideListeners() {
+        this._eventElements.forEach((el) => {
+            el.removeEventListener('show', this._showEventListener);
+            el.removeEventListener('hide', this._hideEventListener);
+        });
+        this._eventElements = [];
     }
 
     destroy() {
         if (this._initialized) {
             this._initialized = false;
+            this._removeShowHideListeners();
             this._datepickerInstance.destroy();
         }
     }
@@ -136,7 +187,6 @@ class Datepicker implements DatepickerInterface {
         } else {
             this._datepickerInstance.show();
         }
-        this._options.onShow(this);
     }
 
     hide() {
@@ -147,7 +197,6 @@ class Datepicker implements DatepickerInterface {
         } else {
             this._datepickerInstance.hide();
         }
-        this._options.onHide(this);
     }
 
     _getDatepickerOptions(options: DatepickerOptions) {
