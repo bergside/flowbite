@@ -26,6 +26,8 @@ class Modal implements ModalInterface {
     _isHidden: boolean;
     _backdropEl: HTMLElement | null;
     _clickOutsideEventListener: EventListenerOrEventListenerObject;
+    _mouseDownEventListener: EventListenerOrEventListenerObject;
+    _mouseDownOutside: boolean;
     _keydownEventListener: EventListenerOrEventListenerObject;
     _eventListenerInstances: EventListenerInstance[] = [];
     _initialized: boolean;
@@ -98,8 +100,25 @@ class Modal implements ModalInterface {
 
     _setupModalCloseEventListeners() {
         if (this._options.backdrop === 'dynamic') {
+            this._mouseDownOutside = false;
+            this._mouseDownEventListener = (ev: MouseEvent) => {
+                this._mouseDownOutside =
+                    ev.target === this._targetEl ||
+                    ev.target === this._backdropEl;
+            };
+            this._targetEl.addEventListener(
+                'mousedown',
+                this._mouseDownEventListener,
+                true
+            );
             this._clickOutsideEventListener = (ev: MouseEvent) => {
-                this._handleOutsideClick(ev.target);
+                // Only close when the press also started outside the
+                // modal content, so selecting text inside and releasing
+                // outside does not close the modal.
+                if (this._mouseDownOutside) {
+                    this._handleOutsideClick(ev.target);
+                }
+                this._mouseDownOutside = false;
             };
             this._targetEl.addEventListener(
                 'click',
@@ -122,6 +141,11 @@ class Modal implements ModalInterface {
 
     _removeModalCloseEventListeners() {
         if (this._options.backdrop === 'dynamic') {
+            this._targetEl.removeEventListener(
+                'mousedown',
+                this._mouseDownEventListener,
+                true
+            );
             this._targetEl.removeEventListener(
                 'click',
                 this._clickOutsideEventListener,
