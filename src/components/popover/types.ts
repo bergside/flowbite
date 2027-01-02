@@ -1,5 +1,5 @@
 import { PopoverInterface } from './interface';
-import type { Placement } from '@popperjs/core';
+import type { Placement, PositioningStrategy } from '@popperjs/core';
 
 export declare type PopoverTriggerType = 'click' | 'hover' | 'none';
 
@@ -11,6 +11,7 @@ export declare type PopoverTriggerEventTypes = {
 export declare type PopoverOptions = {
     placement?: Placement;
     offset?: number;
+    strategy?: PositioningStrategy;
     triggerType?: PopoverTriggerType;
     onShow?: (tooltip: PopoverInterface) => void;
     onHide?: (tooltip: PopoverInterface) => void;
