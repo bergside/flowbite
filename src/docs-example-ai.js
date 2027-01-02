@@ -30,6 +30,7 @@ function examplePrompt(card, includeSource) {
             .querySelector('[data-toggle-agentic-code]')
             ?.getAttribute('aria-selected') === 'true';
     const vue = card.querySelector('[data-code-wrapper-html] [data-language="vue"]');
+    const svelte = card.querySelector('[data-code-wrapper-html] [data-language="svelte"]');
     const react = card.querySelector('[data-code-wrapper-html] [data-language="jsx"]');
     const prompt = [
         `Integrate the “${title}” example from Flowbite into my project.`,
@@ -40,7 +41,7 @@ function examplePrompt(card, includeSource) {
         }. Preserve responsive layout, keyboard access and both color modes.`,
         sdk
             ? 'Use the UI SDK version with agent actions.'
-            : vue ? 'Use the Vue 3 single-file component and its template.' : react ? 'Use the React component and its JSX.' : 'Use the standard Flowbite example.',
+            : svelte ? 'Use the Svelte 5 component and preserve its event handlers.' : vue ? 'Use the Vue 3 single-file component and its template.' : react ? 'Use the React component and its JSX.' : 'Use the standard Flowbite example.',
     ];
     // App links stay short. Only an explicit copy includes the original snippets.
     if (!includeSource)
@@ -53,7 +54,7 @@ function examplePrompt(card, includeSource) {
             ?.getAttribute('data-clipboard-content-' + type)
             ?.trim();
         if (!code) continue;
-        const language = type === 'agentic' ? 'html' : vue && type === 'html' ? 'vue' : react && type === 'html' ? 'jsx' : type;
+        const language = type === 'agentic' ? 'html' : svelte && type === 'html' ? 'svelte' : vue && type === 'html' ? 'vue' : react && type === 'html' ? 'jsx' : type;
         prompt.push(
             '',
             '```' + language,

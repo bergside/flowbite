@@ -36,7 +36,7 @@ export function searchForTechnology(index, technology) {
     }
     let edition = catalogTechnology(path);
     if (path.startsWith('/docs/')) {
-      edition = path.match(/^\/docs\/(react|vue)\//)?.[1];
+      edition = path.match(/^\/docs\/(react|vue|svelte)\//)?.[1];
       if (!edition && pages.has(path.replace('/docs/', '/docs/' + technology + '/'))) edition = 'tailwind';
     }
     if (edition && edition !== technology) continue;
@@ -53,7 +53,7 @@ export function searchSite(index, query, category = 'All') {
   const phrase = normalized(query).replace(/^(?:tailwind css|flowbite) (?=\w)/, '').replace(/^docs$/, 'documentation');
   if (!phrase && category === 'All') {
     return shortcuts.map(href => index.find(item => href === '/blocks/'
-      ? /^\/blocks\/(?:(?:react|vue)\/)?$/.test(item.href) : item.href === href)).filter(Boolean);
+      ? /^\/blocks\/(?:(?:react|vue|svelte)\/)?$/.test(item.href) : item.href === href)).filter(Boolean);
   }
   const matches = [];
   const words = phrase.split(' ');

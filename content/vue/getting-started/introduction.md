@@ -6,6 +6,7 @@ description: Create responsive websites and dashboards with Flowbite’s open-so
 group: getting-started
 toc: true
 library:
+  order: 2
   name: Vue
   summary: Create responsive Vue pages with menus, forms, charts and more.
 previous: Tailwind CSS

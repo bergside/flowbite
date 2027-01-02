@@ -96,7 +96,7 @@
 .component-card {
   overflow: hidden;
   border: 1px solid var(--color-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-base);
   background: var(--color-neutral-primary);
   color: var(--color-heading);
   box-shadow: var(--shadow-xs);
@@ -132,8 +132,8 @@
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 80%;
-  height: 68%;
+  width: min(72%, 14rem);
+  height: min(60%, 7rem);
   object-fit: contain;
 }
 :root:not(.dark) .component-art img:last-child,

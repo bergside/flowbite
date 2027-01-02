@@ -3,11 +3,11 @@ const technologyKey = 'flowbite-docs-technology'
 let inMemoryChoice
 
 export function catalogTechnology(path) {
-  const introduction = path.match(/^\/docs\/(?:(react|vue)\/)?getting-started\/introduction\/$/)
+  const introduction = path.match(/^\/docs\/(?:(react|vue|svelte)\/)?getting-started\/introduction\/$/)
   if (introduction) return introduction[1] || 'tailwind'
-  const match = path.match(/^\/(?:templates\/(tailwind-css|react|vue)\/|preview\/(tailwind|react|vue)-)/)
+  const match = path.match(/^\/(?:templates\/(tailwind-css|react|vue|svelte)\/|preview\/(tailwind|react|vue|svelte)-)/)
   if (match) return match[1] === 'tailwind-css' ? 'tailwind' : match[1] || match[2]
-  if (path.startsWith('/blocks/')) return path.match(/^\/blocks\/(react|vue)\//)?.[1] || 'tailwind'
+  if (path.startsWith('/blocks/')) return path.match(/^\/blocks\/(react|vue|svelte)\//)?.[1] || 'tailwind'
 }
 
 export function rememberTechnology(value) {
@@ -24,7 +24,7 @@ export function selectedTechnology() {
   try {
     const value = window.sessionStorage.getItem(technologyKey)
     if (value === 'v5') return 'tailwind'
-    if (['react', 'vue', 'tailwind'].includes(value)) return value
+    if (['react', 'vue', 'svelte', 'tailwind'].includes(value)) return value
   } catch { /* Storage is optional. */ }
   const current = document.getElementById('example-technology')?.content.querySelector('[aria-current]')?.dataset.tech
   return current === 'v5' ? 'tailwind' : current || catalogTechnology(window.location.pathname)
@@ -234,9 +234,9 @@ function bindDocsEdition(selector, navbar) {
         }
       }
     }
-    const prefix = ['react', 'vue'].includes(edition) ? '/docs/' + edition + '/' : '/docs/'
+    const prefix = ['react', 'vue', 'svelte'].includes(edition) ? '/docs/' + edition + '/' : '/docs/'
     for (const link of guides) {
-      link.setAttribute('href', link.getAttribute('href').replace(/^\/docs\/(?:(?:react|vue)\/)?/, prefix))
+      link.setAttribute('href', link.getAttribute('href').replace(/^\/docs\/(?:(?:react|vue|svelte)\/)?/, prefix))
     }
   }
   sync()
