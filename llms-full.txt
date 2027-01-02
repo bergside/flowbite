@@ -183,6 +183,7 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 ## Other guides
 
 - [Angular UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/angular/getting-started/introduction/)
+- [Laravel Blade UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/laravel/getting-started/introduction/)
 - [React UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/react/getting-started/introduction/)
 - [Svelte UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/svelte/getting-started/introduction/)
 - [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)
@@ -1595,12 +1596,13 @@ Start with a single component or put together an entire page. Flowbite uses Tail
 
 ## Other frameworks
 
-Flowbite’s UI components are also available in **React**, **Vue**, **Svelte** and **Angular**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
+Flowbite’s UI components are also available in **React**, **Vue**, **Svelte**, **Angular** and **Laravel Blade**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
 
 - [React UI components](https://flowbite.com/docs/react/getting-started/introduction/) — Build your React app with interactive components styled with Tailwind CSS. [Blocks](https://flowbite.com/blocks/react/) · [Templates](https://flowbite.com/templates/react/)
 - [Vue UI components](https://flowbite.com/docs/vue/getting-started/introduction/) — Create responsive Vue pages with menus, forms, charts and more. [Blocks](https://flowbite.com/blocks/vue/) · [Templates](https://flowbite.com/templates/vue/)
 - [Svelte UI components](https://flowbite.com/docs/svelte/getting-started/introduction/) — Try Svelte components for forms, navigation and dashboards. [Blocks](https://flowbite.com/blocks/svelte/) · [Templates](https://flowbite.com/templates/svelte/)
 - [Angular UI components](https://flowbite.com/docs/angular/getting-started/introduction/) — Explore Angular tables, forms and interactive dashboards. [Blocks](https://flowbite.com/blocks/angular/) · [Templates](https://flowbite.com/templates/angular/)
+- [Laravel UI components](https://flowbite.com/docs/laravel/getting-started/introduction/) — Build forms, menus and dashboards with Blade components. [Blocks](https://flowbite.com/blocks/laravel/) · [Templates](https://flowbite.com/templates/laravel/)
 
 ## Tailwind CSS components {#components}
 
@@ -1986,6 +1988,149 @@ Point Junie to the template and its existing controller. Explain which parts of 
 If you use [JetBrains AI Assistant](https://www.jetbrains.com/help/ai-assistant/mcp.html) directly, add the same HTTP server in its MCP settings. Check the server list in the client you’re running.
 
 Open [MCP Settings](/dashboard/mcp-settings/) to review tool calls or revoke access. Your connected apps share the [monthly allowance](/docs/getting-started/mcp/#usage-limits) for your Flowbite account.
+
+---
+
+# Laravel Blade UI Components Library for Tailwind CSS - Flowbite
+
+Browse open-source Laravel Blade components styled with Tailwind CSS. Try the live examples, then build forms, dashboards and landing pages for your Laravel app.
+
+[Web page](https://flowbite.com/docs/laravel/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/laravel/getting-started/introduction/index.md)
+
+<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Getting started {#getting-started-with-laravel}
+
+Flowbite brings the styles and interactive components of Tailwind CSS to your Laravel views. You can try each example here, then copy the Blade component into your project. Laravel renders the same view you see in the preview.
+
+A good place to start is a part of your site that appears on several pages. A header can show the signed-in user’s name, for example, while a single alert can display a different message each time someone saves a change.
+
+- [Laravel quickstart](https://flowbite.com/docs/getting-started/laravel/#copy-laravel) — Add Flowbite and Tailwind CSS to your Laravel project.
+- [Laravel components](https://flowbite.com/docs/laravel/getting-started/introduction/#components) — Try interactive menus, datepickers, tables and more.
+- [Laravel blocks](https://flowbite.com/blocks/laravel/) — Start with a sign-in form, a navbar or a pricing section.
+- [Laravel templates](https://flowbite.com/templates/laravel/) — Browse Laravel dashboards and ready-made landing pages.
+- [Figma design files](https://flowbite.com/figma/) — Plan your Laravel layouts with the Flowbite design system.
+- [Flowbite Icons](https://flowbite.com/icons/) — Choose outline and solid SVGs for your Laravel interface.
+
+## Laravel components {#components}
+
+Suppose you’re building an orders page for a shop. A table makes it easy to compare purchases, a badge tells you which orders have shipped and a dropdown gives you a place for actions such as printing a receipt.
+
+Choose a component below to compare the available sizes and styles. Try the examples on a narrow screen or switch to dark mode to see how they’ll look in the rest of your store.
+
+- [Accordion](https://flowbite.com/docs/laravel/components/accordion/)
+- [Alerts](https://flowbite.com/docs/laravel/components/alerts/)
+- [Avatar](https://flowbite.com/docs/laravel/components/avatar/)
+- [Badge](https://flowbite.com/docs/laravel/components/badge/)
+- [Banner](https://flowbite.com/docs/laravel/components/banner/)
+- [Bottom Navigation](https://flowbite.com/docs/laravel/components/bottom-navigation/)
+- [Breadcrumb](https://flowbite.com/docs/laravel/components/breadcrumb/)
+- [Buttons](https://flowbite.com/docs/laravel/components/buttons/)
+- [Button Group](https://flowbite.com/docs/laravel/components/button-group/)
+- [Card](https://flowbite.com/docs/laravel/components/card/)
+- [Carousel](https://flowbite.com/docs/laravel/components/carousel/)
+- [Chat Bubble](https://flowbite.com/docs/laravel/components/chat-bubble/)
+- [Clipboard](https://flowbite.com/docs/laravel/components/clipboard/)
+- [Datepicker](https://flowbite.com/docs/laravel/components/datepicker/)
+- [Device Mockups](https://flowbite.com/docs/laravel/components/device-mockups/)
+- [Drawer](https://flowbite.com/docs/laravel/components/drawer/)
+- [Dropdowns](https://flowbite.com/docs/laravel/components/dropdowns/)
+- [Footer](https://flowbite.com/docs/laravel/components/footer/)
+- [Forms](https://flowbite.com/docs/laravel/components/forms/)
+- [Gallery](https://flowbite.com/docs/laravel/components/gallery/)
+- [Indicators](https://flowbite.com/docs/laravel/components/indicators/)
+- [Jumbotron](https://flowbite.com/docs/laravel/components/jumbotron/)
+- [KBD](https://flowbite.com/docs/laravel/components/kbd/)
+- [List Group](https://flowbite.com/docs/laravel/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/laravel/components/mega-menu/)
+- [Modal](https://flowbite.com/docs/laravel/components/modal/)
+- [Navbar](https://flowbite.com/docs/laravel/components/navbar/)
+- [Pagination](https://flowbite.com/docs/laravel/components/pagination/)
+- [Popover](https://flowbite.com/docs/laravel/components/popover/)
+- [Progress](https://flowbite.com/docs/laravel/components/progress/)
+- [Rating](https://flowbite.com/docs/laravel/components/rating/)
+- [Sidebar](https://flowbite.com/docs/laravel/components/sidebar/)
+- [Skeleton](https://flowbite.com/docs/laravel/components/skeleton/)
+- [Speed Dial](https://flowbite.com/docs/laravel/components/speed-dial/)
+- [Spinner](https://flowbite.com/docs/laravel/components/spinner/)
+- [Stepper](https://flowbite.com/docs/laravel/components/stepper/)
+- [Tables](https://flowbite.com/docs/laravel/components/tables/)
+- [Tabs](https://flowbite.com/docs/laravel/components/tabs/)
+- [Timeline](https://flowbite.com/docs/laravel/components/timeline/)
+- [Toast](https://flowbite.com/docs/laravel/components/toast/)
+- [Tooltips](https://flowbite.com/docs/laravel/components/tooltips/)
+- [Typography](https://flowbite.com/docs/laravel/components/typography/)
+- [QR Code](https://flowbite.com/docs/laravel/components/qr-code/)
+- [Video](https://flowbite.com/docs/laravel/components/video/)
+
+### Forms
+
+- [Input Field](https://flowbite.com/docs/laravel/forms/input-field/)
+- [File Input](https://flowbite.com/docs/laravel/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/laravel/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/laravel/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/laravel/forms/phone-input/)
+- [Select](https://flowbite.com/docs/laravel/forms/select/)
+- [Textarea](https://flowbite.com/docs/laravel/forms/textarea/)
+- [Timepicker](https://flowbite.com/docs/laravel/forms/timepicker/)
+- [Checkbox](https://flowbite.com/docs/laravel/forms/checkbox/)
+- [Radio](https://flowbite.com/docs/laravel/forms/radio/)
+- [Toggle](https://flowbite.com/docs/laravel/forms/toggle/)
+- [Range](https://flowbite.com/docs/laravel/forms/range/)
+- [Floating Label](https://flowbite.com/docs/laravel/forms/floating-label/)
+
+### Typography
+
+- [Headings](https://flowbite.com/docs/laravel/typography/headings/)
+- [Paragraphs](https://flowbite.com/docs/laravel/typography/paragraphs/)
+- [Blockquote](https://flowbite.com/docs/laravel/typography/blockquote/)
+- [Images](https://flowbite.com/docs/laravel/typography/images/)
+- [Lists](https://flowbite.com/docs/laravel/typography/lists/)
+- [Links](https://flowbite.com/docs/laravel/typography/links/)
+- [Text](https://flowbite.com/docs/laravel/typography/text/)
+- [HR](https://flowbite.com/docs/laravel/typography/hr/)
+
+### Plugins
+
+- [Charts](https://flowbite.com/docs/laravel/plugins/charts/)
+- [Datatables](https://flowbite.com/docs/laravel/plugins/datatables/)
+- [WYSIWYG](https://flowbite.com/docs/laravel/plugins/wysiwyg/)
+
+## AI tools
+
+You can use the [Flowbite MCP server](/docs/getting-started/mcp/) with tools like Codex and Claude Code. Choose your tool below to get started. When you ask for a page, mention that you’re working with Laravel Blade and describe what you’d like someone to be able to do.
+
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+### Try a prompt
+
+> Build an orders page in Laravel Blade with Flowbite. Show the customer, order total and shipping status in a table. Add a date filter and a drawer with the items in each order. On mobile, keep the total and status visible.
+
+## Design resources
+
+Plan your store in Figma with the same icons, colors and typography as the Blade components. Try a few long product names and compare how the order list looks on a phone and a desktop.
 
 ---
 
@@ -5341,7 +5486,7 @@ This command will automatically install Tailwind CSS in the `package.json` file,
 
 Layout.astro
 
-```html
+```astro
 ---
 import "../styles/global.css";
 ---
@@ -5405,7 +5550,7 @@ In the `Layout.astro` file add the following script tag just before the end of t
 
 Layout.astro
 
-```html
+```astro
 <script is:inline src="https://cdn.jsdelivr.net/npm/flowbite@5.0.0/dist/flowbite.min.js"></script>
 ```
 
@@ -5423,7 +5568,7 @@ For example, here's how you can leverage the Flowbite JS API and Astro by adding
 
 some-component.astro
 
-```javascript
+```astro
 <Layout>
   <!-- markup source content and elements -->
 </Layout>
@@ -5451,7 +5596,7 @@ Make sure that you have the necessary HTML markup for the event listeners and el
 
 some-component.astro
 
-```html
+```astro
 <Layout>
     <!-- Modal toggle -->
     <button data-modal-target="default-modal" data-modal-toggle="default-modal" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
@@ -29867,15 +30012,13 @@ Learn how to install Tailwind CSS with Flowbite in a Laravel PHP project and sta
 
 [Web page](https://flowbite.com/docs/getting-started/laravel/) · [Markdown](https://flowbite.com/docs/getting-started/laravel/index.md)
 
-Laravel is the most popular free and open-source PHP web framework that helps you build modern web applications and API's based on a model-view-controller (MVC) programming architecture. It's an iteration of the [Symfony](https://flowbite.com/docs/getting-started/symfony/) framework and it's being used by millions of developers and companies around the world.
-
-Check out this guide to learn how to set up a new Laravel project together with Tailwind CSS and the UI components from Flowbite to enhance your front-end development workflow.
+Use Tailwind CSS and Flowbite to build your Laravel application with reusable Blade components. This guide walks you through creating a project, adding the Flowbite styles and opening your first component in the browser.
 
 ## Create a Laravel app
 
 Make sure that you have <a href="https://getcomposer.org/" rel="nofollow">Composer</a> and <a href="https://nodejs.org/en/" rel="nofollow">Node.js</a> installed locally on your computer.
 
-Follow the next steps to install Tailwind CSS and Flowbite with Laravel Mix.
+Follow the next steps to install Tailwind CSS and Flowbite with Vite.
 
 1. Require the Laravel Installer globally using Composer:
 
@@ -29951,7 +30094,7 @@ app.css
 ```
 
 
-5. Run the build process for Vite using `npm run dev`. Use `npm run build` for production builds.
+4. Run the build process for Vite using `npm run dev`. Use `npm run build` for production builds.
 
 ## Install Flowbite
 
@@ -30018,6 +30161,22 @@ This will have the JavaScript loaded in all the files that extend this main layo
 Now that you have successfully installed the project you can start using the UI components from Flowbite and Tailwind CSS to develop modern websites and web applications.
 
 We recommend exploring the components using the search bar navigation (`cmd` or `ctrl` + `k`) or by browsing the components section of the sidebar on the left side of this page.
+
+## Use a Blade component {#copy-laravel}
+
+Open the [Laravel alerts](/docs/laravel/components/alerts/) page and copy the first example from the Blade tab. Save it as `resources/views/components/notice.blade.php`. Laravel discovers components in this folder automatically.
+
+Add the following tag to a view that uses your app’s stylesheet and JavaScript. You can reuse the same notice anywhere in the app and add spacing wherever you need it.
+
+
+welcome.blade.php
+
+```blade
+<x-notice class="mb-4" />
+```
+
+
+Some examples include an extra script for a chart, table or editor. Follow the setup notes on the component page and place `@stack('scripts')` before the closing body tag in your layout, after the scripts the component uses.
 
 ## Laravel starter project
 

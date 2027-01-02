@@ -36,14 +36,15 @@ export function searchForTechnology(index, technology) {
     }
     let edition = catalogTechnology(path);
     if (path.startsWith('/docs/')) {
-      edition = path.match(/^\/docs\/(react|vue|svelte|angular)\//)?.[1];
+      edition = path.match(/^\/docs\/(react|vue|svelte|angular|laravel)\//)?.[1];
       if (!edition && pages.has(path.replace('/docs/', '/docs/' + technology + '/'))) edition = 'tailwind';
     }
     if (edition && edition !== technology) continue;
     // "buttons" should put the Vue Buttons guide ahead of a subsection
     // called Buttons. Keep the framework in the displayed title and search terms.
-    if (edition && !item.detail && item.name.startsWith(technology + ' ')) {
-      results.push({ ...item, name: item.name.slice(technology.length + 1), context: item.name + ' ' + item.context });
+    const prefix = technology === 'laravel' && item.name.startsWith('laravel blade ') ? 'laravel blade ' : technology + ' ';
+    if (edition && !item.detail && item.name.startsWith(prefix)) {
+      results.push({ ...item, name: item.name.slice(prefix.length), context: item.name + ' ' + item.context });
     } else results.push(item);
   }
   return results;
@@ -53,7 +54,7 @@ export function searchSite(index, query, category = 'All') {
   const phrase = normalized(query).replace(/^(?:tailwind css|flowbite) (?=\w)/, '').replace(/^docs$/, 'documentation');
   if (!phrase && category === 'All') {
     return shortcuts.map(href => index.find(item => href === '/blocks/'
-      ? /^\/blocks\/(?:(?:react|vue|svelte|angular)\/)?$/.test(item.href) : item.href === href)).filter(Boolean);
+      ? /^\/blocks\/(?:(?:react|vue|svelte|angular|laravel)\/)?$/.test(item.href) : item.href === href)).filter(Boolean);
   }
   const matches = [];
   const words = phrase.split(' ');

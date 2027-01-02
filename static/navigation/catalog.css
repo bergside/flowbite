@@ -1,9 +1,4 @@
 @import "./framework-colors.css";
-#navWrapper #catalog-navigation {
-  margin-bottom: .75rem;
-  padding: 0 .5rem .75rem;
-  border-bottom: 1px solid var(--color-default-medium);
-}
 .catalog-menu {
   position: relative;
   color: var(--color-heading);
@@ -128,7 +123,7 @@
     left: 50%;
     transform: translateX(-50%);
     padding-top: 1.125rem;
-    width: 39rem;
+    width: 45rem;
   }
   .catalog-menu .catalog-panel {
     box-sizing: border-box;
@@ -265,7 +260,6 @@ html:has(.site-search-dialog[open]) {
     height: 100%;
     overscroll-behavior: contain;
   }
-  #navWrapper #catalog-navigation { padding-inline: 0; }
   #navWrapper #nav { padding: 0; }
   #navWrapper #nav > ul > li { margin: 0; }
   #mobile-menu .mobile-links > a,
@@ -299,7 +293,7 @@ html:has(.site-search-dialog[open]) {
   }
   .catalog-menu .catalog-tabs:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(max-content, 1fr));
     padding: .25rem;
     border: 0;
     border-radius: var(--radius-base);
@@ -312,9 +306,12 @@ html:has(.site-search-dialog[open]) {
     padding-inline: .25rem;
   }
   @media (width < 40rem) {
-    .catalog-menu .catalog-tabs:not([hidden]) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .catalog-menu [role="tab"] { grid-column: span 2; padding-inline: .125rem; gap: .25rem; }
-    .catalog-menu [role="tab"]:nth-child(-n+2) { grid-column: span 3; }
+    .catalog-menu .catalog-tabs:not([hidden]) { grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
+    .catalog-menu [role="tab"] { padding-inline: .125rem; gap: .25rem; }
+  }
+  @media (width < 24rem) {
+    .catalog-menu [role="tab"] { font-size: .75rem; }
+    .catalog-menu [role="tab"] img { width: 1rem; height: 1rem; }
   }
   .catalog-menu [role="tab"][aria-selected="true"] { color: var(--color-fg-brand-strong); }
   .catalog-menu .catalog-links {
@@ -383,9 +380,17 @@ html:has(.site-search-dialog[open]) {
 }
 @media (width < 64rem) {
   #docs-navbar #docs-library-menu { display: none; }
-  #navWrapper #docs-library-menu { margin: 0 .75rem .875rem; }
-  #navWrapper #docs-library-menu > summary { background: var(--color-neutral-secondary-soft); font-size: .875rem; }
+  #navWrapper #docs-library-menu { margin-bottom: .75rem; }
+  #navWrapper #docs-library-menu > summary { background: var(--color-neutral-secondary-soft); font-size: 1rem; }
   #navWrapper #docs-library-menu > summary::after { margin-inline-start: auto; }
+  #navWrapper #docs-library-menu > div {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin-top: .5rem;
+    box-shadow: none;
+  }
+  #navWrapper #docs-library-menu a { min-height: 2.75rem; }
 }
 @media (width < 36rem), (64rem <= width < 75rem) {
   .docs-brand > a > span { font-size: clamp(1rem, 4.65vw, 1.25rem); }
@@ -586,6 +591,9 @@ html:has(.site-search-dialog[open]) {
   transform: rotate(45deg);
 }
 .code-example[id] { scroll-margin-block-start: 7rem; }
+.docs-preview-toolbar :is(.docs-preview-devices > button, .docs-preview-action)[aria-pressed="true"]:hover {
+  background-color: var(--color-brand-softer);
+}
 .docs-preview-toolbar [data-example-ai] > [data-above] {
   top: auto;
   bottom: calc(100% + .5rem);
@@ -647,9 +655,21 @@ html:has(.site-search-dialog[open]) {
   .docs-preview-toolbar > :last-child { gap: .375rem; }
   .docs-preview-toolbar .docs-technology > summary { padding-inline: .5rem; }
 }
-@container (width < 24rem) {
-  .docs-preview-toolbar .docs-technology > summary > span { display: none; }
+@media (width < 64rem) {
+  .docs-preview-toolbar { display: flex; }
+  .docs-preview-toolbar [data-example-ai] { display: none; }
+  .docs-preview-toolbar > :last-child { flex: 1; }
+  @container (width < 39rem) {
+    .docs-preview-toolbar .docs-technology { margin-inline-end: auto; }
+  }
 }
 @container (width < 21rem) {
   .docs-preview-toolbar > :last-child { gap: .25rem; }
+}
+
+/* Keep file and terminal snippets inside their card, including long commands. */
+[data-docs-snippet] > .shiki-code-block > pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
 }

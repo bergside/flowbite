@@ -3,13 +3,13 @@ const technologyKey = 'flowbite-docs-technology'
 let inMemoryChoice
 
 export function catalogTechnology(path) {
-  const component = path.match(/^\/docs\/(?:(react|vue|svelte|angular)\/)?(?:components|forms|typography|plugins)\//)
+  const component = path.match(/^\/docs\/(?:(react|vue|svelte|angular|laravel)\/)?(?:components|forms|typography|plugins)\//)
   if (component && path !== '/docs/typography/text-decoration/') return component[1] || 'tailwind'
-  const introduction = path.match(/^\/docs\/(?:(react|vue|svelte|angular)\/)?getting-started\/introduction\/$/)
+  const introduction = path.match(/^\/docs\/(?:(react|vue|svelte|angular|laravel)\/)?getting-started\/introduction\/$/)
   if (introduction) return introduction[1] || 'tailwind'
-  const match = path.match(/^\/(?:templates\/(tailwind-css|react|vue|svelte|angular)\/|preview\/(tailwind|react|vue|svelte|angular)-)/)
+  const match = path.match(/^\/(?:templates\/(tailwind-css|react|vue|svelte|angular|laravel)\/|preview\/(tailwind|react|vue|svelte|angular|laravel)-)/)
   if (match) return match[1] === 'tailwind-css' ? 'tailwind' : match[1] || match[2]
-  if (path.startsWith('/blocks/')) return path.match(/^\/blocks\/(react|vue|svelte|angular)\//)?.[1] || 'tailwind'
+  if (path.startsWith('/blocks/')) return path.match(/^\/blocks\/(react|vue|svelte|angular|laravel)\//)?.[1] || 'tailwind'
 }
 
 export function rememberTechnology(value) {
@@ -27,7 +27,7 @@ export function selectedTechnology() {
   try {
     const value = window.sessionStorage.getItem(technologyKey)
     if (value === 'v5') return 'tailwind'
-    if (['react', 'vue', 'svelte', 'angular', 'tailwind'].includes(value)) return value
+    if (['react', 'vue', 'svelte', 'angular', 'laravel', 'tailwind'].includes(value)) return value
   } catch { /* Storage is optional. */ }
   const current = document.getElementById('example-technology')?.content.querySelector('[aria-current]')?.dataset.tech
   return current === 'v5' ? 'tailwind' : current || catalogTechnology(window.location.pathname)
@@ -237,9 +237,9 @@ function bindDocsEdition(selector, navbar) {
         }
       }
     }
-    const prefix = ['react', 'vue', 'svelte', 'angular'].includes(edition) ? '/docs/' + edition + '/' : '/docs/'
+    const prefix = ['react', 'vue', 'svelte', 'angular', 'laravel'].includes(edition) ? '/docs/' + edition + '/' : '/docs/'
     for (const link of guides) {
-      link.setAttribute('href', link.getAttribute('href').replace(/^\/docs\/(?:(?:react|vue|svelte|angular)\/)?/, prefix))
+      link.setAttribute('href', link.getAttribute('href').replace(/^\/docs\/(?:(?:react|vue|svelte|angular|laravel)\/)?/, prefix))
     }
   }
   sync()

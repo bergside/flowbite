@@ -12,15 +12,13 @@ next: Symfony
 nextLink: getting-started/symfony/
 ---
 
-Laravel is the most popular free and open-source PHP web framework that helps you build modern web applications and API's based on a model-view-controller (MVC) programming architecture. It's an iteration of the [Symfony](https://flowbite.com/docs/getting-started/symfony/) framework and it's being used by millions of developers and companies around the world.
-
-Check out this guide to learn how to set up a new Laravel project together with Tailwind CSS and the UI components from Flowbite to enhance your front-end development workflow.
+Use Tailwind CSS and Flowbite to build your Laravel application with reusable Blade components. This guide walks you through creating a project, adding the Flowbite styles and opening your first component in the browser.
 
 ## Create a Laravel app
 
 Make sure that you have <a href="https://getcomposer.org/" rel="nofollow">Composer</a> and <a href="https://nodejs.org/en/" rel="nofollow">Node.js</a> installed locally on your computer.
 
-Follow the next steps to install Tailwind CSS and Flowbite with Laravel Mix. 
+Follow the next steps to install Tailwind CSS and Flowbite with Vite.
 
 1. Require the Laravel Installer globally using Composer:
 
@@ -80,7 +78,7 @@ export default defineConfig({
 @import "tailwindcss";
 {{< /code >}}
 
-5. Run the build process for Vite using `npm run dev`. Use `npm run build` for production builds.
+4. Run the build process for Vite using `npm run dev`. Use `npm run build` for production builds.
 
 ## Install Flowbite
 
@@ -129,6 +127,18 @@ This will have the JavaScript loaded in all the files that extend this main layo
 Now that you have successfully installed the project you can start using the UI components from Flowbite and Tailwind CSS to develop modern websites and web applications.
 
 We recommend exploring the components using the search bar navigation (`cmd` or `ctrl` + `k`) or by browsing the components section of the sidebar on the left side of this page.
+
+## Use a Blade component {#copy-laravel}
+
+Open the [Laravel alerts](/docs/laravel/components/alerts/) page and copy the first example from the Blade tab. Save it as `resources/views/components/notice.blade.php`. Laravel discovers components in this folder automatically.
+
+Add the following tag to a view that uses your app’s stylesheet and JavaScript. You can reuse the same notice anywhere in the app and add spacing wherever you need it.
+
+{{< code lang="blade" file="welcome.blade.php" icon="file" >}}
+<x-notice class="mb-4" />
+{{< /code >}}
+
+Some examples include an extra script for a chart, table or editor. Follow the setup notes on the component page and place `@stack('scripts')` before the closing body tag in your layout, after the scripts the component uses.
 
 ## Laravel starter project
 
