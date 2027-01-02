@@ -572,6 +572,17 @@ Use the following options as the third parameter for the Popover object to set t
             </tr>
             <tr class="border-b bg-neutral-primary border-default">
                 <td class="px-6 py-4 font-medium">
+                    <code class="text-fg-brand">strategy</code>
+                </td>
+                <td class="px-6 py-4 font-medium">
+                    String
+                </td>
+                <td class="px-6 py-4">
+                    Set the positioning strategy choosing between <code class="text-purple-600 dark:text-purple-400">absolute|fixed</code>. Use <code class="text-purple-600 dark:text-purple-400">fixed</code> (or the <code class="text-purple-600 dark:text-purple-400">data-popover-strategy="fixed"</code> attribute) when the popover is inside a scrollable parent and gets cut off.
+                </td>
+            </tr>
+            <tr class="border-b bg-neutral-primary border-default">
+                <td class="px-6 py-4 font-medium">
                     <code class="text-fg-brand">onHide</code>
                 </td>
                 <td class="px-6 py-4 font-medium">
