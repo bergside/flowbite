@@ -183,6 +183,7 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 ## Other guides
 
 - [Angular UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/angular/getting-started/introduction/)
+- [Laravel Blade UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/laravel/getting-started/introduction/)
 - [React UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/react/getting-started/introduction/)
 - [Svelte UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/svelte/getting-started/introduction/)
 - [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)

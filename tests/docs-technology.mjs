@@ -198,6 +198,7 @@ test('technology follows catalog navigation and persists on shared pages until s
     setup(t, { shared: true });
     assert.equal(selectedTechnology(), undefined);
     for (const [path, expected] of [
+        ['/docs/laravel/components/buttons/', 'laravel'], ['/blocks/laravel/', 'laravel'],
         ['/docs/angular/components/buttons/', 'angular'], ['/blocks/angular/', 'angular'],
         ['/docs/typography/text-decoration/', 'angular'], ['/templates/angular/landing-pages/', 'angular'],
         ['/blocks/vue/marketing/', 'vue'], ['/blog/', 'vue'],

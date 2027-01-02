@@ -531,6 +531,7 @@ function initDocsSidebar() {
 
     const desktop = window.matchMedia('(min-width: 64rem)');
     const centerActivePage = () => {
+        if (!desktop.matches) return;
         const active = sidenav.querySelector(
             '[data-sidebar-item][aria-current="page"]'
         );
@@ -545,7 +546,8 @@ function initDocsSidebar() {
     const setOpen = (open) => {
         toggle.setAttribute('aria-expanded', String(open));
         sidebar.classList.toggle('hidden', !open);
-        if (open || desktop.matches) centerActivePage();
+        if (open) sidenav.scrollTop = 0;
+        else centerActivePage();
     };
 
     toggle.addEventListener('click', () => setOpen(!expanded()));

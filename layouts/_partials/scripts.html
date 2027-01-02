@@ -21,14 +21,5 @@
   import { bindNpmBadge } from '{{ index $assets "navigation/npm-downloads.js" | safeJS }}'
   bindDocsTechnology()
   bindNpmBadge(document.querySelector('[data-npm-downloads]'))
-  const nav = document.getElementById('catalog-navigation')
-  const slot = document.getElementById('catalog-slot')
-  const drawer = document.getElementById('navWrapper')
-  if (nav && slot) {
-    nav.querySelectorAll('details').forEach(bindCatalogMenu)
-    const desktop = matchMedia('(min-width: 64rem)')
-    const position = () => (desktop.matches || !drawer ? slot : drawer).prepend(nav)
-    desktop.addEventListener('change', position)
-    position()
-  }
+  document.querySelectorAll('#catalog-navigation details').forEach(bindCatalogMenu)
 </script>

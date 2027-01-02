@@ -41,7 +41,8 @@
         { "title": "Application UI", "href": "/blocks/svelte/application/", "description": "Tables, forms and navigation" },
         { "title": "E-commerce UI", "href": "/blocks/svelte/e-commerce/", "description": "Products, carts and checkout" },
         { "title": "Publisher UI", "href": "/blocks/svelte/publisher/", "description": "Blog posts, articles and comments" }
-      ]    }, {
+      ]
+    }, {
       "technology": "Angular",
       "href": "/blocks/angular/",
       "logo": "angular",
@@ -50,6 +51,16 @@
         { "title": "Application UI", "href": "/blocks/angular/application/", "description": "Tables, forms and navigation" },
         { "title": "E-commerce UI", "href": "/blocks/angular/e-commerce/", "description": "Products, carts and checkout" },
         { "title": "Publisher UI", "href": "/blocks/angular/publisher/", "description": "Blog posts, articles and comments" }
+      ]
+    }, {
+      "technology": "Laravel",
+      "href": "/blocks/laravel/",
+      "logo": "laravel",
+      "items": [
+        { "title": "Marketing UI", "href": "/blocks/laravel/marketing/", "description": "Heroes, pricing and testimonials" },
+        { "title": "Application UI", "href": "/blocks/laravel/application/", "description": "Tables, forms and navigation" },
+        { "title": "E-commerce UI", "href": "/blocks/laravel/e-commerce/", "description": "Products, carts and checkout" },
+        { "title": "Publisher UI", "href": "/blocks/laravel/publisher/", "description": "Blog posts, articles and comments" }
       ]
     }]
   },
@@ -87,13 +98,22 @@
       "items": [
         { "title": "Landing Pages", "href": "/preview/svelte-landing-pages/", "description": "SaaS, agency and product sites" },
         { "title": "Admin Dashboard", "href": "/preview/svelte-admin-dashboard/", "description": "Charts, tables and account pages" }
-      ]    }, {
+      ]
+    }, {
       "technology": "Angular",
       "href": "/templates/angular/",
       "logo": "angular",
       "items": [
         { "title": "Landing Pages", "href": "/preview/angular-landing-pages/", "description": "SaaS, agency and product sites" },
         { "title": "Admin Dashboard", "href": "/preview/angular-admin-dashboard/", "description": "Charts, tables and account pages" }
+      ]
+    }, {
+      "technology": "Laravel",
+      "href": "/templates/laravel/",
+      "logo": "laravel",
+      "items": [
+        { "title": "Landing Pages", "href": "/preview/laravel-landing-pages/", "description": "SaaS, agency and product sites" },
+        { "title": "Admin Dashboard", "href": "/preview/laravel-admin-dashboard/", "description": "Charts, tables and account pages" }
       ]
     }]
   }
