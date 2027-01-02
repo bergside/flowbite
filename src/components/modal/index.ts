@@ -285,6 +285,12 @@ export function initModals() {
         const $modalEl = document.getElementById(modalId);
 
         if ($modalEl) {
+            // Keep the existing instance so re-running initModals()
+            // (for example via initFlowbite()) does not destroy an
+            // already open modal and its backdrop.
+            if (instances.instanceExists('Modal', modalId)) {
+                return;
+            }
             const placement = $modalEl.getAttribute('data-modal-placement');
             const backdrop = $modalEl.getAttribute('data-modal-backdrop');
             new Modal(
@@ -313,6 +319,16 @@ export function initModals() {
             );
 
             if (modal) {
+                const alreadyBound = modal
+                    .getAllEventListenerInstances()
+                    .some(
+                        (instance) =>
+                            instance.element === $triggerEl &&
+                            instance.type === 'click'
+                    );
+                if (alreadyBound) {
+                    return;
+                }
                 const toggleModal = () => {
                     modal.toggle();
                 };
@@ -346,6 +362,16 @@ export function initModals() {
             );
 
             if (modal) {
+                const alreadyBound = modal
+                    .getAllEventListenerInstances()
+                    .some(
+                        (instance) =>
+                            instance.element === $triggerEl &&
+                            instance.type === 'click'
+                    );
+                if (alreadyBound) {
+                    return;
+                }
                 const showModal = () => {
                     modal.show();
                 };
@@ -379,6 +405,16 @@ export function initModals() {
             );
 
             if (modal) {
+                const alreadyBound = modal
+                    .getAllEventListenerInstances()
+                    .some(
+                        (instance) =>
+                            instance.element === $triggerEl &&
+                            instance.type === 'click'
+                    );
+                if (alreadyBound) {
+                    return;
+                }
                 const hideModal = () => {
                     modal.hide();
                 };
