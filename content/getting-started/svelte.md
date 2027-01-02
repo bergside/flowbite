@@ -14,6 +14,33 @@ nextLink: getting-started/angular/
 
 This page will guide you through installing Tailwind CSS with Flowbite for your Svelte project, so you can start developing modern web applications using interactive elements based on utility classes.
 
+## Copy Svelte components {#copy-svelte}
+
+For an existing Svelte 5.20+ or SvelteKit project with Tailwind CSS v4, install Flowbite and add its theme and plugin to your main stylesheet. Adjust the source path if your stylesheet lives outside the src folder.
+
+{{< code lang="bash" >}}
+npm install flowbite@5
+{{< /code >}}
+
+{{< code lang="css" file="src/app.css" icon="file" >}}
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+{{< /code >}}
+
+Choose an example from the [Svelte component library](/docs/svelte/getting-started/introduction/), select **Copy** on the Svelte tab and save it as `MyButton.svelte`. You can then import it from another component in the same folder.
+
+{{< code lang="html" >}}
+<script>
+  import MyButton from './MyButton.svelte'
+</script>
+
+<MyButton />
+{{< /code >}}
+
+Interactive examples initialize their controls when the component mounts. Run any extra install command shown in the example. For [Svelte blocks](/blocks/svelte/) and [templates](/templates/svelte/), keep the included assets in the public directory of your app, such as `static` in SvelteKit.
+
 ## Introduction
 
 Svelte is a modern and growing front-end compiler. Developers build boilerplate-free components using languages HTML, CSS and JavaScript. Svelte compiles your code to tiny, framework-less vanilla JS.

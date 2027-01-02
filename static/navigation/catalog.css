@@ -302,8 +302,7 @@ html:has(.site-search-dialog[open]) {
   }
   .catalog-menu .catalog-tabs:not([hidden]) {
     display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: .25rem;
     border: 0;
     border-radius: var(--radius-base);
@@ -314,6 +313,9 @@ html:has(.site-search-dialog[open]) {
     min-height: 2.75rem;
     gap: .375rem;
     padding-inline: .25rem;
+  }
+  @media (width < 36rem) {
+    .catalog-menu .catalog-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .catalog-menu [role="tab"][aria-selected="true"] { color: var(--color-fg-brand-strong); }
   .catalog-menu .catalog-links {
@@ -517,7 +519,8 @@ html:has(.site-search-dialog[open]) {
   box-shadow: var(--shadow-xs);
 }
 .docs-brand .docs-picker > summary {
-  gap: .375rem;
+  gap: .25rem;
+  padding-inline: .5rem;
   font-size: .875rem;
   background: var(--color-neutral-secondary-soft);
   box-shadow: none;

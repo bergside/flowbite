@@ -8,6 +8,12 @@
 {{- if .HasShortcode "guide-cards" }}
 <style>{{ (resources.Get "css/guide-cards.css" | minify).Content | safeCSS }}</style>
 {{- end }}
+{{- if .Params.start_cards }}
+<script type="module">
+  import { bindGuideIllustrations } from {{ index (partialCached "docs-assets.html" .) "navigation/illustration.mjs" }};
+  bindGuideIllustrations();
+</script>
+{{- end }}
 {{- if .HasShortcode "prompt" }}
 <style>{{ (resources.Get "css/prompt.css" | minify).Content | safeCSS }}</style>
 {{- with resources.Get "js/prompt.js" | minify }}

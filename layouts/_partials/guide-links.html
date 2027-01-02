@@ -7,11 +7,13 @@
   {{- range site.RegularPages.ByTitle -}}
     {{- if .Params.library -}}
       {{- $links = $links | append (dict
+        "order" (.Params.library.order | default 100)
         "name" .Params.library.name "title" (printf "%s UI components" .Params.library.name)
         "description" .Params.library.summary "icon" .Section "href" .RelPermalink
         "blocks" (printf "/blocks/%s/" .Section) "templates" (printf "/templates/%s/" .Section)) -}}
     {{- end -}}
   {{- end -}}
+{{- $links = sort $links "order" -}}
 {{- else if in (slice "components" "forms" "typography" "plugins") .name -}}
   {{- $prefix := "/docs/" -}}
   {{- if .page.Params.library }}{{ $prefix = printf "/docs/%s/" .page.Section }}{{ end -}}

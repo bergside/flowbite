@@ -183,6 +183,7 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 ## Other guides
 
 - [React UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/react/getting-started/introduction/)
+- [Svelte UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/svelte/getting-started/introduction/)
 - [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)
 - [Vue UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/vue/getting-started/introduction/)
 
@@ -1450,9 +1451,10 @@ Start with a single component or put together an entire page. Flowbite uses Tail
 
 ## Other frameworks
 
-Flowbite’s UI components are also available in **React** and **Vue**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
+Flowbite’s UI components are also available in **React**, **Vue** and **Svelte**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
 
 - [React UI components](https://flowbite.com/docs/react/getting-started/introduction/) — Build your React app with interactive components styled with Tailwind CSS. [Blocks](https://flowbite.com/blocks/react/) · [Templates](https://flowbite.com/templates/react/)
+- [Svelte UI components](https://flowbite.com/docs/svelte/getting-started/introduction/) — Try Svelte components for forms, navigation and dashboards. [Blocks](https://flowbite.com/blocks/svelte/) · [Templates](https://flowbite.com/templates/svelte/)
 - [Vue UI components](https://flowbite.com/docs/vue/getting-started/introduction/) — Create responsive Vue pages with menus, forms, charts and more. [Blocks](https://flowbite.com/blocks/vue/) · [Templates](https://flowbite.com/templates/vue/)
 
 ## Tailwind CSS components {#components}
@@ -2590,6 +2592,149 @@ Give Agent a route and describe the data it already receives. Ask it to run your
 Use a personal server for licensed resources. Your application does not need Flowbite credentials in its runtime settings to use this connector in Agent.
 
 Open [MCP Settings](/dashboard/mcp-settings/) to review tool calls or revoke access. Your connected apps share the [monthly allowance](/docs/getting-started/mcp/#usage-limits) for your Flowbite account.
+
+---
+
+# Svelte UI Components Library for Tailwind CSS - Flowbite
+
+Explore Flowbite’s open-source Svelte UI components for Tailwind CSS. Try interactive examples and build a Svelte or SvelteKit app with ready-made blocks and templates.
+
+[Web page](https://flowbite.com/docs/svelte/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/svelte/getting-started/introduction/index.md)
+
+<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Getting started {#getting-started-with-svelte}
+
+Flowbite gives you a collection of open-source Svelte components styled with Tailwind CSS. You can try each example on this page and the linked guides, then copy it into a Svelte or SvelteKit project. The preview runs the same Svelte component you’ll get when you copy the code.
+
+If you’re building a new website, start with a landing page or a dashboard and adapt it to your project. You can also pick out a single block, such as a pricing section, and use it alongside your own components.
+
+- [Svelte quickstart](https://flowbite.com/docs/getting-started/svelte/#copy-svelte) — Add Flowbite and Tailwind CSS to your Svelte project.
+- [Svelte components](https://flowbite.com/docs/svelte/getting-started/introduction/#components) — Try interactive menus, datepickers, tables and more.
+- [Svelte blocks](https://flowbite.com/blocks/svelte/) — Start with a sign-in form, a navbar or a pricing section.
+- [Svelte templates](https://flowbite.com/templates/svelte/) — Browse Svelte dashboards and ready-made landing pages.
+- [Figma design files](https://flowbite.com/figma/) — Plan your Svelte layouts with the Flowbite design system.
+- [Flowbite Icons](https://flowbite.com/icons/) — Choose outline and solid SVGs for your Svelte interface.
+
+## Svelte components {#components}
+
+Let’s say you’re building a page where customers can manage their orders. You might start with a table that lists each order, a badge for the delivery status and a dropdown with actions like downloading an invoice.
+
+Try opening one of the menus in the preview. Switch to a phone screen and see how much room you have for the order details. You can use a drawer to show the full address and tracking history while keeping the table easy to scan.
+
+- [Accordion](https://flowbite.com/docs/svelte/components/accordion/)
+- [Alerts](https://flowbite.com/docs/svelte/components/alerts/)
+- [Avatar](https://flowbite.com/docs/svelte/components/avatar/)
+- [Badge](https://flowbite.com/docs/svelte/components/badge/)
+- [Banner](https://flowbite.com/docs/svelte/components/banner/)
+- [Bottom Navigation](https://flowbite.com/docs/svelte/components/bottom-navigation/)
+- [Breadcrumb](https://flowbite.com/docs/svelte/components/breadcrumb/)
+- [Buttons](https://flowbite.com/docs/svelte/components/buttons/)
+- [Button Group](https://flowbite.com/docs/svelte/components/button-group/)
+- [Card](https://flowbite.com/docs/svelte/components/card/)
+- [Carousel](https://flowbite.com/docs/svelte/components/carousel/)
+- [Chat Bubble](https://flowbite.com/docs/svelte/components/chat-bubble/)
+- [Clipboard](https://flowbite.com/docs/svelte/components/clipboard/)
+- [Datepicker](https://flowbite.com/docs/svelte/components/datepicker/)
+- [Device Mockups](https://flowbite.com/docs/svelte/components/device-mockups/)
+- [Drawer](https://flowbite.com/docs/svelte/components/drawer/)
+- [Dropdowns](https://flowbite.com/docs/svelte/components/dropdowns/)
+- [Footer](https://flowbite.com/docs/svelte/components/footer/)
+- [Forms](https://flowbite.com/docs/svelte/components/forms/)
+- [Gallery](https://flowbite.com/docs/svelte/components/gallery/)
+- [Indicators](https://flowbite.com/docs/svelte/components/indicators/)
+- [Jumbotron](https://flowbite.com/docs/svelte/components/jumbotron/)
+- [KBD](https://flowbite.com/docs/svelte/components/kbd/)
+- [List Group](https://flowbite.com/docs/svelte/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/svelte/components/mega-menu/)
+- [Modal](https://flowbite.com/docs/svelte/components/modal/)
+- [Navbar](https://flowbite.com/docs/svelte/components/navbar/)
+- [Pagination](https://flowbite.com/docs/svelte/components/pagination/)
+- [Popover](https://flowbite.com/docs/svelte/components/popover/)
+- [Progress](https://flowbite.com/docs/svelte/components/progress/)
+- [Rating](https://flowbite.com/docs/svelte/components/rating/)
+- [Sidebar](https://flowbite.com/docs/svelte/components/sidebar/)
+- [Skeleton](https://flowbite.com/docs/svelte/components/skeleton/)
+- [Speed Dial](https://flowbite.com/docs/svelte/components/speed-dial/)
+- [Spinner](https://flowbite.com/docs/svelte/components/spinner/)
+- [Stepper](https://flowbite.com/docs/svelte/components/stepper/)
+- [Tables](https://flowbite.com/docs/svelte/components/tables/)
+- [Tabs](https://flowbite.com/docs/svelte/components/tabs/)
+- [Timeline](https://flowbite.com/docs/svelte/components/timeline/)
+- [Toast](https://flowbite.com/docs/svelte/components/toast/)
+- [Tooltips](https://flowbite.com/docs/svelte/components/tooltips/)
+- [Typography](https://flowbite.com/docs/svelte/components/typography/)
+- [QR Code](https://flowbite.com/docs/svelte/components/qr-code/)
+- [Video](https://flowbite.com/docs/svelte/components/video/)
+
+### Forms
+
+- [Input Field](https://flowbite.com/docs/svelte/forms/input-field/)
+- [File Input](https://flowbite.com/docs/svelte/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/svelte/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/svelte/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/svelte/forms/phone-input/)
+- [Select](https://flowbite.com/docs/svelte/forms/select/)
+- [Textarea](https://flowbite.com/docs/svelte/forms/textarea/)
+- [Timepicker](https://flowbite.com/docs/svelte/forms/timepicker/)
+- [Checkbox](https://flowbite.com/docs/svelte/forms/checkbox/)
+- [Radio](https://flowbite.com/docs/svelte/forms/radio/)
+- [Toggle](https://flowbite.com/docs/svelte/forms/toggle/)
+- [Range](https://flowbite.com/docs/svelte/forms/range/)
+- [Floating Label](https://flowbite.com/docs/svelte/forms/floating-label/)
+
+### Typography
+
+- [Headings](https://flowbite.com/docs/svelte/typography/headings/)
+- [Paragraphs](https://flowbite.com/docs/svelte/typography/paragraphs/)
+- [Blockquote](https://flowbite.com/docs/svelte/typography/blockquote/)
+- [Images](https://flowbite.com/docs/svelte/typography/images/)
+- [Lists](https://flowbite.com/docs/svelte/typography/lists/)
+- [Links](https://flowbite.com/docs/svelte/typography/links/)
+- [Text](https://flowbite.com/docs/svelte/typography/text/)
+- [HR](https://flowbite.com/docs/svelte/typography/hr/)
+
+### Plugins
+
+- [Charts](https://flowbite.com/docs/svelte/plugins/charts/)
+- [Datatables](https://flowbite.com/docs/svelte/plugins/datatables/)
+- [WYSIWYG](https://flowbite.com/docs/svelte/plugins/wysiwyg/)
+
+## AI tools
+
+You can use the [Flowbite MCP server](/docs/getting-started/mcp/) with tools like Codex and Claude Code. Choose your tool below to get started. When you ask for a page, mention that you’re working with Svelte and describe what you’d like someone to be able to do.
+
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+### Try a prompt
+
+> Build an orders page in Svelte using Flowbite. Let me filter orders by delivery status and open a drawer with tracking details. On mobile, show the order number, status and total in the list and move the other details into the drawer.
+
+## Design resources
+
+When you design the orders page in Figma, try it with a long address, a delayed shipment and an empty order history. You can use the same colors, typography and icons from the Flowbite design system when you build those views in Svelte.
 
 ---
 
@@ -46875,6 +47020,41 @@ Learn how to install Tailwind CSS with Flowbite for your Svelte project and star
 [Web page](https://flowbite.com/docs/getting-started/svelte/) · [Markdown](https://flowbite.com/docs/getting-started/svelte/index.md)
 
 This page will guide you through installing Tailwind CSS with Flowbite for your Svelte project, so you can start developing modern web applications using interactive elements based on utility classes.
+
+## Copy Svelte components {#copy-svelte}
+
+For an existing Svelte 5.20+ or SvelteKit project with Tailwind CSS v4, install Flowbite and add its theme and plugin to your main stylesheet. Adjust the source path if your stylesheet lives outside the src folder.
+
+
+```bash
+npm install flowbite@5
+```
+
+
+
+src/app.css
+
+```css
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+```
+
+
+Choose an example from the [Svelte component library](/docs/svelte/getting-started/introduction/), select **Copy** on the Svelte tab and save it as `MyButton.svelte`. You can then import it from another component in the same folder.
+
+
+```html
+<script>
+  import MyButton from './MyButton.svelte'
+</script>
+
+<MyButton />
+```
+
+
+Interactive examples initialize their controls when the component mounts. Run any extra install command shown in the example. For [Svelte blocks](/blocks/svelte/) and [templates](/templates/svelte/), keep the included assets in the public directory of your app, such as `static` in SvelteKit.
 
 ## Introduction
 

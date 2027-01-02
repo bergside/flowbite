@@ -6,6 +6,7 @@ description: Build websites and applications with Flowbite’s open-source React
 group: getting-started
 toc: true
 library:
+  order: 1
   name: React
   summary: Build your React app with interactive components styled with Tailwind CSS.
 previous: Tailwind CSS

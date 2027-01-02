@@ -32,6 +32,16 @@
         { "title": "E-commerce UI", "href": "/blocks/vue/e-commerce/", "description": "Products, carts and checkout" },
         { "title": "Publisher UI", "href": "/blocks/vue/publisher/", "description": "Blog posts, articles and comments" }
       ]
+    }, {
+      "technology": "Svelte",
+      "href": "/blocks/svelte/",
+      "logo": "svelte",
+      "items": [
+        { "title": "Marketing UI", "href": "/blocks/svelte/marketing/", "description": "Heroes, pricing and testimonials" },
+        { "title": "Application UI", "href": "/blocks/svelte/application/", "description": "Tables, forms and navigation" },
+        { "title": "E-commerce UI", "href": "/blocks/svelte/e-commerce/", "description": "Products, carts and checkout" },
+        { "title": "Publisher UI", "href": "/blocks/svelte/publisher/", "description": "Blog posts, articles and comments" }
+      ]
     }]
   },
   "templates": {
@@ -60,6 +70,14 @@
       "items": [
         { "title": "Landing Pages", "href": "/preview/vue-landing-pages/", "description": "SaaS, agency and product sites" },
         { "title": "Admin Dashboard", "href": "/preview/vue-admin-dashboard/", "description": "Charts, tables and account pages" }
+      ]
+    }, {
+      "technology": "Svelte",
+      "href": "/templates/svelte/",
+      "logo": "svelte",
+      "items": [
+        { "title": "Landing Pages", "href": "/preview/svelte-landing-pages/", "description": "SaaS, agency and product sites" },
+        { "title": "Admin Dashboard", "href": "/preview/svelte-admin-dashboard/", "description": "Charts, tables and account pages" }
       ]
     }]
   }
