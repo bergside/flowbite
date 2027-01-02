@@ -1,0 +1,108 @@
+/* Keep framework accents scoped to Modern. Status and syntax colors are independent. */
+:root[data-framework="react"] {
+  --framework-hue: -28deg;
+  --framework-50: #effbff;
+  --framework-100: #cdf4ff;
+  --framework-200: #a5ebfc;
+  --framework-300: #61dafb;
+  --framework-400: #36c9f1;
+  --framework-500: #069ecb;
+  --framework-600: #007fa5;
+  --framework-700: #036e90;
+  --framework-800: #075875;
+  --framework-900: #0c4056;
+  --framework-950: #092b3c;
+}
+
+:root[data-framework="vue"] {
+  --framework-hue: -69deg;
+  --framework-50: #edfcf5;
+  --framework-100: #d2f8e6;
+  --framework-200: #a5f2ce;
+  --framework-300: #71dfae;
+  --framework-400: #42b883;
+  --framework-500: #21a476;
+  --framework-600: #078457;
+  --framework-700: #046b49;
+  --framework-800: #07553e;
+  --framework-900: #0a4233;
+  --framework-950: #052d24;
+}
+
+:root[data-framework="svelte"] {
+  --framework-hue: 158deg;
+  --framework-50: #fff3ec;
+  --framework-100: #ffe3d4;
+  --framework-200: #ffc4a5;
+  --framework-300: #ff9b72;
+  --framework-400: #ff8050;
+  --framework-500: #ff571f;
+  --framework-600: #d73900;
+  --framework-700: #bc3100;
+  --framework-800: #922900;
+  --framework-900: #702709;
+  --framework-950: #421707;
+}
+
+:root[data-framework="angular"] {
+  --framework-hue: 131deg;
+  --framework-50: #fff0f4;
+  --framework-100: #ffe0e8;
+  --framework-200: #ffc1d1;
+  --framework-300: #ff90ac;
+  --framework-400: #ff6c92;
+  --framework-500: #fa3065;
+  --framework-600: #d90941;
+  --framework-700: #bd0036;
+  --framework-800: #99032f;
+  --framework-900: #720d2a;
+  --framework-950: #440418;
+}
+
+:root[data-theme="modern"]:is([data-framework="react"], [data-framework="vue"], [data-framework="svelte"], [data-framework="angular"]) {
+  --color-brand-softer: var(--framework-50);
+  --color-brand-soft: var(--framework-100);
+  --color-brand-subtle: var(--framework-200);
+  --color-brand-medium: var(--framework-200);
+  --color-brand-light: var(--framework-600);
+  --color-brand: var(--framework-700);
+  --color-brand-strong: var(--framework-800);
+  --color-fg-brand-subtle: var(--framework-200);
+  --color-fg-brand: var(--framework-700);
+  --color-fg-brand-strong: var(--framework-900);
+}
+
+:root[data-theme="modern"]:is([data-framework="react"], [data-framework="vue"], [data-framework="svelte"], [data-framework="angular"]).dark {
+  --color-brand-softer: var(--framework-950);
+  --color-brand-soft: var(--framework-900);
+  --color-brand-subtle: var(--framework-900);
+  --color-brand-medium: var(--framework-900);
+  --color-brand: var(--framework-600);
+  --color-brand-strong: var(--framework-700);
+  --color-fg-brand: var(--framework-400);
+  --color-fg-brand-strong: var(--framework-300);
+}
+
+:root[data-theme="modern"]:is([data-framework="react"], [data-framework="vue"], [data-framework="svelte"], [data-framework="angular"]) :is(img[data-flowbite-logo], img[src$="/images/logo.svg"], img[src$="/images/logo/flowbite-logo.svg"]) {
+  filter: hue-rotate(var(--framework-hue));
+}
+
+/* Both theme menus preview Modern even when another theme is selected. */
+:is([data-css-theme="modern"] > div, [data-palette="modern"]) > :nth-child(2) {
+  background-color: var(--framework-50, var(--color-blue-50));
+}
+:is([data-css-theme="modern"] > div, [data-palette="modern"]) > :nth-child(3) {
+  background-color: var(--framework-200, var(--color-blue-200));
+}
+:is([data-css-theme="modern"] > div, [data-palette="modern"]) > :nth-child(4) {
+  background-color: var(--framework-700, var(--color-blue-700));
+}
+.dark :is([data-css-theme="modern"] > div, [data-palette="modern"]) > :nth-child(2) {
+  background-color: var(--framework-900, var(--color-blue-900));
+}
+.dark :is([data-css-theme="modern"] > div, [data-palette="modern"]) > :nth-child(3) {
+  background-color: var(--framework-800, var(--color-blue-800));
+}
+.dark :is([data-css-theme="modern"] > div, [data-palette="modern"]) > :nth-child(4) {
+  background-color: var(--framework-600, var(--color-blue-600));
+}

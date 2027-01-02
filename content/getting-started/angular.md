@@ -133,7 +133,28 @@ npm install flowbite --save
 @source "../node_modules/flowbite";
 {{< /code >}}
 
-5. Update the `app.component.ts` file to use the `initFlowbite` function to enable the interactive components via data attributes:
+## Copy an Angular component {#copy-angular}
+
+Open [Angular buttons](/docs/angular/components/buttons/), choose the first example and copy the Angular tab into `buttons-example-1.ts` next to your page. Each example is a standalone component. Import it into the page where you want it to appear.
+
+{{< code lang="typescript" file="app.component.ts" icon="file" >}}
+import { Component } from '@angular/core';
+import ButtonsExample1Component from './buttons-example-1';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ButtonsExample1Component],
+  template: '<app-buttons-example-1 />',
+})
+export class AppComponent {}
+{{< /code >}}
+
+The interactive examples set up their own controls when Angular renders them. Install any additional packages listed in the example, such as the chart library for charts.
+
+## Using HTML examples
+
+If you use the plain HTML examples with data attributes instead, update the `app.component.ts` file to use the `initFlowbite` function to enable the interactive components via data attributes:
 
 {{< code lang="javascript" file="app.component.ts" icon="file" >}}
 import { Component } from '@angular/core';

@@ -41,6 +41,15 @@
         { "title": "Application UI", "href": "/blocks/svelte/application/", "description": "Tables, forms and navigation" },
         { "title": "E-commerce UI", "href": "/blocks/svelte/e-commerce/", "description": "Products, carts and checkout" },
         { "title": "Publisher UI", "href": "/blocks/svelte/publisher/", "description": "Blog posts, articles and comments" }
+      ]    }, {
+      "technology": "Angular",
+      "href": "/blocks/angular/",
+      "logo": "angular",
+      "items": [
+        { "title": "Marketing UI", "href": "/blocks/angular/marketing/", "description": "Heroes, pricing and testimonials" },
+        { "title": "Application UI", "href": "/blocks/angular/application/", "description": "Tables, forms and navigation" },
+        { "title": "E-commerce UI", "href": "/blocks/angular/e-commerce/", "description": "Products, carts and checkout" },
+        { "title": "Publisher UI", "href": "/blocks/angular/publisher/", "description": "Blog posts, articles and comments" }
       ]
     }]
   },
@@ -78,6 +87,13 @@
       "items": [
         { "title": "Landing Pages", "href": "/preview/svelte-landing-pages/", "description": "SaaS, agency and product sites" },
         { "title": "Admin Dashboard", "href": "/preview/svelte-admin-dashboard/", "description": "Charts, tables and account pages" }
+      ]    }, {
+      "technology": "Angular",
+      "href": "/templates/angular/",
+      "logo": "angular",
+      "items": [
+        { "title": "Landing Pages", "href": "/preview/angular-landing-pages/", "description": "SaaS, agency and product sites" },
+        { "title": "Admin Dashboard", "href": "/preview/angular-admin-dashboard/", "description": "Charts, tables and account pages" }
       ]
     }]
   }

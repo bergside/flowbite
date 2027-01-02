@@ -19,7 +19,7 @@ FORMS = ['input-field', 'file-input', 'search-input', 'number-input', 'phone-inp
 TYPOGRAPHY = ['headings', 'paragraphs', 'blockquote', 'images', 'lists', 'links', 'text', 'hr']
 PLUGINS = ['wysiwyg', 'charts', 'datatables']
 GUIDES = [f'getting-started/{slug}' for slug in ['introduction', 'ui-sdk', 'mcp-ui', 'react', 'mcp', 'llm']]
-GUIDES += [f'{tech}/getting-started/introduction' for tech in ('react', 'vue', 'svelte')]
+GUIDES += [f'{tech}/getting-started/introduction' for tech in ('react', 'vue', 'svelte', 'angular')]
 AI_GUIDES = sorted(f'ai-tools/{page.stem}' for page in
                    (Path(__file__).resolve().parents[1] / 'content/ai-tools').glob('*.md'))
 GUIDES += AI_GUIDES
@@ -112,9 +112,9 @@ def check_output(project, output):
     assert intro_md.startswith(f'# {intro_title}\n')
     assert 'youtube.com/embed/KaLxCiilHns' in intro
     libraries = intro.split('data-guide-cards="libraries"', 1)[1].split('<h2', 1)[0]
-    assert libraries.count('class="guide-library"') == 3
+    assert libraries.count('class="guide-library"') == 4
     assert intro.index('data-guide-cards="start"') < intro.index('data-guide-cards="libraries"') < intro.index('data-guide-cards="components"')
-    for prefix in ('', 'react/', 'vue/', 'svelte/'):
+    for prefix in ('', 'react/', 'vue/', 'svelte/', 'angular/'):
         base = output / f'{prefix}getting-started/introduction'
         page = (base / 'index.html').read_text()
         body = page.split('id="mainContent"', 1)[1].split('aria-label="Previous and next page navigation"', 1)[0]
@@ -133,7 +133,7 @@ def check_output(project, output):
             targets = [f'/docs/{prefix}{group}/{item}/' for item in items]
             assert sorted(re.findall(r'class="component-card" href="([^"]+)"', grid)) == sorted(targets)
             assert all(homepage + href in markdown for href in targets)
-    for tech in ('react', 'vue', 'svelte'):
+    for tech in ('react', 'vue', 'svelte', 'angular'):
         start = f'/docs/{tech}/getting-started/introduction/'
         for href in (start, f'/blocks/{tech}/', f'/templates/{tech}/'):
             assert f'href="{href}"' in libraries and homepage + href in intro_md
@@ -247,12 +247,12 @@ def check_output(project, output):
     assert 'docs-technology-menu' not in header and 'data-tech=' not in header
     assert 'src="/docs/navigation/tailwind.svg"' in header
     assert 'docs-version-menu' not in header and 'data-version-fallback' not in header
-    assert re.findall(r'data-docs-library="([^"]+)"', header) == ['tailwind', 'react', 'vue', 'svelte']
+    assert re.findall(r'data-docs-library="([^"]+)"', header) == ['tailwind', 'react', 'vue', 'svelte', 'angular']
     example_picker = dropdowns.split('<template id="example-technology">', 1)[1].split('</template>', 1)[0]
     assert 'href="/docs/components/dropdowns/" data-tech="v5" aria-current="page"' in example_picker
-    for tech in ('react', 'vue', 'svelte'):
+    for tech in ('react', 'vue', 'svelte', 'angular'):
         assert f'href="/docs/{tech}/components/dropdowns/" data-tech="{tech}"' in example_picker
-    assert re.findall(r'data-tech="([^"]+)"', example_picker) == ['v5', 'react', 'vue', 'svelte']
+    assert re.findall(r'data-tech="([^"]+)"', example_picker) == ['v5', 'react', 'vue', 'svelte', 'angular']
     assert dropdowns.count('id="example-technology"') == 1
     assert dropdowns.count('data-agentic-component="dropdowns"') == 27
     assert dropdowns.count('>UI SDK</button>') == 27

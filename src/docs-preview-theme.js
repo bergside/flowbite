@@ -23,6 +23,6 @@ export function withThemeLogo(text, theme, language) {
     return text.replace(
         /(^|["'])(https:\/\/(?:www\.)?flowbite\.com)?\/docs\/images\/logo\.svg(?=["']|$)/g,
         (_, quote, origin) =>
-            quote + ((language === 'jsx' || language === 'vue' || language === 'svelte') && origin ? origin : '') + logoPath(theme)
+            quote + ((language === 'jsx' || language === 'vue' || language === 'svelte' || language === 'typescript') && origin ? origin : '') + logoPath(theme)
     );
 }
