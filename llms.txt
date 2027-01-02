@@ -18,6 +18,7 @@
 - [Flowbite Blocks](https://flowbite.com/blocks/) groups sections into Marketing, Application, Publisher and E-commerce UI. Free and Pro examples can share a page. Use only the specific Free examples in the [public block index](https://flowbite.com/llms.txt#free-ui-blocks). Use the requested v5 or v3 edition and keep copied assets local.
 - [Flowbite Icons](https://flowbite.com/icons/) and [Flowbite Illustrations](https://flowbite.com/illustrations/) have separate asset licenses. Check those terms before using any assets.
 - [Figma](https://flowbite.com/figma/) and [Flowbite Pro](https://flowbite.com/pro/) describe the design system and commercial editions. Treat paid previews as protected.
+- [Tailwind CSS Theme Generator](https://flowbite.com/tools/tailwind-theme-generator/) previews Flowbite components and exports a Tailwind CSS v4 theme for light and dark mode.
 - [Tailwind CSS cheat sheet](https://flowbite.com/tools/tailwind-cheat-sheet/) lists utilities by category.
 - [Blog](https://flowbite.com/blog/) covers tutorials and releases.
 - [Source repository](https://github.com/bergside/flowbite) contains the open-source library.
