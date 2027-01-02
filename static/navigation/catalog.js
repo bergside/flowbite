@@ -2,10 +2,14 @@
 const technologyKey = 'flowbite-docs-technology'
 let inMemoryChoice
 const templateKey = 'flowbite-template-technology'
+const templateOnly = ['nextjs', 'nuxt']
 let templateChoice
 
 export function catalogTechnology(path, includeTemplateOnly = false) {
-  if (includeTemplateOnly && /^\/(?:templates\/nextjs\/|preview\/nextjs-)/.test(path)) return 'nextjs'
+  if (includeTemplateOnly) {
+    const framework = templateOnly.find(id => path.startsWith('/templates/' + id + '/') || path.startsWith('/preview/' + id + '-'))
+    if (framework) return framework
+  }
   const component = path.match(/^\/docs\/(?:(react|vue|svelte|angular|laravel)\/)?(?:components|forms|typography|plugins)\//)
   if (component && path !== '/docs/typography/text-decoration/') return component[1] || 'tailwind'
   const introduction = path.match(/^\/docs\/(?:(react|vue|svelte|angular|laravel)\/)?getting-started\/introduction\/$/)
@@ -17,9 +21,8 @@ export function catalogTechnology(path, includeTemplateOnly = false) {
 
 export function rememberTechnology(value) {
   if (!value) return
-  // Next.js has no parallel block or component collection. Keep the existing
-  // library selected and override only the template menu and search results.
-  templateChoice = value === 'nextjs' ? value : undefined
+  // Template-only choices leave the current block and component library intact.
+  templateChoice = templateOnly.includes(value) ? value : undefined
   try {
     if (templateChoice) window.sessionStorage.setItem(templateKey, templateChoice)
     else window.sessionStorage.removeItem(templateKey)
@@ -38,7 +41,8 @@ export function rememberTechnology(value) {
 
 export function selectedTemplateTechnology() {
   try {
-    if (window.sessionStorage.getItem(templateKey) === 'nextjs') return 'nextjs'
+    const value = window.sessionStorage.getItem(templateKey)
+    if (templateOnly.includes(value)) return value
   } catch { /* Fall back to the in-memory choice. */ }
   return templateChoice || selectedTechnology()
 }
@@ -100,7 +104,7 @@ export function bindCatalogMenu(menu) {
     })
   }
   function sync() {
-    const value = tabs.some(tab => tab.dataset.technology === 'nextjs') ? selectedTemplateTechnology() : selectedTechnology()
+    const value = tabs.some(tab => templateOnly.includes(tab.dataset.technology)) ? selectedTemplateTechnology() : selectedTechnology()
     select(tabs.find(tab => tab.dataset.technology === value) || tabs[0])
   }
   function choose(tab) {
