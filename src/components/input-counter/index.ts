@@ -26,6 +26,7 @@ class InputCounter implements InputCounterInterface {
     _incrementClickHandler: EventListenerOrEventListenerObject;
     _decrementClickHandler: EventListenerOrEventListenerObject;
     _inputHandler: EventListenerOrEventListenerObject;
+    _changeHandler: EventListenerOrEventListenerObject;
 
     constructor(
         targetEl: HTMLInputElement | null = null,
@@ -73,13 +74,20 @@ class InputCounter implements InputCounterInterface {
                         target.value = this._options.maxValue.toString();
                     }
 
-                    // check for min value
-                    if (
-                        this._options.minValue !== null &&
-                        parseInt(target.value) < this._options.minValue
-                    ) {
-                        target.value = this._options.minValue.toString();
-                    }
+                }
+            };
+
+            // check for min value only after typing is done, so a value
+            // starting with a digit below the minimum can still be typed
+            this._changeHandler = (event) => {
+                const target = event.target as HTMLInputElement;
+
+                if (
+                    this._options.minValue !== null &&
+                    target.value !== '' &&
+                    parseInt(target.value) < this._options.minValue
+                ) {
+                    target.value = this._options.minValue.toString();
                 }
             };
 
@@ -93,6 +101,7 @@ class InputCounter implements InputCounterInterface {
 
             // Add event listener to restrict input to numeric values only
             this._targetEl.addEventListener('input', this._inputHandler);
+            this._targetEl.addEventListener('change', this._changeHandler);
 
             if (this._incrementEl) {
                 this._incrementEl.addEventListener(
@@ -115,6 +124,7 @@ class InputCounter implements InputCounterInterface {
     destroy() {
         if (this._targetEl && this._initialized) {
             this._targetEl.removeEventListener('input', this._inputHandler);
+            this._targetEl.removeEventListener('change', this._changeHandler);
 
             if (this._incrementEl) {
                 this._incrementEl.removeEventListener(
