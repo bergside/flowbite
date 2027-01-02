@@ -21,12 +21,17 @@ export function prepareSearch(items) {
 
 // Only filter pages with parallel implementations. Shared docs, articles,
 // icons and setup guides are available in every edition.
-export function searchForTechnology(index, technology) {
-  if (!technology) return index;
+export function searchForTechnology(index, technology, templateTechnology = technology) {
+  if (!technology && !templateTechnology) return index;
   const pages = new Map(index.filter(item => !item.detail).map(item => [item.href, item]));
   const results = [];
   for (const item of index) {
     const [path, anchor] = item.href.split('#');
+    const library = /^\/(templates|preview)\//.test(path) ? templateTechnology : technology;
+    if (!library) {
+      results.push(item);
+      continue;
+    }
     // Individual block names are indexed once. Keep their exact anchor and
     // use the corresponding section's destination and technology logo.
     if (anchor && path.startsWith('/blocks/') && technology !== 'tailwind') {
@@ -34,15 +39,16 @@ export function searchForTechnology(index, technology) {
       if (section) results.push({ ...item, href: section.href + '#' + anchor, logo: section.logo });
       continue;
     }
-    let edition = catalogTechnology(path);
+    let edition = catalogTechnology(path, true);
     if (path.startsWith('/docs/')) {
       edition = path.match(/^\/docs\/(react|vue|svelte|angular|laravel)\//)?.[1];
       if (!edition && pages.has(path.replace('/docs/', '/docs/' + technology + '/'))) edition = 'tailwind';
     }
-    if (edition && edition !== technology) continue;
+    if (edition && edition !== library) continue;
     // "buttons" should put the Vue Buttons guide ahead of a subsection
     // called Buttons. Keep the framework in the displayed title and search terms.
-    const prefix = technology === 'laravel' && item.name.startsWith('laravel blade ') ? 'laravel blade ' : technology + ' ';
+    const prefix = library === 'nextjs' ? 'next js ' :
+      library === 'laravel' && item.name.startsWith('laravel blade ') ? 'laravel blade ' : library + ' ';
     if (edition && !item.detail && item.name.startsWith(prefix)) {
       results.push({ ...item, name: item.name.slice(prefix.length), context: item.name + ' ' + item.context });
     } else results.push(item);

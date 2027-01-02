@@ -51,6 +51,7 @@
   border-bottom: 1px solid var(--color-default-medium);
   background: var(--color-neutral-secondary-soft);
 }
+.dark .catalog-menu img[src="/docs/navigation/nextjs.svg"] { filter: invert(1); }
 .catalog-menu [role="tab"] {
   display: flex;
   flex: none;
@@ -131,6 +132,7 @@
     box-shadow: var(--shadow-lg);
   }
   .catalog-menu .catalog-tabs:not([hidden]) { gap: .5rem; padding: .625rem; }
+  .catalog-menu .catalog-tabs:has([data-technology="nextjs"]) [role="tab"] { padding-inline: .375rem; }
   .catalog-menu .catalog-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: .625rem; }
   .catalog-menu .catalog-links a { padding: .75rem; }
   .catalog-menu small {
@@ -312,6 +314,17 @@ html:has(.site-search-dialog[open]) {
   @media (width < 24rem) {
     .catalog-menu [role="tab"] { font-size: .75rem; }
     .catalog-menu [role="tab"] img { width: 1rem; height: 1rem; }
+  }
+  /* The longer Tailwind CSS label gets two cells in the seven-tab template menu. */
+  .catalog-menu .catalog-tabs:has([data-technology="nextjs"]):not([hidden]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .catalog-menu .catalog-tabs:has([data-technology="nextjs"]) [role="tab"]:first-child { grid-column: span 2; }
+  @media (width < 26rem) {
+    .catalog-menu .catalog-tabs:has([data-technology="nextjs"]) [role="tab"] { gap: .125rem; padding-inline: 0; }
+  }
+  @media (width < 23rem) {
+    .catalog-menu .catalog-tabs:has([data-technology="nextjs"]) img { width: .875rem; height: .875rem; }
   }
   .catalog-menu [role="tab"][aria-selected="true"] { color: var(--color-fg-brand-strong); }
   .catalog-menu .catalog-links {

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { selectedTechnology } from './catalog.js'
+import { selectedTechnology, selectedTemplateTechnology } from './catalog.js'
 import { prepareSearch, searchForTechnology, searchSite } from './site-search.mjs'
 
 const filters = ['All', 'Docs', 'Blocks', 'Icons', 'Illustrations', 'Blog']
@@ -64,7 +64,7 @@ function SearchDialog({ close }) {
 
   function load() {
     setFailed(false)
-    loadIndex().then(items => setIndex(searchForTechnology(items, selectedTechnology())), () => setFailed(true))
+    loadIndex().then(items => setIndex(searchForTechnology(items, selectedTechnology(), selectedTemplateTechnology())), () => setFailed(true))
   }
 
   useEffect(() => {

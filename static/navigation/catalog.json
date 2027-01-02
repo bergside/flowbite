@@ -114,6 +114,13 @@
       "items": [
         { "title": "Landing Pages", "href": "/preview/laravel-landing-pages/", "description": "SaaS, agency and product sites" },
         { "title": "Admin Dashboard", "href": "/preview/laravel-admin-dashboard/", "description": "Charts, tables and account pages" }
+      ]    }, {
+      "technology": "Next.js",
+      "href": "/templates/nextjs/",
+      "logo": "nextjs",
+      "items": [
+        { "title": "Landing Pages", "href": "/preview/nextjs-landing-pages/", "description": "SaaS, agency and product sites" },
+        { "title": "Admin Dashboard", "href": "/preview/nextjs-admin-dashboard/", "description": "Charts, tables and account pages" }
       ]
     }]
   }
