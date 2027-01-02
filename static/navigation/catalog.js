@@ -3,11 +3,13 @@ const technologyKey = 'flowbite-docs-technology'
 let inMemoryChoice
 
 export function catalogTechnology(path) {
-  const introduction = path.match(/^\/docs\/(?:(react|vue|svelte)\/)?getting-started\/introduction\/$/)
+  const component = path.match(/^\/docs\/(?:(react|vue|svelte|angular)\/)?(?:components|forms|typography|plugins)\//)
+  if (component && path !== '/docs/typography/text-decoration/') return component[1] || 'tailwind'
+  const introduction = path.match(/^\/docs\/(?:(react|vue|svelte|angular)\/)?getting-started\/introduction\/$/)
   if (introduction) return introduction[1] || 'tailwind'
-  const match = path.match(/^\/(?:templates\/(tailwind-css|react|vue|svelte)\/|preview\/(tailwind|react|vue|svelte)-)/)
+  const match = path.match(/^\/(?:templates\/(tailwind-css|react|vue|svelte|angular)\/|preview\/(tailwind|react|vue|svelte|angular)-)/)
   if (match) return match[1] === 'tailwind-css' ? 'tailwind' : match[1] || match[2]
-  if (path.startsWith('/blocks/')) return path.match(/^\/blocks\/(react|vue|svelte)\//)?.[1] || 'tailwind'
+  if (path.startsWith('/blocks/')) return path.match(/^\/blocks\/(react|vue|svelte|angular)\//)?.[1] || 'tailwind'
 }
 
 export function rememberTechnology(value) {
@@ -16,6 +18,7 @@ export function rememberTechnology(value) {
   try {
     window.sessionStorage.setItem(technologyKey, technology)
   } catch { inMemoryChoice = technology }
+  window.document?.documentElement?.setAttribute('data-framework', technology)
   window.dispatchEvent(new window.Event('flowbite:technology'))
 }
 
@@ -24,7 +27,7 @@ export function selectedTechnology() {
   try {
     const value = window.sessionStorage.getItem(technologyKey)
     if (value === 'v5') return 'tailwind'
-    if (['react', 'vue', 'svelte', 'tailwind'].includes(value)) return value
+    if (['react', 'vue', 'svelte', 'angular', 'tailwind'].includes(value)) return value
   } catch { /* Storage is optional. */ }
   const current = document.getElementById('example-technology')?.content.querySelector('[aria-current]')?.dataset.tech
   return current === 'v5' ? 'tailwind' : current || catalogTechnology(window.location.pathname)
@@ -218,7 +221,7 @@ function bindDocsEdition(selector, navbar) {
   // Only adapt links that originally point to a shared component route.
   // Explicit React links in setup guides must always point to the JSX.
   const guides = current ? [] : [...document.querySelectorAll('a[href^="/docs/"]')].filter(link =>
-    !link.closest('#docs-library-menu') && /^\/docs\/(?:(?:components|forms|plugins|typography)\/[\w-]+|getting-started\/introduction)\/$/.test(link.pathname))
+    !link.closest('#docs-library-menu') && link.pathname !== '/docs/typography/text-decoration/' && /^\/docs\/(?:(?:components|forms|plugins|typography)\/[\w-]+|getting-started\/introduction)\/$/.test(link.pathname))
 
   function sync() {
     if (current) return rememberTechnology(current)
@@ -234,9 +237,9 @@ function bindDocsEdition(selector, navbar) {
         }
       }
     }
-    const prefix = ['react', 'vue', 'svelte'].includes(edition) ? '/docs/' + edition + '/' : '/docs/'
+    const prefix = ['react', 'vue', 'svelte', 'angular'].includes(edition) ? '/docs/' + edition + '/' : '/docs/'
     for (const link of guides) {
-      link.setAttribute('href', link.getAttribute('href').replace(/^\/docs\/(?:(?:react|vue|svelte)\/)?/, prefix))
+      link.setAttribute('href', link.getAttribute('href').replace(/^\/docs\/(?:(?:react|vue|svelte|angular)\/)?/, prefix))
     }
   }
   sync()
@@ -251,7 +254,21 @@ export function bindDocsTechnology() {
   const selector = document.getElementById('example-technology')?.content.querySelector('.docs-technology')
   if (!selector && !navbar) return
   bindDocsEdition(selector, navbar)
-  if (navbar) bindDocsPicker(navbar)
+  if (navbar) {
+    bindDocsPicker(navbar)
+    const drawer = document.getElementById('navWrapper')
+    const brand = navbar.parentElement
+    if (drawer && brand) {
+      const desktop = matchMedia('(min-width: 64rem)')
+      function position() {
+        navbar.open = false
+        if (desktop.matches) brand.append(navbar)
+        else drawer.prepend(navbar)
+      }
+      desktop.addEventListener('change', position)
+      position()
+    }
+  }
   if (selector) document.querySelectorAll('.code-example').forEach((card, index) => {
     const controls = card.querySelector('.docs-preview-toolbar > :last-child')
     if (!controls) return

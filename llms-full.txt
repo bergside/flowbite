@@ -182,6 +182,7 @@ Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with w
 
 ## Other guides
 
+- [Angular UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/angular/getting-started/introduction/)
 - [React UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/react/getting-started/introduction/)
 - [Svelte UI Components Library for Tailwind CSS - Flowbite](https://flowbite.com/docs/svelte/getting-started/introduction/)
 - [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)
@@ -229,6 +230,149 @@ Use `AGENTS.md` to tell Amp which UI conventions to keep across the repository. 
 The command above saves the server in Amp’s local configuration. Check that entry if you switch machines or use a different Amp runner.
 
 Open [MCP Settings](/dashboard/mcp-settings/) to review tool calls or revoke access. Your connected apps share the [monthly allowance](/docs/getting-started/mcp/#usage-limits) for your Flowbite account.
+
+---
+
+# Angular UI Components Library for Tailwind CSS - Flowbite
+
+Explore Flowbite’s open-source Angular UI components for Tailwind CSS. Try interactive examples and build an Angular app with ready-made blocks and templates.
+
+[Web page](https://flowbite.com/docs/angular/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/angular/getting-started/introduction/index.md)
+
+<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Getting started {#getting-started-with-angular}
+
+Flowbite is an open-source library of Angular UI components built with Tailwind CSS. Explore the examples to see how a menu opens, how a table fits on a phone or how a form looks in dark mode. Each preview runs the Angular component you can copy into your project.
+
+Start with a button or a form field if you already have a page in mind. For a larger project, explore the blocks and page templates to see how the components work together in a complete application.
+
+- [Angular quickstart](https://flowbite.com/docs/getting-started/angular/#copy-angular) — Add Flowbite and Tailwind CSS to your Angular project.
+- [Angular components](https://flowbite.com/docs/angular/getting-started/introduction/#components) — Try interactive menus, datepickers, tables and more.
+- [Angular blocks](https://flowbite.com/blocks/angular/) — Start with a sign-in form, a navbar or a pricing section.
+- [Angular templates](https://flowbite.com/templates/angular/) — Browse Angular dashboards and ready-made landing pages.
+- [Figma design files](https://flowbite.com/figma/) — Plan your Angular layouts with the Flowbite design system.
+- [Flowbite Icons](https://flowbite.com/icons/) — Choose outline and solid SVGs for your Angular interface.
+
+## Angular components {#components}
+
+Imagine you’re building an Angular dashboard for a support team. A table helps people scan incoming requests, badges show which tickets need a reply and a dropdown lets someone assign a ticket to a teammate.
+
+Open a component below to try the different styles and sizes. You can use a drawer to show the full conversation alongside the list, or a modal to confirm an action before closing a ticket.
+
+- [Accordion](https://flowbite.com/docs/angular/components/accordion/)
+- [Alerts](https://flowbite.com/docs/angular/components/alerts/)
+- [Avatar](https://flowbite.com/docs/angular/components/avatar/)
+- [Badge](https://flowbite.com/docs/angular/components/badge/)
+- [Banner](https://flowbite.com/docs/angular/components/banner/)
+- [Bottom Navigation](https://flowbite.com/docs/angular/components/bottom-navigation/)
+- [Breadcrumb](https://flowbite.com/docs/angular/components/breadcrumb/)
+- [Buttons](https://flowbite.com/docs/angular/components/buttons/)
+- [Button Group](https://flowbite.com/docs/angular/components/button-group/)
+- [Card](https://flowbite.com/docs/angular/components/card/)
+- [Carousel](https://flowbite.com/docs/angular/components/carousel/)
+- [Chat Bubble](https://flowbite.com/docs/angular/components/chat-bubble/)
+- [Clipboard](https://flowbite.com/docs/angular/components/clipboard/)
+- [Datepicker](https://flowbite.com/docs/angular/components/datepicker/)
+- [Device Mockups](https://flowbite.com/docs/angular/components/device-mockups/)
+- [Drawer](https://flowbite.com/docs/angular/components/drawer/)
+- [Dropdowns](https://flowbite.com/docs/angular/components/dropdowns/)
+- [Footer](https://flowbite.com/docs/angular/components/footer/)
+- [Forms](https://flowbite.com/docs/angular/components/forms/)
+- [Gallery](https://flowbite.com/docs/angular/components/gallery/)
+- [Indicators](https://flowbite.com/docs/angular/components/indicators/)
+- [Jumbotron](https://flowbite.com/docs/angular/components/jumbotron/)
+- [KBD](https://flowbite.com/docs/angular/components/kbd/)
+- [List Group](https://flowbite.com/docs/angular/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/angular/components/mega-menu/)
+- [Modal](https://flowbite.com/docs/angular/components/modal/)
+- [Navbar](https://flowbite.com/docs/angular/components/navbar/)
+- [Pagination](https://flowbite.com/docs/angular/components/pagination/)
+- [Popover](https://flowbite.com/docs/angular/components/popover/)
+- [Progress](https://flowbite.com/docs/angular/components/progress/)
+- [Rating](https://flowbite.com/docs/angular/components/rating/)
+- [Sidebar](https://flowbite.com/docs/angular/components/sidebar/)
+- [Skeleton](https://flowbite.com/docs/angular/components/skeleton/)
+- [Speed Dial](https://flowbite.com/docs/angular/components/speed-dial/)
+- [Spinner](https://flowbite.com/docs/angular/components/spinner/)
+- [Stepper](https://flowbite.com/docs/angular/components/stepper/)
+- [Tables](https://flowbite.com/docs/angular/components/tables/)
+- [Tabs](https://flowbite.com/docs/angular/components/tabs/)
+- [Timeline](https://flowbite.com/docs/angular/components/timeline/)
+- [Toast](https://flowbite.com/docs/angular/components/toast/)
+- [Tooltips](https://flowbite.com/docs/angular/components/tooltips/)
+- [Typography](https://flowbite.com/docs/angular/components/typography/)
+- [QR Code](https://flowbite.com/docs/angular/components/qr-code/)
+- [Video](https://flowbite.com/docs/angular/components/video/)
+
+### Forms
+
+- [Input Field](https://flowbite.com/docs/angular/forms/input-field/)
+- [File Input](https://flowbite.com/docs/angular/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/angular/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/angular/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/angular/forms/phone-input/)
+- [Select](https://flowbite.com/docs/angular/forms/select/)
+- [Textarea](https://flowbite.com/docs/angular/forms/textarea/)
+- [Timepicker](https://flowbite.com/docs/angular/forms/timepicker/)
+- [Checkbox](https://flowbite.com/docs/angular/forms/checkbox/)
+- [Radio](https://flowbite.com/docs/angular/forms/radio/)
+- [Toggle](https://flowbite.com/docs/angular/forms/toggle/)
+- [Range](https://flowbite.com/docs/angular/forms/range/)
+- [Floating Label](https://flowbite.com/docs/angular/forms/floating-label/)
+
+### Typography
+
+- [Headings](https://flowbite.com/docs/angular/typography/headings/)
+- [Paragraphs](https://flowbite.com/docs/angular/typography/paragraphs/)
+- [Blockquote](https://flowbite.com/docs/angular/typography/blockquote/)
+- [Images](https://flowbite.com/docs/angular/typography/images/)
+- [Lists](https://flowbite.com/docs/angular/typography/lists/)
+- [Links](https://flowbite.com/docs/angular/typography/links/)
+- [Text](https://flowbite.com/docs/angular/typography/text/)
+- [HR](https://flowbite.com/docs/angular/typography/hr/)
+
+### Plugins
+
+- [Charts](https://flowbite.com/docs/angular/plugins/charts/)
+- [Datatables](https://flowbite.com/docs/angular/plugins/datatables/)
+- [WYSIWYG](https://flowbite.com/docs/angular/plugins/wysiwyg/)
+
+## AI tools
+
+You can use the [Flowbite MCP server](/docs/getting-started/mcp/) with tools like Codex and Claude Code. Choose your tool below to get started. When you ask for a page, mention that you’re working with Angular and describe what you’d like someone to be able to do.
+
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+### Try a prompt
+
+> Build an Angular support dashboard using Flowbite. Show open tickets in a table with a filter for priority and a badge for status. Open the conversation in a drawer when I select a row. On mobile, keep the subject and priority visible.
+
+## Design resources
+
+Try out the ticket list in Figma with long subjects, different priorities and an empty inbox. The Flowbite design system uses the same icons, colors and typography as the Angular components, so you can carry those decisions over to your app.
 
 ---
 
@@ -1451,11 +1595,12 @@ Start with a single component or put together an entire page. Flowbite uses Tail
 
 ## Other frameworks
 
-Flowbite’s UI components are also available in **React**, **Vue** and **Svelte**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
+Flowbite’s UI components are also available in **React**, **Vue**, **Svelte** and **Angular**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
 
 - [React UI components](https://flowbite.com/docs/react/getting-started/introduction/) — Build your React app with interactive components styled with Tailwind CSS. [Blocks](https://flowbite.com/blocks/react/) · [Templates](https://flowbite.com/templates/react/)
-- [Svelte UI components](https://flowbite.com/docs/svelte/getting-started/introduction/) — Try Svelte components for forms, navigation and dashboards. [Blocks](https://flowbite.com/blocks/svelte/) · [Templates](https://flowbite.com/templates/svelte/)
 - [Vue UI components](https://flowbite.com/docs/vue/getting-started/introduction/) — Create responsive Vue pages with menus, forms, charts and more. [Blocks](https://flowbite.com/blocks/vue/) · [Templates](https://flowbite.com/templates/vue/)
+- [Svelte UI components](https://flowbite.com/docs/svelte/getting-started/introduction/) — Try Svelte components for forms, navigation and dashboards. [Blocks](https://flowbite.com/blocks/svelte/) · [Templates](https://flowbite.com/templates/svelte/)
+- [Angular UI components](https://flowbite.com/docs/angular/getting-started/introduction/) — Explore Angular tables, forms and interactive dashboards. [Blocks](https://flowbite.com/blocks/angular/) · [Templates](https://flowbite.com/templates/angular/)
 
 ## Tailwind CSS components {#components}
 
@@ -4739,7 +4884,32 @@ input.css
 ```
 
 
-5. Update the `app.component.ts` file to use the `initFlowbite` function to enable the interactive components via data attributes:
+## Copy an Angular component {#copy-angular}
+
+Open [Angular buttons](/docs/angular/components/buttons/), choose the first example and copy the Angular tab into `buttons-example-1.ts` next to your page. Each example is a standalone component. Import it into the page where you want it to appear.
+
+
+app.component.ts
+
+```typescript
+import { Component } from '@angular/core';
+import ButtonsExample1Component from './buttons-example-1';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ButtonsExample1Component],
+  template: '<app-buttons-example-1 />',
+})
+export class AppComponent {}
+```
+
+
+The interactive examples set up their own controls when Angular renders them. Install any additional packages listed in the example, such as the chart library for charts.
+
+## Using HTML examples
+
+If you use the plain HTML examples with data attributes instead, update the `app.component.ts` file to use the `initFlowbite` function to enable the interactive components via data attributes:
 
 
 app.component.ts

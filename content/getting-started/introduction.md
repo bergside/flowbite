@@ -45,7 +45,7 @@ Start with a single component or put together an entire page. Flowbite uses Tail
 
 ## Other frameworks
 
-Flowbite’s UI components are also available in **React**, **Vue** and **Svelte**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
+Flowbite’s UI components are also available in **React**, **Vue**, **Svelte** and **Angular**. Choose your framework to explore live examples, ready-made blocks and page templates. The components share the same Tailwind CSS styles, so you can keep a consistent design across projects.
 
 {{< guide-cards "libraries" >}}
 

@@ -1,3 +1,4 @@
+@import "./framework-colors.css";
 #navWrapper #catalog-navigation {
   margin-bottom: .75rem;
   padding: 0 .5rem .75rem;
@@ -127,7 +128,7 @@
     left: 50%;
     transform: translateX(-50%);
     padding-top: 1.125rem;
-    width: 35rem;
+    width: 39rem;
   }
   .catalog-menu .catalog-panel {
     box-sizing: border-box;
@@ -174,13 +175,9 @@
   container: site-search / inline-size;
 }
 
-/* The embedded example utilities also include md:w-48. Keep the docs
-   trigger aligned with the website when those utilities load last. */
+/* Leave room for the framework picker alongside search in both headers. */
 @media (width >= 80rem) {
-  #docsearch.site-search { width: 14rem; }
-}
-@media (width >= 96rem) {
-  #docsearch.site-search { width: 16rem; }
+  #docsearch.site-search, header .site-search.navbar-control { width: 12rem; }
 }
 
 .site-search-trigger {
@@ -302,7 +299,7 @@ html:has(.site-search-dialog[open]) {
   }
   .catalog-menu .catalog-tabs:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: .25rem;
     border: 0;
     border-radius: var(--radius-base);
@@ -314,8 +311,10 @@ html:has(.site-search-dialog[open]) {
     gap: .375rem;
     padding-inline: .25rem;
   }
-  @media (width < 36rem) {
-    .catalog-menu .catalog-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (width < 40rem) {
+    .catalog-menu .catalog-tabs:not([hidden]) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .catalog-menu [role="tab"] { grid-column: span 2; padding-inline: .125rem; gap: .25rem; }
+    .catalog-menu [role="tab"]:nth-child(-n+2) { grid-column: span 3; }
   }
   .catalog-menu [role="tab"][aria-selected="true"] { color: var(--color-fg-brand-strong); }
   .catalog-menu .catalog-links {
@@ -382,23 +381,17 @@ html:has(.site-search-dialog[open]) {
 @media (width < 440px), (64rem <= width < 70rem) {
   #docs-navbar > div { padding-inline: .5rem; }
 }
+@media (width < 64rem) {
+  #docs-navbar #docs-library-menu { display: none; }
+  #navWrapper #docs-library-menu { margin: 0 .75rem .875rem; }
+  #navWrapper #docs-library-menu > summary { background: var(--color-neutral-secondary-soft); font-size: .875rem; }
+  #navWrapper #docs-library-menu > summary::after { margin-inline-start: auto; }
+}
 @media (width < 36rem), (64rem <= width < 75rem) {
   .docs-brand > a > span { font-size: clamp(1rem, 4.65vw, 1.25rem); }
   .docs-brand > a > img { height: 1.5rem; margin-right: .375rem; }
   .docs-brand > a { margin-inline-end: .375rem; }
   #docs-navbar #docs-library-menu > summary { font-size: .75rem; padding-inline: .375rem; gap: .25rem; }
-}
-@media (width < 25rem) {
-  #docs-navbar #docs-library-menu > summary { padding-inline: .25rem; }
-}
-@media (width < 23rem) {
-  .docs-brand > a > span { font-size: .875rem; }
-  .docs-brand > a > img { height: 1.25rem; margin-right: .25rem; }
-  .docs-brand > a { margin-inline-end: .25rem; }
-}
-@media (width < 22.25rem) {
-  .docs-brand > a > img { display: none; }
-  #docs-navbar #docs-library-menu > summary { font-size: .6875rem; }
 }
 @media (34rem <= width < 40rem) {
   .docs-brand > a > img { height: 1.75rem; margin-right: .5rem; }

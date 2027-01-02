@@ -1,4 +1,4 @@
-{{- /* The website build adds React, Vue and Svelte editions to these Hugo example pages. */ -}}
+{{- /* The website build adds React, Vue, Svelte and Angular editions to these Hugo example pages. */ -}}
 {{- if and (in (slice "components" "forms" "plugins" "typography") .Section) (.HasShortcode "example") -}}
 <template id="example-technology">
   <details class="docs-picker docs-technology" name="docs-technology">
@@ -8,6 +8,7 @@
       <a href="{{ replace .RelPermalink "/docs/" "/docs/react/" }}" data-tech="react"><img src="/docs/navigation/react.svg" alt="" width="16" height="16">React</a>
       <a href="{{ replace .RelPermalink "/docs/" "/docs/vue/" }}" data-tech="vue"><img src="/docs/navigation/vue.svg" alt="" width="16" height="16">Vue</a>
       <a href="{{ replace .RelPermalink "/docs/" "/docs/svelte/" }}" data-tech="svelte"><img src="/docs/navigation/svelte.svg" alt="" width="16" height="16">Svelte</a>
+      <a href="{{ replace .RelPermalink "/docs/" "/docs/angular/" }}" data-tech="angular"><img src="/docs/navigation/angular.svg" alt="" width="16" height="16">Angular</a>
     </div>
   </details>
 </template>

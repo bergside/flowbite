@@ -198,6 +198,8 @@ test('technology follows catalog navigation and persists on shared pages until s
     setup(t, { shared: true });
     assert.equal(selectedTechnology(), undefined);
     for (const [path, expected] of [
+        ['/docs/angular/components/buttons/', 'angular'], ['/blocks/angular/', 'angular'],
+        ['/docs/typography/text-decoration/', 'angular'], ['/templates/angular/landing-pages/', 'angular'],
         ['/blocks/vue/marketing/', 'vue'], ['/blog/', 'vue'],
         ['/templates/react/admin-dashboard/', 'react'], ['/docs/getting-started/vue/', 'react'],
         ['/docs/vue/getting-started/introduction/', 'vue'], ['/docs/getting-started/quickstart/', 'vue'],
