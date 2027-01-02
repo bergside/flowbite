@@ -12,6 +12,7 @@ import instances from '../../dom/instances';
 const Default: PopoverOptions = {
     placement: 'top',
     offset: 10,
+    strategy: 'absolute',
     triggerType: 'hover',
     onShow: () => {},
     onHide: () => {},
@@ -136,6 +137,7 @@ class Popover implements PopoverInterface {
     _createPopperInstance() {
         return createPopper(this._triggerEl, this._targetEl, {
             placement: this._options.placement,
+            strategy: this._options.strategy,
             modifiers: [
                 {
                     name: 'offset',
@@ -314,6 +316,7 @@ export function initPopovers() {
             const triggerType = $triggerEl.getAttribute('data-popover-trigger');
             const placement = $triggerEl.getAttribute('data-popover-placement');
             const offset = $triggerEl.getAttribute('data-popover-offset');
+            const strategy = $triggerEl.getAttribute('data-popover-strategy');
 
             new Popover(
                 $popoverEl as HTMLElement,
@@ -321,6 +324,10 @@ export function initPopovers() {
                 {
                     placement: placement ? placement : Default.placement,
                     offset: offset ? parseInt(offset) : Default.offset,
+                    strategy:
+                        strategy === 'fixed' || strategy === 'absolute'
+                            ? strategy
+                            : Default.strategy,
                     triggerType: triggerType
                         ? triggerType
                         : Default.triggerType,
