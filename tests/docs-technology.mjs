@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
-import { bindCatalogMenu, bindDocsTechnology, selectedTechnology, catalogTechnology, rememberTechnology } from '../static/navigation/catalog.js';
+import { bindCatalogMenu, bindDocsTechnology, selectedTechnology, selectedTemplateTechnology, catalogTechnology, rememberTechnology } from '../static/navigation/catalog.js';
 
 function setup(t, { shared = false, preference } = {}) {
     const path = shared ? '/docs/typography/text-decoration/' : '/docs/react/components/buttons/';
@@ -212,4 +212,16 @@ test('technology follows catalog navigation and persists on shared pages until s
         rememberTechnology(catalogTechnology(path));
         assert.equal(selectedTechnology(), expected);
     }
+});
+
+test('Next.js templates leave the active block and component library intact', t => {
+    setup(t, { shared: true });
+    rememberTechnology('vue');
+    for (const path of ['/templates/nextjs/', '/preview/nextjs-admin-dashboard/']) {
+        rememberTechnology(catalogTechnology(path, true));
+        assert.equal(selectedTemplateTechnology(), 'nextjs');
+        assert.equal(selectedTechnology(), 'vue');
+    }
+    rememberTechnology('react');
+    assert.equal(selectedTemplateTechnology(), 'react');
 });
